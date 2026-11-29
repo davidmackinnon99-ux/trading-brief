@@ -838,10 +838,10 @@ Shown in the Caution column of SID table 2 plus a callout line under the tables 
   about average, no consistent edge or penalty. The 27 Nov "dot in last 2 bars = weaker" result mixed up- and down-turn
   dots and is withdrawn. The chart's white dotted line is SMA10 (matches the SMA10 studies).
 - **Layouts (28 Nov, David):** LazyBear WaveTrend added to SID CLEAN; AlgoAlpha Stoch Z-Score stays on SID — both monitored as information only.
-- **iCloud copy of the continuity docs (28 Nov):** now made by launchd job `com.davidmackinnon.continuity-icloud-mirror`
-  (`scripts/continuity-icloud-mirror.sh`, every 15 min, log `~/Library/Logs/continuity-icloud-mirror.log`). The git
-  post-commit hook is disabled: the Claude app is not allowed to write into iCloud Drive, so hook copies failed whenever
-  Claude made the commit.
+- **Continuity doc copies (28–29 Nov):** the iCloud copy failed because **Bitdefender Safe Files** blocks zsh from writing
+  into protected folders (it was never macOS or the Claude app). The launchd job `com.davidmackinnon.continuity-icloud-mirror`
+  (`scripts/continuity-icloud-mirror.sh`, every 15 min) now copies SID/LORP continuity + STRATEGIES.md to
+  `~/Trading Indicators/continuity/` (gitignored), which Google Drive syncs. iCloud copy dropped; git post-commit hook disabled.
 - **Open:** whole-number stop rounding on low-priced stocks (David at install); V 18 Jan 2023 high $224.99 (TV) vs
   $225.85 (SOW); gate ATR SL v2.9 blue lines with the toggle?; strategy "Show ATR SL lines" off by default?
 
