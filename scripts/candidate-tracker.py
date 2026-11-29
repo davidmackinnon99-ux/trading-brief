@@ -218,6 +218,7 @@ def main():
                  f"{f_(r.get('ret_d1'))} | {f_(r.get('ret_d3'))} | {f_(r.get('ret_d5'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {f_(r.get('ret_d10'))} |")
     # ── Reached day 5 / day 10 on this run (29 Nov 2026): did each entry work? ──
     yn = lambda r: '' if r['strategy'] != 'SID' else (f"Y ({r['bars_to_rsi50']})" if r.get('rsi50') == 'Y' else 'N' if r.get('rsi50') == 'N' else 'not yet')
+    g_ = lambda r: f"{r['gatr']:.2f}" if isinstance(r.get('gatr'), (int, float)) else ''
     for n in (5, 10):
         just = [r for r in rows if r.get('sessions_total') == n]
         if not just: continue
@@ -226,7 +227,7 @@ def main():
               '|---|---|---|:-:|---|---:|---:|---:|---:|---:|---:|---|---:|']
         for r in sorted(just, key=lambda r: (r['strategy'], r['direction'], r['symbol'])):
             L.append(f"| {r['date']} | {r['strategy']} {r['direction'] if r['strategy']=='SID' else ''} | {r['symbol']} | {r['taken']} | "
-                     f"{r.get('status') or ''} | {'' if not isinstance(r.get('gatr'), (int, float)) else f"{r['gatr']:.2f}"} | {f_(r.get('ret_d1'))} | {f_(r.get('ret_d5'))} | "
+                     f"{r.get('status') or ''} | {g_(r)} | {f_(r.get('ret_d1'))} | {f_(r.get('ret_d5'))} | "
                      f"{f_(r.get('ret_d10'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {yn(r)} | {f_(r.get('sid_ret'))} |")
 
     # ── Running scorecard: does the brief's SID triage pick the better ones? ──
