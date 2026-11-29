@@ -3,13 +3,13 @@
 #
 # The cloud scheduled tasks (sector rotation report, TV MCP test copy,
 # SID/LORP nightly pull) no longer write onto this Mac. They upload their
-# files to the Google Drive folder "Trading Inbox"; Google Drive for Desktop
+# files to the Google Drive folder "Temp Trading Inbox"; Google Drive for Desktop
 # syncs it here, and this job copies recognised files into place:
 #   sector_rotation_YYYY-MM-DD.md|json        -> ~/Downloads/Briefs/
 #   sector_rotation_YYYY-MM-DD_tvmcp.md|json  -> ~/Downloads/Briefs/tvmcp_test/
 #   tvremix_sid_lorp_YYYY-MM-DD.csv           -> ~/Downloads/SBT_Latest/
 #   TVX_SID_ / TVX_LORP_YYYY-MM-DD.csv        -> ~/Downloads/SBT_Latest/ (from 16 Nov 2026)
-# From 29 Nov 2026 Trading Inbox is a drop box only: once a recognised file is safely in place on the Mac
+# From 29 Nov 2026 Temp Trading Inbox (renamed from Trading Inbox 30 Nov) is a drop box only: once a recognised file is safely in place on the Mac
 # (Downloads is backed up to Drive as "My Mac Mini"), the Inbox original is deleted (Drive Trash keeps it 30 days).
 # Anything else in the folder is ignored. Files are only ever copied as data
 # (never executed), never overwrite an existing file, and each name is copied
@@ -17,7 +17,7 @@
 # re-copy. Runs every 5 minutes via com.davidmackinnon.drive-inbox-pickup.
 
 set -u
-INBOX="$HOME/Library/CloudStorage/GoogleDrive-david.mackinnon99@gmail.com/My Drive/Trading Inbox"
+INBOX="$HOME/Library/CloudStorage/GoogleDrive-david.mackinnon99@gmail.com/My Drive/Temp Trading Inbox"
 BRIEFS="$HOME/Downloads/Briefs"
 SBT="$HOME/Downloads/SBT_Latest"
 STATE_DIR="$HOME/.tradingview-mcp"
