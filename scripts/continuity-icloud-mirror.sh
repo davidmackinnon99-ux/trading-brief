@@ -1,7 +1,7 @@
 #!/bin/zsh
-# Mirror the continuity docs from the repo to the iCloud Continuity folder (Finder-visible copy).
+# Mirror the continuity docs from the repo to ~/Trading Indicators/continuity (synced by Google Drive).
 # Run by launchd (com.davidmackinnon.continuity-icloud-mirror, every 15 min) - NOT by a git hook,
-# because the Claude app is not allowed to write into iCloud Drive (28 Nov 2026).
+# (iCloud dropped 29 Nov 2026: Bitdefender Safe Files was blocking the writes.)
 SRC="$HOME/tradingview-mcp-jackson"
 DEST="$HOME/Trading Indicators/continuity"   # Google Drive syncs ~/Trading Indicators (29 Nov 2026); iCloud dropped - Bitdefender Safe Files blocks zsh writes there
 LOG="$HOME/Library/Logs/continuity-icloud-mirror.log"

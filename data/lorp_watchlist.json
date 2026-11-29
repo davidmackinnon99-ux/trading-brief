@@ -1,0 +1,6065 @@
+{
+  "CLBK": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 20.03,
+    "status": "dropped"
+  },
+  "MRTN": {
+    "first_seen": "2026-05-22",
+    "last_seen": "2026-05-22",
+    "lorp_buy_date": "2026-05-22",
+    "lorp_buy_price": 16.69,
+    "status": "dropped"
+  },
+  "MS": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 187.44,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "PM": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 200.5,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "RBRK": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 112.96,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SATS": {
+    "first_seen": "2026-05-22",
+    "last_seen": "2026-05-22",
+    "lorp_buy_date": "2026-05-22",
+    "lorp_buy_price": 124.2,
+    "status": "dropped"
+  },
+  "TXRH": {
+    "first_seen": "2026-05-22",
+    "last_seen": "2026-05-22",
+    "lorp_buy_date": "2026-05-22",
+    "lorp_buy_price": 177.57,
+    "status": "dropped"
+  },
+  "S": {
+    "first_seen": "2026-05-22",
+    "last_seen": "2026-05-27",
+    "lorp_buy_date": "2026-05-22",
+    "lorp_buy_price": 18.71,
+    "status": "dropped"
+  },
+  "AAL": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 15.71,
+    "status": "dropped"
+  },
+  "AAMI": {
+    "first_seen": "2026-05-26",
+    "last_seen": "2026-05-26",
+    "lorp_buy_date": "2026-05-26",
+    "lorp_buy_price": 75.48,
+    "status": "dropped"
+  },
+  "LNTH": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-18",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 105.03,
+    "status": "dropped"
+  },
+  "NTCT": {
+    "first_seen": "2026-05-26",
+    "last_seen": "2026-05-27",
+    "lorp_buy_date": "2026-05-26",
+    "lorp_buy_price": 42.12,
+    "status": "dropped"
+  },
+  "PFIX": {
+    "first_seen": "2026-05-26",
+    "last_seen": "2026-05-27",
+    "lorp_buy_date": "2026-05-26",
+    "lorp_buy_price": 49.32,
+    "status": "dropped"
+  },
+  "SNPS": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 490.54,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TRNO": {
+    "first_seen": "2026-05-26",
+    "last_seen": "2026-05-27",
+    "lorp_buy_date": "2026-05-26",
+    "lorp_buy_price": 66.69,
+    "status": "dropped"
+  },
+  "HST": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 24.34,
+    "status": "dropped"
+  },
+  "ST": {
+    "first_seen": "2026-05-26",
+    "last_seen": "2026-05-27",
+    "lorp_buy_date": "2026-05-26",
+    "lorp_buy_price": 50.39,
+    "status": "dropped"
+  },
+  "SWKS": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 91.32,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "INDI": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 2.2,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ATEN": {
+    "first_seen": "2026-05-28",
+    "last_seen": "2026-05-29",
+    "lorp_buy_date": "2026-05-28",
+    "lorp_buy_price": 29.24,
+    "status": "dropped"
+  },
+  "AVUV": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-09",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 121.04,
+    "status": "dropped"
+  },
+  "EXEL": {
+    "first_seen": "2026-05-28",
+    "last_seen": "2026-05-29",
+    "lorp_buy_date": "2026-05-28",
+    "lorp_buy_price": 51.45,
+    "status": "dropped"
+  },
+  "MGK": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 86.83,
+    "status": "dropped"
+  },
+  "QQQM": {
+    "first_seen": "2026-05-28",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-05-28",
+    "lorp_buy_price": 302.85,
+    "status": "expired"
+  },
+  "RVMD": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 163.68,
+    "status": "dropped"
+  },
+  "VUG": {
+    "first_seen": "2026-05-28",
+    "last_seen": "2026-05-29",
+    "lorp_buy_date": "2026-05-28",
+    "lorp_buy_price": 89.22,
+    "status": "exited"
+  },
+  "AVT": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-18",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 91.47,
+    "status": "exited"
+  },
+  "EFC": {
+    "first_seen": "2026-05-30",
+    "last_seen": "2026-05-30",
+    "lorp_buy_date": "2026-05-30",
+    "lorp_buy_price": 13.57,
+    "status": "dropped"
+  },
+  "FFIV": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 454.04,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "HCC": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 91.6,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "HNGE": {
+    "first_seen": "2026-05-30",
+    "last_seen": "2026-05-30",
+    "lorp_buy_date": "2026-05-30",
+    "lorp_buy_price": 56.21,
+    "status": "exited"
+  },
+  "HPQ": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 35.48,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "HR": {
+    "first_seen": "2026-07-29",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-29",
+    "lorp_buy_price": 21.81,
+    "status": "dropped"
+  },
+  "KN": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 41.48,
+    "status": "dropped"
+  },
+  "OMDA": {
+    "first_seen": "2026-05-30",
+    "last_seen": "2026-05-30",
+    "lorp_buy_date": "2026-05-30",
+    "lorp_buy_price": 17.97,
+    "status": "dropped"
+  },
+  "ROST": {
+    "first_seen": "2026-05-30",
+    "last_seen": "2026-05-30",
+    "lorp_buy_date": "2026-05-30",
+    "lorp_buy_price": 231.73,
+    "status": "dropped"
+  },
+  "KLIC": {
+    "first_seen": "2026-05-30",
+    "last_seen": "2026-05-30",
+    "lorp_buy_date": "2026-05-30",
+    "lorp_buy_price": 101.89,
+    "status": "dropped"
+  },
+  "STT": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 186.59,
+    "status": "dropped"
+  },
+  "TTI": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 5.33,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ADI": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 413.85,
+    "status": "dropped"
+  },
+  "ADM": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 79.78,
+    "status": "dropped"
+  },
+  "AMZU": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 44.07,
+    "status": "dropped"
+  },
+  "ARW": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 232.7,
+    "status": "dropped"
+  },
+  "BEN": {
+    "first_seen": "2026-07-14",
+    "last_seen": "2026-07-15",
+    "lorp_buy_date": "2026-07-14",
+    "lorp_buy_price": 33.14,
+    "status": "dropped"
+  },
+  "BNY": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 143.63,
+    "status": "dropped"
+  },
+  "BULZ": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 53.98,
+    "status": "dropped"
+  },
+  "CBC": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 28.23,
+    "status": "dropped"
+  },
+  "CNC": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 59.6,
+    "status": "dropped"
+  },
+  "COLD": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 15.78,
+    "status": "dropped"
+  },
+  "CON": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 27.24,
+    "status": "dropped"
+  },
+  "CTOS": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 11.27,
+    "status": "dropped"
+  },
+  "CVLT": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-18",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 125.21,
+    "status": "dropped"
+  },
+  "CWAN": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 24.29,
+    "status": "dropped"
+  },
+  "CXW": {
+    "first_seen": "2026-07-07",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-07",
+    "lorp_buy_price": 29.3,
+    "status": "dropped"
+  },
+  "DBX": {
+    "first_seen": "2026-08-05",
+    "last_seen": "2026-08-05",
+    "lorp_buy_date": "2026-08-05",
+    "lorp_buy_price": 35,
+    "status": "dropped"
+  },
+  "DEI": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 11.64,
+    "status": "dropped"
+  },
+  "DHC": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 8.79,
+    "status": "dropped"
+  },
+  "DXCM": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 86.94,
+    "status": "dropped"
+  },
+  "ELV": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 390.33,
+    "status": "dropped"
+  },
+  "ETOR": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 41.98,
+    "status": "dropped"
+  },
+  "GSAT": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 84.21,
+    "status": "dropped"
+  },
+  "HIW": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 28.62,
+    "status": "dropped"
+  },
+  "IGV": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 101.66,
+    "status": "dropped"
+  },
+  "IJR": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 138.66,
+    "status": "dropped"
+  },
+  "ITOT": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 164.04,
+    "status": "dropped"
+  },
+  "IWV": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 428.85,
+    "status": "dropped"
+  },
+  "JHG": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-24",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 51.92,
+    "status": "dropped"
+  },
+  "KRC": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 34.27,
+    "status": "dropped"
+  },
+  "NBIX": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 168.86,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "OGN": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 13.42,
+    "status": "dropped"
+  },
+  "ORCX": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 58.45,
+    "status": "dropped"
+  },
+  "PAGP": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 24.35,
+    "status": "dropped"
+  },
+  "PTRN": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 18.79,
+    "status": "dropped"
+  },
+  "Q": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 156,
+    "status": "dropped"
+  },
+  "QLD": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 98.46,
+    "status": "dropped"
+  },
+  "ROK": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 451.06,
+    "status": "dropped"
+  },
+  "SBLK": {
+    "first_seen": "2026-08-25",
+    "last_seen": "2026-08-27",
+    "lorp_buy_date": "2026-08-25",
+    "lorp_buy_price": 31.11,
+    "status": "dropped"
+  },
+  "TWLO": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 284.53,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "TXN": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 305.68,
+    "status": "dropped"
+  },
+  "VGT": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 121.06,
+    "status": "dropped"
+  },
+  "AAPU": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 40.07,
+    "status": "dropped"
+  },
+  "CURB": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 29.86,
+    "status": "dropped"
+  },
+  "EL": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 85.58,
+    "status": "dropped"
+  },
+  "GTX": {
+    "first_seen": "2026-06-10",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-10",
+    "lorp_buy_price": 31.98,
+    "status": "dropped"
+  },
+  "KDP": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-25",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 32.52,
+    "status": "dropped"
+  },
+  "MAGS": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 66.91,
+    "status": "dropped"
+  },
+  "MSM": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 115.18,
+    "status": "dropped"
+  },
+  "SPYG": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 122.6,
+    "status": "dropped"
+  },
+  "VTI": {
+    "first_seen": "2026-06-01",
+    "last_seen": "2026-06-01",
+    "lorp_buy_date": "2026-06-01",
+    "lorp_buy_price": 373.4,
+    "status": "dropped"
+  },
+  "ADP": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 222,
+    "status": "dropped"
+  },
+  "APTV": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 73.85,
+    "status": "dropped"
+  },
+  "CNO": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 46.85,
+    "status": "dropped"
+  },
+  "CNTA": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 40.02,
+    "status": "dropped"
+  },
+  "DBRG": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 15.75,
+    "status": "dropped"
+  },
+  "GNRC": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 192.68,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "MBLY": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 10.79,
+    "status": "dropped"
+  },
+  "MCHP": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 96.96,
+    "status": "dropped"
+  },
+  "MNST": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 97.5,
+    "status": "dropped"
+  },
+  "OPLN": {
+    "first_seen": "2026-08-03",
+    "last_seen": "2026-08-03",
+    "lorp_buy_date": "2026-08-03",
+    "lorp_buy_price": 41.17,
+    "status": "dropped"
+  },
+  "PEB": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 15.94,
+    "status": "dropped"
+  },
+  "PGNY": {
+    "first_seen": "2026-06-10",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-10",
+    "lorp_buy_price": 25.89,
+    "status": "dropped"
+  },
+  "ROKU": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 140.9,
+    "status": "dropped"
+  },
+  "VCYT": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 47.8,
+    "status": "dropped"
+  },
+  "XIFR": {
+    "first_seen": "2026-06-02",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-02",
+    "lorp_buy_price": 12.77,
+    "status": "dropped"
+  },
+  "APLE": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-11",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 19.68,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FLYW": {
+    "first_seen": "2026-06-03",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-03",
+    "lorp_buy_price": 14.61,
+    "status": "dropped"
+  },
+  "NVT": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 169.56,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "OUT": {
+    "first_seen": "2026-06-03",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-03",
+    "lorp_buy_price": 31.26,
+    "status": "dropped"
+  },
+  "WLTH": {
+    "first_seen": "2026-06-03",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-03",
+    "lorp_buy_price": 11.76,
+    "status": "dropped"
+  },
+  "ZGN": {
+    "first_seen": "2026-06-10",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-10",
+    "lorp_buy_price": 14.4,
+    "status": "dropped"
+  },
+  "BTSG": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 61,
+    "status": "dropped"
+  },
+  "TFSL": {
+    "first_seen": "2026-06-04",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-04",
+    "lorp_buy_price": 16.33,
+    "status": "dropped"
+  },
+  "WT": {
+    "first_seen": "2026-06-04",
+    "last_seen": "2026-06-05",
+    "lorp_buy_date": "2026-06-04",
+    "lorp_buy_price": 18.97,
+    "status": "dropped"
+  },
+  "TRIN": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 17.01,
+    "status": "dropped"
+  },
+  "ARE": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 56.34,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "BEP": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 36.54,
+    "status": "dropped"
+  },
+  "CDNS": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 350.73,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CL": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 86.07,
+    "status": "dropped"
+  },
+  "RSPT": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 63.26,
+    "status": "dropped"
+  },
+  "SJM": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 101.77,
+    "status": "dropped"
+  },
+  "SLG": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 48.99,
+    "status": "dropped"
+  },
+  "SOXQ": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 101.61,
+    "status": "dropped"
+  },
+  "VOOG": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 81.47,
+    "status": "dropped"
+  },
+  "VYM": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 158.12,
+    "status": "dropped"
+  },
+  "WSC": {
+    "first_seen": "2026-06-08",
+    "last_seen": "2026-06-08",
+    "lorp_buy_date": "2026-06-08",
+    "lorp_buy_price": 26.91,
+    "status": "dropped"
+  },
+  "BYD": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 87.77,
+    "status": "dropped"
+  },
+  "CHPY": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 86.78,
+    "status": "dropped"
+  },
+  "CUZ": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 28.28,
+    "status": "dropped"
+  },
+  "CWB": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 104.68,
+    "status": "dropped"
+  },
+  "KBWB": {
+    "first_seen": "2026-07-16",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-16",
+    "lorp_buy_price": 98.37,
+    "status": "dropped"
+  },
+  "MOH": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 200.28,
+    "status": "dropped"
+  },
+  "MRVI": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 5.1,
+    "status": "dropped"
+  },
+  "MTN": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 131.26,
+    "status": "dropped"
+  },
+  "NXPI": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-09",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 297.41,
+    "status": "dropped"
+  },
+  "PAYX": {
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-09-23",
+    "pb_first_date": "2026-09-23",
+    "pb_first_price": 104.49,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "RSI": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 30.12,
+    "status": "dropped"
+  },
+  "RSP": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 209.19,
+    "status": "dropped"
+  },
+  "SPHQ": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 88.52,
+    "status": "dropped"
+  },
+  "SPMO": {
+    "first_seen": "2026-06-26",
+    "last_seen": "2026-06-29",
+    "lorp_buy_date": "2026-06-26",
+    "lorp_buy_price": 154.2,
+    "status": "dropped"
+  },
+  "TNL": {
+    "first_seen": "2026-06-09",
+    "last_seen": "2026-06-09",
+    "lorp_buy_date": "2026-06-09",
+    "lorp_buy_price": 72.17,
+    "status": "dropped"
+  },
+  "VNO": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 39.72,
+    "status": "dropped"
+  },
+  "GBTG": {
+    "first_seen": "2026-06-10",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-10",
+    "lorp_buy_price": 9.34,
+    "status": "dropped"
+  },
+  "INGM": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 29.07,
+    "status": "dropped"
+  },
+  "IYT": {
+    "first_seen": "2026-06-26",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-26",
+    "lorp_buy_price": 87.18,
+    "status": "dropped"
+  },
+  "JHX": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 25.63,
+    "status": "dropped"
+  },
+  "LC": {
+    "first_seen": "2026-06-10",
+    "last_seen": "2026-06-10",
+    "lorp_buy_date": "2026-06-10",
+    "lorp_buy_price": 17.22,
+    "status": "dropped"
+  },
+  "MPC": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 463.34,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ORA": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 92.08,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "RAL": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 66.55,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BFH": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 101.63,
+    "status": "dropped"
+  },
+  "CAH": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 221.16,
+    "status": "dropped"
+  },
+  "CNK": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 34.01,
+    "status": "dropped"
+  },
+  "GNTX": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 25.13,
+    "status": "dropped"
+  },
+  "KMX": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 53.66,
+    "status": "dropped"
+  },
+  "MTB": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 226.01,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "RPG": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 60.1,
+    "status": "dropped"
+  },
+  "SGHC": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 13.82,
+    "status": "dropped"
+  },
+  "SHO": {
+    "first_seen": "2026-06-11",
+    "last_seen": "2026-06-11",
+    "lorp_buy_date": "2026-06-11",
+    "lorp_buy_price": 11.7,
+    "status": "dropped"
+  },
+  "TROW": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 113.69,
+    "status": "dropped"
+  },
+  "VLUE": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 204.59,
+    "status": "dropped"
+  },
+  "BIRK": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 38.72,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "COCO": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 84.02,
+    "status": "dropped"
+  },
+  "DGRW": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 96.08,
+    "status": "dropped"
+  },
+  "DINO": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 78.62,
+    "status": "dropped"
+  },
+  "ICVT": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-18",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 122.76,
+    "status": "dropped"
+  },
+  "IVW": {
+    "first_seen": "2026-08-05",
+    "last_seen": "2026-08-06",
+    "lorp_buy_date": "2026-08-05",
+    "lorp_buy_price": 141.24,
+    "status": "dropped"
+  },
+  "MGNI": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 16.25,
+    "status": "dropped"
+  },
+  "PDM": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 9.1,
+    "status": "dropped"
+  },
+  "PRMB": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 24.15,
+    "status": "dropped"
+  },
+  "RDVY": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 81.06,
+    "status": "dropped"
+  },
+  "SPXC": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 230.05,
+    "status": "dropped"
+  },
+  "UNIT": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 12.75,
+    "status": "dropped"
+  },
+  "VRSK": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 183.8,
+    "status": "dropped"
+  },
+  "AVLV": {
+    "first_seen": "2026-06-12",
+    "last_seen": "2026-06-12",
+    "lorp_buy_date": "2026-06-12",
+    "lorp_buy_price": 91.54,
+    "status": "dropped"
+  },
+  "CDW": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 131.3,
+    "status": "dropped"
+  },
+  "ENS": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 231.42,
+    "status": "dropped"
+  },
+  "INVH": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 29.17,
+    "status": "dropped"
+  },
+  "KFY": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 78.14,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "RHI": {
+    "first_seen": "2026-07-16",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-16",
+    "lorp_buy_price": 41.33,
+    "status": "dropped"
+  },
+  "TRGP": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 262.33,
+    "status": "dropped"
+  },
+  "VCTR": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 85.97,
+    "status": "dropped"
+  },
+  "VMI": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 540.62,
+    "status": "dropped"
+  },
+  "DIVB": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 61.81,
+    "status": "dropped"
+  },
+  "LPG": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 43.03,
+    "status": "dropped"
+  },
+  "SOXL": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 101.13,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "STX": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 1018.8,
+    "status": "dropped"
+  },
+  "TSM": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 430,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "TXG": {
+    "first_seen": "2026-06-15",
+    "last_seen": "2026-06-15",
+    "lorp_buy_date": "2026-06-15",
+    "lorp_buy_price": 32.22,
+    "status": "dropped"
+  },
+  "CBT": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 91.8,
+    "status": "dropped"
+  },
+  "CNOB": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 32.54,
+    "status": "dropped"
+  },
+  "DGX": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 201.04,
+    "status": "dropped"
+  },
+  "FA": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-29",
+    "pb_first_price": 17.65,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "HQY": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 85.66,
+    "status": "dropped"
+  },
+  "HTLD": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 15.36,
+    "status": "dropped"
+  },
+  "IVT": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 34.51,
+    "status": "dropped"
+  },
+  "KRE": {
+    "first_seen": "2026-08-03",
+    "last_seen": "2026-08-03",
+    "lorp_buy_date": "2026-08-03",
+    "lorp_buy_price": 77.06,
+    "status": "dropped"
+  },
+  "KYIV": {
+    "first_seen": "2026-07-02",
+    "last_seen": "2026-07-06",
+    "lorp_buy_date": "2026-07-02",
+    "lorp_buy_price": 15.68,
+    "status": "dropped"
+  },
+  "LAMR": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 149.65,
+    "status": "dropped"
+  },
+  "LION": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 16.36,
+    "status": "dropped"
+  },
+  "MSGE": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 75.32,
+    "status": "dropped"
+  },
+  "LUV": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 47.43,
+    "status": "dropped"
+  },
+  "NBIS": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 265.1,
+    "status": "dropped"
+  },
+  "ARES": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 129.34,
+    "status": "dropped"
+  },
+  "AXTA": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 34.78,
+    "status": "dropped"
+  },
+  "CPRX": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 31.38,
+    "status": "dropped"
+  },
+  "CRL": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 185,
+    "status": "dropped"
+  },
+  "ENVA": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 197.3,
+    "status": "dropped"
+  },
+  "EXP": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 213.24,
+    "status": "dropped"
+  },
+  "ITB": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 95.91,
+    "status": "dropped"
+  },
+  "KBH": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 60.72,
+    "status": "dropped"
+  },
+  "NUE": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 252.6,
+    "status": "dropped"
+  },
+  "QLYS": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 187.43,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "RBA": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 107.32,
+    "status": "dropped"
+  },
+  "REYN": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 23.33,
+    "status": "dropped"
+  },
+  "RF": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 29,
+    "status": "dropped"
+  },
+  "AEHR": {
+    "first_seen": "2026-06-17",
+    "last_seen": "2026-06-17",
+    "lorp_buy_date": "2026-06-17",
+    "lorp_buy_price": 112.62,
+    "status": "dropped"
+  },
+  "FRT": {
+    "first_seen": "2026-06-16",
+    "last_seen": "2026-06-16",
+    "lorp_buy_date": "2026-06-16",
+    "lorp_buy_price": 123.38,
+    "status": "dropped"
+  },
+  "ALH": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 26.29,
+    "status": "dropped"
+  },
+  "ARQT": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 26.21,
+    "status": "dropped"
+  },
+  "AVNS": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 24.94,
+    "status": "dropped"
+  },
+  "BHF": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 63.25,
+    "status": "dropped"
+  },
+  "CALY": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 19.66,
+    "status": "dropped"
+  },
+  "CFG": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 68.56,
+    "status": "dropped"
+  },
+  "COLM": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 66.46,
+    "status": "dropped"
+  },
+  "DAL": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 84.18,
+    "status": "dropped"
+  },
+  "DHI": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 157.81,
+    "status": "dropped"
+  },
+  "DNOW": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 13.5,
+    "status": "dropped"
+  },
+  "ENR": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 21.52,
+    "status": "dropped"
+  },
+  "ETSY": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 89.18,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "FCFS": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 227.05,
+    "status": "dropped"
+  },
+  "FFBC": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-25",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 33.49,
+    "status": "dropped"
+  },
+  "FHB": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 27.93,
+    "status": "dropped"
+  },
+  "FITB": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 52.74,
+    "status": "dropped"
+  },
+  "FNB": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 19.09,
+    "status": "dropped"
+  },
+  "HCSG": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 22.94,
+    "status": "dropped"
+  },
+  "HOMB": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 30.84,
+    "status": "dropped"
+  },
+  "HWC": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 70.24,
+    "status": "dropped"
+  },
+  "HXL": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 108.67,
+    "status": "dropped"
+  },
+  "IEX": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 125.68,
+    "status": "dropped"
+  },
+  "JBHT": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 236.73,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "LIND": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 25.75,
+    "status": "dropped"
+  },
+  "MAN": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 43.74,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NSA": {
+    "first_seen": "2026-06-18",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-18",
+    "lorp_buy_price": 44.45,
+    "status": "dropped"
+  },
+  "XHB": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 115.56,
+    "status": "dropped"
+  },
+  "CIFR": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 29.18,
+    "status": "dropped"
+  },
+  "GEV": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 874.76,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "HE": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 13.02,
+    "status": "dropped"
+  },
+  "SIMO": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 321.66,
+    "status": "dropped"
+  },
+  "TRT": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-19",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 15.83,
+    "status": "dropped"
+  },
+  "AAT": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 24.05,
+    "status": "dropped"
+  },
+  "AIR": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 134.88,
+    "status": "dropped"
+  },
+  "AIZ": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 259.86,
+    "status": "dropped"
+  },
+  "AJG": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 254.88,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "ALKS": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 44.99,
+    "status": "dropped"
+  },
+  "AMG": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 352.9,
+    "status": "dropped"
+  },
+  "AZTA": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 38.75,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "BBY": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 74.73,
+    "status": "dropped"
+  },
+  "BLFS": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 26.04,
+    "status": "dropped"
+  },
+  "BNL": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 19.42,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BRC": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 85.31,
+    "status": "dropped"
+  },
+  "CASY": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 842.25,
+    "status": "dropped"
+  },
+  "CAVA": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 89.18,
+    "status": "dropped"
+  },
+  "CCS": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 63.25,
+    "status": "dropped"
+  },
+  "CDNA": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 61.37,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CNS": {
+    "first_seen": "2026-06-23",
+    "last_seen": "2026-06-23",
+    "lorp_buy_date": "2026-06-23",
+    "lorp_buy_price": 76.04,
+    "status": "dropped"
+  },
+  "CORT": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 79.91,
+    "status": "dropped"
+  },
+  "CPA": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 151.04,
+    "status": "dropped"
+  },
+  "CROX": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 160.23,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CWT": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 45.2,
+    "status": "dropped"
+  },
+  "DCOM": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 39,
+    "status": "dropped"
+  },
+  "DLTR": {
+    "first_seen": "2026-06-19",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-19",
+    "lorp_buy_price": 111.65,
+    "status": "dropped"
+  },
+  "CGNX": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-23",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 67.6,
+    "status": "dropped"
+  },
+  "CINF": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 172.46,
+    "status": "dropped"
+  },
+  "EXR": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 146.08,
+    "status": "dropped"
+  },
+  "LYV": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 170.56,
+    "status": "dropped"
+  },
+  "BE": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 345.85,
+    "status": "dropped"
+  },
+  "BEAM": {
+    "first_seen": "2026-06-22",
+    "last_seen": "2026-06-22",
+    "lorp_buy_date": "2026-06-22",
+    "lorp_buy_price": 35.53,
+    "status": "dropped"
+  },
+  "SNX": {
+    "first_seen": "2026-06-23",
+    "last_seen": "2026-06-24",
+    "lorp_buy_date": "2026-06-23",
+    "lorp_buy_price": 290.14,
+    "status": "dropped"
+  },
+  "VIRT": {
+    "first_seen": "2026-06-23",
+    "last_seen": "2026-06-24",
+    "lorp_buy_date": "2026-06-23",
+    "lorp_buy_price": 63.41,
+    "status": "dropped"
+  },
+  "BAH": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 70.25,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "KGS": {
+    "first_seen": "2026-06-23",
+    "last_seen": "2026-06-23",
+    "lorp_buy_date": "2026-06-23",
+    "lorp_buy_price": 71.69,
+    "status": "dropped"
+  },
+  "PTGX": {
+    "first_seen": "2026-06-23",
+    "last_seen": "2026-06-23",
+    "lorp_buy_date": "2026-06-23",
+    "lorp_buy_price": 118.96,
+    "status": "dropped"
+  },
+  "RAPP": {
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-09-23",
+    "pb_first_date": "2026-09-23",
+    "pb_first_price": 34.13,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "SKT": {
+    "first_seen": "2026-07-16",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-16",
+    "lorp_buy_price": 41.68,
+    "status": "dropped"
+  },
+  "AHR": {
+    "first_seen": "2026-06-24",
+    "last_seen": "2026-06-24",
+    "lorp_buy_date": "2026-06-24",
+    "lorp_buy_price": 50.1,
+    "status": "dropped"
+  },
+  "OFG": {
+    "first_seen": "2026-06-24",
+    "last_seen": "2026-06-24",
+    "lorp_buy_date": "2026-06-24",
+    "lorp_buy_price": 48.51,
+    "status": "dropped"
+  },
+  "UNH": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 406.67,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GH": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 142.94,
+    "status": "dropped"
+  },
+  "JEF": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 52.64,
+    "status": "dropped"
+  },
+  "TRVI": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 18,
+    "status": "dropped"
+  },
+  "UE": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 23.38,
+    "status": "dropped"
+  },
+  "XBI": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-26",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 151.59,
+    "status": "dropped"
+  },
+  "ELVN": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 56.23,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "IBCP": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-25",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 35.58,
+    "status": "dropped"
+  },
+  "KRG": {
+    "first_seen": "2026-07-07",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-07",
+    "lorp_buy_price": 28.85,
+    "status": "dropped"
+  },
+  "PHIN": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-25",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 85.01,
+    "status": "dropped"
+  },
+  "TNGX": {
+    "first_seen": "2026-06-25",
+    "last_seen": "2026-06-25",
+    "lorp_buy_date": "2026-06-25",
+    "lorp_buy_price": 30.14,
+    "status": "dropped"
+  },
+  "PENN": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 18.54,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AAP": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 61.63,
+    "status": "dropped"
+  },
+  "ABM": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 44.77,
+    "status": "dropped"
+  },
+  "ASH": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 64.23,
+    "status": "dropped"
+  },
+  "ATI": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 193.59,
+    "status": "dropped"
+  },
+  "BDC": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 118.66,
+    "status": "dropped"
+  },
+  "DKS": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 232.34,
+    "status": "exited"
+  },
+  "GBCI": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 51.92,
+    "status": "dropped"
+  },
+  "KNF": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 85.99,
+    "status": "dropped"
+  },
+  "LAUR": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 36.36,
+    "status": "dropped"
+  },
+  "BATRK": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-29",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 51.38,
+    "status": "dropped"
+  },
+  "CRWD": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 227.39,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "JNJ": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-29",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 258.51,
+    "status": "dropped"
+  },
+  "PPLI": {
+    "first_seen": "2026-06-29",
+    "last_seen": "2026-06-29",
+    "lorp_buy_date": "2026-06-29",
+    "lorp_buy_price": 46.37,
+    "status": "dropped"
+  },
+  "AUPH": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 16.97,
+    "status": "dropped"
+  },
+  "FBIN": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 51.64,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GPIQ": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 59.31,
+    "status": "dropped"
+  },
+  "WMB": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 74.34,
+    "status": "exited"
+  },
+  "XLV": {
+    "first_seen": "2026-07-02",
+    "last_seen": "2026-07-03",
+    "lorp_buy_date": "2026-07-02",
+    "lorp_buy_price": 163.74,
+    "status": "dropped"
+  },
+  "ADEA": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 24.66,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "NTST": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 21.13,
+    "status": "dropped"
+  },
+  "OUST": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 62.52,
+    "status": "dropped"
+  },
+  "SBCF": {
+    "first_seen": "2026-06-30",
+    "last_seen": "2026-06-30",
+    "lorp_buy_date": "2026-06-30",
+    "lorp_buy_price": 33.25,
+    "status": "dropped"
+  },
+  "IBM": {
+    "first_seen": "2026-07-01",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-07-01",
+    "lorp_buy_price": 286.25,
+    "status": "dropped"
+  },
+  "PRGS": {
+    "first_seen": "2026-07-01",
+    "last_seen": "2026-07-01",
+    "lorp_buy_date": "2026-07-01",
+    "lorp_buy_price": 39.16,
+    "status": "dropped"
+  },
+  "VSAT": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 67.41,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "GIS": {
+    "first_seen": "2026-09-30",
+    "last_seen": "2026-09-30",
+    "pb_first_date": "2026-09-30",
+    "pb_first_price": 32.16,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "IBB": {
+    "first_seen": "2026-07-13",
+    "last_seen": "2026-07-14",
+    "lorp_buy_date": "2026-07-13",
+    "lorp_buy_price": 189.55,
+    "status": "dropped"
+  },
+  "ORI": {
+    "first_seen": "2026-07-02",
+    "last_seen": "2026-07-03",
+    "lorp_buy_date": "2026-07-02",
+    "lorp_buy_price": 41.87,
+    "status": "dropped"
+  },
+  "VTR": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 80.04,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BRKR": {
+    "first_seen": "2026-07-03",
+    "last_seen": "2026-07-06",
+    "lorp_buy_date": "2026-07-03",
+    "lorp_buy_price": 61.64,
+    "status": "dropped"
+  },
+  "HSIC": {
+    "first_seen": "2026-07-03",
+    "last_seen": "2026-07-06",
+    "lorp_buy_date": "2026-07-03",
+    "lorp_buy_price": 86.43,
+    "status": "dropped"
+  },
+  "IDA": {
+    "first_seen": "2026-07-03",
+    "last_seen": "2026-07-06",
+    "lorp_buy_date": "2026-07-03",
+    "lorp_buy_price": 154.55,
+    "status": "dropped"
+  },
+  "PTCT": {
+    "first_seen": "2026-07-03",
+    "last_seen": "2026-07-06",
+    "lorp_buy_date": "2026-07-03",
+    "lorp_buy_price": 83.31,
+    "status": "dropped"
+  },
+  "SE": {
+    "first_seen": "2026-09-26",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-26",
+    "pb_first_price": 99.55,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "SLDE": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 26.23,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GEN": {
+    "first_seen": "2026-07-03",
+    "last_seen": "2026-07-03",
+    "lorp_buy_date": "2026-07-03",
+    "lorp_buy_price": 26.67,
+    "status": "dropped"
+  },
+  "AWK": {
+    "first_seen": "2026-07-06",
+    "last_seen": "2026-07-07",
+    "lorp_buy_date": "2026-07-06",
+    "lorp_buy_price": 133.09,
+    "status": "dropped"
+  },
+  "HAYW": {
+    "first_seen": "2026-07-06",
+    "last_seen": "2026-07-07",
+    "lorp_buy_date": "2026-07-06",
+    "lorp_buy_price": 16.82,
+    "status": "dropped"
+  },
+  "UNP": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 269.63,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GEO": {
+    "first_seen": "2026-07-07",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-07",
+    "lorp_buy_price": 29.03,
+    "status": "dropped"
+  },
+  "RYAAY": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 64.15,
+    "status": "exited"
+  },
+  "DAR": {
+    "first_seen": "2026-07-07",
+    "last_seen": "2026-07-07",
+    "lorp_buy_date": "2026-07-07",
+    "lorp_buy_price": 58.23,
+    "status": "dropped"
+  },
+  "IYH": {
+    "first_seen": "2026-07-29",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-29",
+    "lorp_buy_price": 69.87,
+    "status": "dropped"
+  },
+  "ONB": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 26.17,
+    "status": "dropped"
+  },
+  "SIRI": {
+    "first_seen": "2026-07-07",
+    "last_seen": "2026-07-07",
+    "lorp_buy_date": "2026-07-07",
+    "lorp_buy_price": 30.71,
+    "status": "dropped"
+  },
+  "DYN": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 23.83,
+    "status": "dropped"
+  },
+  "EAT": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-10",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 180.63,
+    "status": "dropped"
+  },
+  "FHN": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-10",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 25.69,
+    "status": "dropped"
+  },
+  "HRB": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-10",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 38.66,
+    "status": "dropped"
+  },
+  "NVST": {
+    "first_seen": "2026-07-13",
+    "last_seen": "2026-07-14",
+    "lorp_buy_date": "2026-07-13",
+    "lorp_buy_price": 26.22,
+    "status": "dropped"
+  },
+  "EWTX": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 48.74,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "SNDX": {
+    "first_seen": "2026-07-09",
+    "last_seen": "2026-07-09",
+    "lorp_buy_date": "2026-07-09",
+    "lorp_buy_price": 24.84,
+    "status": "dropped"
+  },
+  "ALNY": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 219.72,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GMAB": {
+    "first_seen": "2026-07-10",
+    "last_seen": "2026-07-13",
+    "lorp_buy_date": "2026-07-10",
+    "lorp_buy_price": 29,
+    "status": "dropped"
+  },
+  "SLM": {
+    "first_seen": "2026-07-10",
+    "last_seen": "2026-07-13",
+    "lorp_buy_date": "2026-07-10",
+    "lorp_buy_price": 24.96,
+    "status": "dropped"
+  },
+  "CYRX": {
+    "first_seen": "2026-07-10",
+    "last_seen": "2026-07-10",
+    "lorp_buy_date": "2026-07-10",
+    "lorp_buy_price": 16.17,
+    "status": "dropped"
+  },
+  "IXIC": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 26140.034,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "IP": {
+    "first_seen": "2026-07-13",
+    "last_seen": "2026-07-14",
+    "lorp_buy_date": "2026-07-13",
+    "lorp_buy_price": 37,
+    "status": "dropped"
+  },
+  "NUVL": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 123.96,
+    "status": "dropped"
+  },
+  "SHC": {
+    "first_seen": "2026-07-14",
+    "last_seen": "2026-07-15",
+    "lorp_buy_date": "2026-07-14",
+    "lorp_buy_price": 17.77,
+    "status": "dropped"
+  },
+  "AMD": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 528.75,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BP": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 50.21,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "JXN": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 129.38,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "SHEL": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 98.95,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TCBK": {
+    "first_seen": "2026-07-14",
+    "last_seen": "2026-07-14",
+    "lorp_buy_date": "2026-07-14",
+    "lorp_buy_price": 58.81,
+    "status": "dropped"
+  },
+  "TERN": {
+    "first_seen": "2026-07-14",
+    "last_seen": "2026-07-14",
+    "lorp_buy_date": "2026-07-14",
+    "lorp_buy_price": 1.3,
+    "status": "dropped"
+  },
+  "ARMK": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 57.05,
+    "status": "dropped"
+  },
+  "MTG": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 28.09,
+    "status": "dropped"
+  },
+  "PFGC": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 110.34,
+    "status": "dropped"
+  },
+  "RDN": {
+    "first_seen": "2026-07-15",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-15",
+    "lorp_buy_price": 37.72,
+    "status": "dropped"
+  },
+  "RXO": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 28.65,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "VOD": {
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-23",
+    "pb_first_price": 16.35,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "ABX": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 59.76,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AMH": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 34.07,
+    "status": "dropped"
+  },
+  "AUB": {
+    "first_seen": "2026-07-16",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-16",
+    "lorp_buy_price": 43.25,
+    "status": "dropped"
+  },
+  "FCF": {
+    "first_seen": "2026-07-29",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-29",
+    "lorp_buy_price": 21.79,
+    "status": "dropped"
+  },
+  "IVZ": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 32,
+    "status": "dropped"
+  },
+  "NNN": {
+    "first_seen": "2026-07-16",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-16",
+    "lorp_buy_price": 49.22,
+    "status": "dropped"
+  },
+  "UCB": {
+    "first_seen": "2026-07-16",
+    "last_seen": "2026-07-16",
+    "lorp_buy_date": "2026-07-16",
+    "lorp_buy_price": 37.09,
+    "status": "dropped"
+  },
+  "BAX": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 22.61,
+    "status": "dropped"
+  },
+  "CHEF": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 97.085,
+    "status": "dropped"
+  },
+  "CHRW": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 208.5,
+    "status": "dropped"
+  },
+  "COR": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 307.9,
+    "status": "dropped"
+  },
+  "CSX": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 50.75,
+    "status": "dropped"
+  },
+  "FULT": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 24.79,
+    "status": "dropped"
+  },
+  "HUM": {
+    "first_seen": "2026-10-09",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-09",
+    "pb_first_price": 431.87,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "IR": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 82.24,
+    "status": "dropped"
+  },
+  "OHI": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 50.6,
+    "status": "dropped"
+  },
+  "PRVA": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 26.9,
+    "status": "dropped"
+  },
+  "WBS": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-20",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 76.01,
+    "status": "dropped"
+  },
+  "WRB": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 72.16,
+    "status": "dropped"
+  },
+  "ABBV": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 281.12,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "HUBG": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 51.22,
+    "status": "dropped"
+  },
+  "PRK": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 189.47,
+    "status": "dropped"
+  },
+  "USL": {
+    "first_seen": "2026-07-17",
+    "last_seen": "2026-07-17",
+    "lorp_buy_date": "2026-07-17",
+    "lorp_buy_price": 50.48,
+    "status": "dropped"
+  },
+  "BILL": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 41.6,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BOX": {
+    "first_seen": "2026-07-20",
+    "last_seen": "2026-07-21",
+    "lorp_buy_date": "2026-07-20",
+    "lorp_buy_price": 30.85,
+    "status": "exited"
+  },
+  "EXPE": {
+    "first_seen": "2026-07-20",
+    "last_seen": "2026-07-21",
+    "lorp_buy_date": "2026-07-20",
+    "lorp_buy_price": 265.08,
+    "status": "dropped"
+  },
+  "ITW": {
+    "first_seen": "2026-07-20",
+    "last_seen": "2026-07-21",
+    "lorp_buy_date": "2026-07-20",
+    "lorp_buy_price": 271.69,
+    "status": "dropped"
+  },
+  "KEY": {
+    "first_seen": "2026-07-20",
+    "last_seen": "2026-07-21",
+    "lorp_buy_date": "2026-07-20",
+    "lorp_buy_price": 23.32,
+    "status": "dropped"
+  },
+  "CB": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 359.79,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SEIC": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-29",
+    "pb_first_price": 103.35,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "BANC": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 21.28,
+    "status": "dropped"
+  },
+  "GPC": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 119.12,
+    "status": "dropped"
+  },
+  "HIG": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 140.53,
+    "status": "dropped"
+  },
+  "RPRX": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 58.42,
+    "status": "dropped"
+  },
+  "HOG": {
+    "first_seen": "2026-07-21",
+    "last_seen": "2026-07-21",
+    "lorp_buy_date": "2026-07-21",
+    "lorp_buy_price": 28.45,
+    "status": "dropped"
+  },
+  "CHRD": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 154.56,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "PR": {
+    "first_seen": "2026-07-22",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-22",
+    "lorp_buy_price": 21.4,
+    "status": "dropped"
+  },
+  "XLE": {
+    "first_seen": "2026-07-22",
+    "last_seen": "2026-07-22",
+    "lorp_buy_date": "2026-07-22",
+    "lorp_buy_price": 59.2,
+    "status": "dropped"
+  },
+  "CBK": {
+    "first_seen": "2026-07-23",
+    "last_seen": "2026-07-23",
+    "lorp_buy_date": "2026-07-23",
+    "lorp_buy_price": 32.79,
+    "status": "dropped"
+  },
+  "EOG": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 158.01,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "VVX": {
+    "first_seen": "2026-07-23",
+    "last_seen": "2026-07-23",
+    "lorp_buy_date": "2026-07-23",
+    "lorp_buy_price": 83.98,
+    "status": "dropped"
+  },
+  "ACGL": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 103.36,
+    "status": "dropped"
+  },
+  "ASB": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 30.81,
+    "status": "dropped"
+  },
+  "BMRN": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 59.33,
+    "status": "dropped"
+  },
+  "BXP": {
+    "first_seen": "2026-07-30",
+    "last_seen": "2026-07-31",
+    "lorp_buy_date": "2026-07-30",
+    "lorp_buy_price": 71.67,
+    "status": "dropped"
+  },
+  "DOC": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 18.66,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "EPRT": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 32.34,
+    "status": "dropped"
+  },
+  "EQH": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 48,
+    "status": "dropped"
+  },
+  "IHE": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 102.38,
+    "status": "dropped"
+  },
+  "KHC": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 25.67,
+    "status": "dropped"
+  },
+  "LNG": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 269.72,
+    "status": "dropped"
+  },
+  "OVV": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 69.33,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "RLI": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 56.15,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "SON": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 58.23,
+    "status": "dropped"
+  },
+  "WERN": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 42.42,
+    "status": "dropped"
+  },
+  "WEX": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 176.15,
+    "status": "dropped"
+  },
+  "AVA": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 42.05,
+    "status": "dropped"
+  },
+  "HALO": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 81.93,
+    "status": "dropped"
+  },
+  "NVEC": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 117.55,
+    "status": "dropped"
+  },
+  "OGE": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 49.95,
+    "status": "dropped"
+  },
+  "SLB": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 52.42,
+    "status": "dropped"
+  },
+  "TCBX": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 42.75,
+    "status": "dropped"
+  },
+  "THRM": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-24",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 42.69,
+    "status": "dropped"
+  },
+  "XOP": {
+    "first_seen": "2026-07-24",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-24",
+    "lorp_buy_price": 174.05,
+    "status": "dropped"
+  },
+  "SAFT": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 103,
+    "status": "dropped"
+  },
+  "THC": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 243.36,
+    "status": "dropped"
+  },
+  "VZ": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 47.32,
+    "status": "dropped"
+  },
+  "IQV": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 242.94,
+    "status": "dropped"
+  },
+  "TOST": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 32.34,
+    "status": "dropped"
+  },
+  "TTEK": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 33.51,
+    "status": "dropped"
+  },
+  "AMGN": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 410.24,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AON": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 381.26,
+    "status": "dropped"
+  },
+  "BRO": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 69.4,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "ECPG": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 95.9,
+    "status": "dropped"
+  },
+  "FC": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 22,
+    "status": "dropped"
+  },
+  "HOPE": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 14.12,
+    "status": "dropped"
+  },
+  "KNSA": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 79.44,
+    "status": "dropped"
+  },
+  "MAS": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 81.61,
+    "status": "dropped"
+  },
+  "NKSH": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 39.93,
+    "status": "dropped"
+  },
+  "SHBI": {
+    "first_seen": "2026-07-28",
+    "last_seen": "2026-07-28",
+    "lorp_buy_date": "2026-07-28",
+    "lorp_buy_price": 24.44,
+    "status": "dropped"
+  },
+  "V": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 399.75,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "DG": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 133.89,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GM": {
+    "first_seen": "2026-07-29",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-29",
+    "lorp_buy_price": 89.4,
+    "status": "dropped"
+  },
+  "NWS": {
+    "first_seen": "2026-07-29",
+    "last_seen": "2026-07-29",
+    "lorp_buy_date": "2026-07-29",
+    "lorp_buy_price": 32.64,
+    "status": "dropped"
+  },
+  "NWSA": {
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-23",
+    "pb_first_price": 28.12,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GFL": {
+    "first_seen": "2026-07-30",
+    "last_seen": "2026-07-31",
+    "lorp_buy_date": "2026-07-30",
+    "lorp_buy_price": 41.37,
+    "status": "dropped"
+  },
+  "NEO": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 16.505,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "PFS": {
+    "first_seen": "2026-07-30",
+    "last_seen": "2026-07-30",
+    "lorp_buy_date": "2026-07-30",
+    "lorp_buy_price": 24.86,
+    "status": "dropped"
+  },
+  "SOLV": {
+    "first_seen": "2026-07-30",
+    "last_seen": "2026-07-30",
+    "lorp_buy_date": "2026-07-30",
+    "lorp_buy_price": 86.82,
+    "status": "dropped"
+  },
+  "HON": {
+    "first_seen": "2026-08-03",
+    "last_seen": "2026-08-03",
+    "lorp_buy_date": "2026-08-03",
+    "lorp_buy_price": 246.77,
+    "status": "dropped"
+  },
+  "KSS": {
+    "first_seen": "2026-08-03",
+    "last_seen": "2026-08-03",
+    "lorp_buy_date": "2026-08-03",
+    "lorp_buy_price": 20.1,
+    "status": "dropped"
+  },
+  "MBIN": {
+    "first_seen": "2026-08-03",
+    "last_seen": "2026-08-03",
+    "lorp_buy_date": "2026-08-03",
+    "lorp_buy_price": 55.72,
+    "status": "dropped"
+  },
+  "NEOG": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 13.61,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TGT": {
+    "first_seen": "2026-08-03",
+    "last_seen": "2026-08-03",
+    "lorp_buy_date": "2026-08-03",
+    "lorp_buy_price": 149.35,
+    "status": "dropped"
+  },
+  "IMNM": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-05",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 25.06,
+    "status": "dropped"
+  },
+  "ATKR": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 93.53,
+    "status": "dropped"
+  },
+  "ATRO": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 75.58,
+    "status": "dropped"
+  },
+  "CRSR": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 11.37,
+    "status": "dropped"
+  },
+  "DDOG": {
+    "first_seen": "2026-10-16",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-16",
+    "pb_first_price": 247.11,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "F": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 14.24,
+    "status": "dropped"
+  },
+  "FSLY": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 24.95,
+    "status": "dropped"
+  },
+  "SFNC": {
+    "first_seen": "2026-08-04",
+    "last_seen": "2026-08-04",
+    "lorp_buy_date": "2026-08-04",
+    "lorp_buy_price": 24.12,
+    "status": "dropped"
+  },
+  "AVLC": {
+    "first_seen": "2026-08-05",
+    "last_seen": "2026-08-05",
+    "lorp_buy_date": "2026-08-05",
+    "lorp_buy_price": 91.76,
+    "status": "dropped"
+  },
+  "FVAL": {
+    "first_seen": "2026-08-05",
+    "last_seen": "2026-08-05",
+    "lorp_buy_date": "2026-08-05",
+    "lorp_buy_price": 82.83,
+    "status": "dropped"
+  },
+  "W": {
+    "first_seen": "2026-08-05",
+    "last_seen": "2026-08-05",
+    "lorp_buy_date": "2026-08-05",
+    "lorp_buy_price": 107.57,
+    "status": "dropped"
+  },
+  "COWZ": {
+    "first_seen": "2026-08-06",
+    "last_seen": "2026-08-06",
+    "lorp_buy_date": "2026-08-06",
+    "lorp_buy_price": 68.13,
+    "status": "dropped"
+  },
+  "APPS": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 12.19,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "BLMN": {
+    "first_seen": "2026-08-06",
+    "last_seen": "2026-08-06",
+    "lorp_buy_date": "2026-08-06",
+    "lorp_buy_price": 10.88,
+    "status": "dropped"
+  },
+  "FTDR": {
+    "first_seen": "2026-08-06",
+    "last_seen": "2026-08-06",
+    "lorp_buy_date": "2026-08-06",
+    "lorp_buy_price": 89.92,
+    "status": "dropped"
+  },
+  "DAC": {
+    "first_seen": "2026-08-25",
+    "last_seen": "2026-08-26",
+    "lorp_buy_date": "2026-08-25",
+    "lorp_buy_price": 152.58,
+    "status": "dropped"
+  },
+  "AU": {
+    "first_seen": "2026-08-25",
+    "last_seen": "2026-08-25",
+    "lorp_buy_date": "2026-08-25",
+    "lorp_buy_price": 123.39,
+    "status": "dropped"
+  },
+  "TFPM": {
+    "first_seen": "2026-08-25",
+    "last_seen": "2026-08-25",
+    "lorp_buy_date": "2026-08-25",
+    "lorp_buy_price": 35.7,
+    "status": "dropped"
+  },
+  "ANF": {
+    "first_seen": "2026-08-26",
+    "last_seen": "2026-08-27",
+    "lorp_buy_date": "2026-08-26",
+    "lorp_buy_price": 147.75,
+    "status": "dropped"
+  },
+  "ECO": {
+    "first_seen": "2026-08-27",
+    "last_seen": "2026-08-27",
+    "lorp_buy_date": "2026-08-27",
+    "lorp_buy_price": 66.34,
+    "status": "dropped"
+  },
+  "PATH": {
+    "first_seen": "2026-08-27",
+    "last_seen": "2026-08-27",
+    "lorp_buy_date": "2026-08-27",
+    "lorp_buy_price": 18.33,
+    "status": "dropped"
+  },
+  "GSBD": {
+    "first_seen": "2026-08-31",
+    "last_seen": "2026-08-31",
+    "lorp_buy_date": "2026-08-31",
+    "lorp_buy_price": 10.23,
+    "status": "dropped"
+  },
+  "HLX": {
+    "first_seen": "2026-08-31",
+    "last_seen": "2026-08-31",
+    "lorp_buy_date": "2026-08-31",
+    "lorp_buy_price": 10.3,
+    "status": "dropped"
+  },
+  "SAIC": {
+    "first_seen": "2026-08-31",
+    "last_seen": "2026-08-31",
+    "lorp_buy_date": "2026-08-31",
+    "lorp_buy_price": 128.22,
+    "status": "dropped"
+  },
+  "NTR": {
+    "first_seen": "2026-09-01",
+    "last_seen": "2026-09-01",
+    "lorp_buy_date": "2026-09-01",
+    "lorp_buy_price": 77.69,
+    "status": "dropped"
+  },
+  "SMCI": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 31.63,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "AVB": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 172.04506,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "AVSC": {
+    "first_seen": "2026-09-09",
+    "last_seen": "2026-09-09",
+    "pb_first_date": "2026-09-09",
+    "pb_first_price": 71.61,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "DES": {
+    "first_seen": "2026-09-09",
+    "last_seen": "2026-09-09",
+    "pb_first_date": "2026-09-09",
+    "pb_first_price": 39.79,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "DIA": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 515.22,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "DON": {
+    "first_seen": "2026-09-09",
+    "last_seen": "2026-09-09",
+    "pb_first_date": "2026-09-09",
+    "pb_first_price": 56.8,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "META": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 777.59,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "OKTA": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 187.26,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "STE": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 256.94,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "AIRR": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 105.16,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "BKMI": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 25.45,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BMOP": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 23.95,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CGHM": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 24.7,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CGSM": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 26.04,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "DFIP": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 39.765,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "EVT": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 27.71,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FDS": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 262.93,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FGDL": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 57.5624,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "FLMI": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 23.86,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FMB": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 49.11,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "FMHI": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 46.09,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FTGS": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 37.6655,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "GLD": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 396.36,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "GOLD": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 4317.125,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "HIMU": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 46.71,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "HYS": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 91.82,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "IWM": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 287.7,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "JEPI": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 56.26,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "LH": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 306.96,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "LMUB": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 47.74,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "MMIT": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 23.41,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "MTBA": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 47.85,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NDAQ": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 89.23,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NYA": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 24140.6344,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "NYM": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 24.4,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "PHYL": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 34.29,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "PWZ": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 23.07,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "PZA": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 22.06,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "QRVO": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 119.51,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SCMB": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 24.57,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "SGML": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 8.335,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "SH": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 32.88,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "SHM": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 47.3,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "SJNK": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 24.6,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "SMIG": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 31.9,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "SMMU": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 49.87,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "SPX": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 7773.95,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "TAFI": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 24.83,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "TNA": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 64.12,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "VIS": {
+    "first_seen": "2026-09-10",
+    "last_seen": "2026-09-10",
+    "pb_first_date": "2026-09-10",
+    "pb_first_price": 327.19,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "CGSD": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 25.5,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "EZJ": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 71.1304,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "INSP": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 73,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ITRBF": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 560.3814,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "JANX": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 17.1,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NRIX": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 25.1,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "TNK": {
+    "first_seen": "2026-09-11",
+    "last_seen": "2026-09-11",
+    "pb_first_date": "2026-09-11",
+    "pb_first_price": 100.83,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "VTIP": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 49.35,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "FER": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 61.39,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "LEND": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 24.605,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "WOR": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 55.25,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ALHC": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 10.37,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CAI": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 30.92,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CENX": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 39.71,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CGMS": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 26.75,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CRGY": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 13.26,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CVI": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 54.36,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "ETN": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 391.25,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GE": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 307.05,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GRDN": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 48,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "HYGV": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 39.5,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "IJT": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 163.24,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ITM": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 44.82,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "KR": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 62.25,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MLTX": {
+    "first_seen": "2026-09-15",
+    "last_seen": "2026-09-15",
+    "pb_first_date": "2026-09-15",
+    "pb_first_price": 12.2,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NVGS": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 25.06,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TER": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 343.21,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "ADPT": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 27.67,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "BAC": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 56.2,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BBMC": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 122.4526,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BGIG": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 35.75,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BULL": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 7.69,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CMG": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 33.68,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "EUSA": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 112.88,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FEX": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 134.0664,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FNX": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 139.4653,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GSEW": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 94.3,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "IMCB": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 95.45,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ISHOF": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 113.909,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "PWV": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 80.09,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "SIG": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 118.16,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "STRK": {
+    "first_seen": "2026-09-16",
+    "last_seen": "2026-09-16",
+    "pb_first_date": "2026-09-16",
+    "pb_first_price": 68.67,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "BILI": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 14.4,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ELMT": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 21.97,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GME": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 27.23,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "RUSHB": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 57,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TMO": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 658.32,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TWST": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 155.65,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "WGS": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 104.95,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "XRAY": {
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-09-17",
+    "pb_first_date": "2026-09-17",
+    "pb_first_price": 9.375,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ALVO": {
+    "first_seen": "2026-09-18",
+    "last_seen": "2026-09-18",
+    "pb_first_date": "2026-09-18",
+    "pb_first_price": 5.87,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "IONS": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 31,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "MSTR": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 168.5,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "OMC": {
+    "first_seen": "2026-09-18",
+    "last_seen": "2026-09-18",
+    "pb_first_date": "2026-09-18",
+    "pb_first_price": 76.57,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "PEP": {
+    "first_seen": "2026-09-18",
+    "last_seen": "2026-09-18",
+    "pb_first_date": "2026-09-18",
+    "pb_first_price": 129.75,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "PRLB": {
+    "first_seen": "2026-09-26",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-26",
+    "pb_first_price": 96.25,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "PS": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 51.38,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TAP": {
+    "first_seen": "2026-09-18",
+    "last_seen": "2026-09-18",
+    "pb_first_date": "2026-09-18",
+    "pb_first_price": 37.53,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "WBD": {
+    "first_seen": "2026-09-18",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-18",
+    "pb_first_price": 27.8,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "ZTS": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 78.42,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "A": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 172.84,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "ALAB": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 363.46,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "BMNR": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 28.25,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MGY": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 22.67,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "MRNA": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 194.82,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MTD": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 1545.26,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NDX": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 29187.5487,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "OCFC": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 17.57,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "RRC": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 37.82,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "UPS": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 92.05,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ZS": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 207.13,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ILMN": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 273.9,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "INOD": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 69.97,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MPWR": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 1380.62,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NKTR": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 60.97,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NTRA": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-23",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 390.9,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "OMER": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 21.05,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "VKTX": {
+    "first_seen": "2026-09-22",
+    "last_seen": "2026-09-22",
+    "pb_first_date": "2026-09-22",
+    "pb_first_price": 40.85,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CARG": {
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-09-23",
+    "pb_first_date": "2026-09-23",
+    "pb_first_price": 30.57,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GASS": {
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-09-23",
+    "pb_first_date": "2026-09-23",
+    "pb_first_price": 9,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "IMVT": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 35.15,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MCD": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 281.44,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "AESI": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 10.99,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "AVAH": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 12.38,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BAM": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 44.58,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "CCI": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 79.64,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CPK": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 128.26,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "D": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 60.4,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ORCL": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 139.54,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "QMCO": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 29.49,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SNY": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 40.94,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "TNDM": {
+    "first_seen": "2026-09-24",
+    "last_seen": "2026-09-24",
+    "pb_first_date": "2026-09-24",
+    "pb_first_price": 15.22,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "ALNT": {
+    "first_seen": "2026-09-26",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-26",
+    "pb_first_price": 116.01,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CRDO": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 218.64,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "EPD": {
+    "first_seen": "2026-09-26",
+    "last_seen": "2026-09-26",
+    "pb_first_date": "2026-09-26",
+    "pb_first_price": 36.75,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BA": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 184.39,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CBRL": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 67.41,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "DEC": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 13.57,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "HYMC": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 19.6,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "MRP": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 26.34,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NU": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 16.12,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "PLNT": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 40.5,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "POR": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 44.18,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "REGN": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 752.25,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "VTRS": {
+    "first_seen": "2026-09-28",
+    "last_seen": "2026-09-28",
+    "pb_first_date": "2026-09-28",
+    "pb_first_price": 18.27,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AR": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-29",
+    "pb_first_price": 33.57,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "BKR": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-29",
+    "pb_first_price": 55.92,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "IOVA": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-29",
+    "pb_first_price": 14.45,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SWGAY": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 10.5,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "XPRO": {
+    "first_seen": "2026-09-29",
+    "last_seen": "2026-09-29",
+    "pb_first_date": "2026-09-29",
+    "pb_first_price": 15.97,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "CAG": {
+    "first_seen": "2026-09-30",
+    "last_seen": "2026-09-30",
+    "pb_first_date": "2026-09-30",
+    "pb_first_price": 13.44,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FNF": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 45.04,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FORM": {
+    "first_seen": "2026-09-30",
+    "last_seen": "2026-09-30",
+    "pb_first_date": "2026-09-30",
+    "pb_first_price": 149.31,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MICC": {
+    "first_seen": "2026-09-30",
+    "last_seen": "2026-09-30",
+    "pb_first_date": "2026-09-30",
+    "pb_first_price": 17.78,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "UTHR": {
+    "first_seen": "2026-09-30",
+    "last_seen": "2026-09-30",
+    "pb_first_date": "2026-09-30",
+    "pb_first_price": 541.89,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ACN": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 224.92,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AZN": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 166.68,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "BBRE": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 99.08,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "DIS": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 119.12,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FPI": {
+    "first_seen": "2026-10-01",
+    "last_seen": "2026-10-01",
+    "pb_first_date": "2026-10-01",
+    "pb_first_price": 11.49,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FROG": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 84.31,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ACLS": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 108.35,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "APAM": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 34.88,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "FUTU": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 102.17,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GRAL": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 143.26,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "IART": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 12.68,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "IBRX": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 10.285,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "KEYS": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 342.08,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "MTRN": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 312.16,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "MTSI": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 321.6,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NTAP": {
+    "first_seen": "2026-10-16",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-16",
+    "pb_first_price": 203.8,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ON": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 84.89,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "P": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 124.01,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "TARS": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 73,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "TRMD": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 40,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "VECO": {
+    "first_seen": "2026-10-02",
+    "last_seen": "2026-10-02",
+    "pb_first_date": "2026-10-02",
+    "pb_first_price": 57.38,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "YUMC": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 44.67,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NHC": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 230.37,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "PBR": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 24.14,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SECZ": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 11.7,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "SU": {
+    "first_seen": "2026-10-13",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-13",
+    "pb_first_price": 75.2,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "TDAY": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-05",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 7.43,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "XP": {
+    "first_seen": "2026-10-05",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-05",
+    "pb_first_price": 28.15,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AAOI": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 130.16,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ADSK": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 231.28,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "BSY": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 35.97,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CSCO": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 107.39,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "DTE": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 128.22,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MAR": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 361.28,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "MXL": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 109.3,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "PNW": {
+    "first_seen": "2026-10-13",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-13",
+    "pb_first_price": 101.58,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SHOP": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 164.44,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "XERS": {
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-10-06",
+    "pb_first_date": "2026-10-06",
+    "pb_first_price": 10.07,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "BBVA": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 26.25,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "BCS": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 23,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "OZK": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 43.56,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "WSFS": {
+    "first_seen": "2026-10-07",
+    "last_seen": "2026-10-07",
+    "pb_first_date": "2026-10-07",
+    "pb_first_price": 74.75,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "CNH": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 12.82,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "HAE": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 119.47,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MMS": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 58.77,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "PCRX": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 36.39,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "SHAK": {
+    "first_seen": "2026-10-13",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-13",
+    "pb_first_price": 71.06,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "UVE": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 46.97,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "VLO": {
+    "first_seen": "2026-10-08",
+    "last_seen": "2026-10-08",
+    "pb_first_date": "2026-10-08",
+    "pb_first_price": 443.8,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AUGO": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 86.99,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CBOE": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 304.16,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CPNG": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 15.82,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "GTLB": {
+    "first_seen": "2026-10-09",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-09",
+    "pb_first_price": 55.09,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MA": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 616.32,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "ONON": {
+    "first_seen": "2026-10-09",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-09",
+    "pb_first_price": 35.09,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "PICS": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 13.6,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "SEZL": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 128.64,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TDS": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 33.53,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "VST": {
+    "first_seen": "2026-10-10",
+    "last_seen": "2026-10-10",
+    "pb_first_date": "2026-10-10",
+    "pb_first_price": 161.48,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CNXN": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 94.61,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "DHT": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 26.22,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "KO": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 93.9,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "PG": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 156.53,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "REPX": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-12",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 46.26,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "VFC": {
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-12",
+    "pb_first_price": 15.79,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "HGTY": {
+    "first_seen": "2026-10-13",
+    "last_seen": "2026-10-13",
+    "pb_first_date": "2026-10-13",
+    "pb_first_price": 14.99,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ACI": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 13.08,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AMKR": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 44.82,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "C": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 122.27,
+    "pb_native_label": "Downward First Pullback",
+    "status": "dropped"
+  },
+  "CLSK": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 8.4,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CRWV": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 61.39,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "FLEX": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 90.46,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "IOND": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 62.81,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "LITE": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 896.33,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "MKSI": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 214.83,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "MO": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 73.13,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NASDAQ": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 29195.3,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "NVTS": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 8.34,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "OLLI": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 93.12,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ONTO": {
+    "first_seen": "2026-10-14",
+    "last_seen": "2026-10-14",
+    "pb_first_date": "2026-10-14",
+    "pb_first_price": 241.41,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "RKLB": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 55.25,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "SO": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 91.18,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "UAL": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 120.38,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AMN": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 40,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ASO": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 71.18,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "AVPT": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 14.87,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "CART": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 51.13,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CBLL": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 27.64,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "COTY": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 3.19,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GILD": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 157.37,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "HLT": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 342.98,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "INTA": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-16",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 43.63,
+    "pb_native_label": "Standard Downward MR",
+    "status": "fired"
+  },
+  "MTCH": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 44.1,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "PFE": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 29.44,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "RGC": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 9.52,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SEI": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 65.16,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "VEEV": {
+    "first_seen": "2026-10-15",
+    "last_seen": "2026-10-15",
+    "pb_first_date": "2026-10-15",
+    "pb_first_price": 313.03,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AMT": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 185.27,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "APH": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 79.35,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CNP": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 40.55,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "COP": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 146.51,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "CVX": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 224.99,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "MDLZ": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 63.91,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NTNX": {
+    "first_seen": "2026-10-16",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-16",
+    "pb_first_price": 66.94,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "PENG": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 57.1,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "PUBM": {
+    "first_seen": "2026-10-16",
+    "last_seen": "2026-10-19",
+    "pb_first_date": "2026-10-16",
+    "pb_first_price": 16.64,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "XOM": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 178.98,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "AAON": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 73.73,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ACMR": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 53.1,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "ALL": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 247.88,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ARM": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 227.8,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ASX": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 39.53,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "BELFB": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 207.72,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "CBRS": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 127.21,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CIEN": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 332.73,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "CME": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 293.87,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CNQ": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 53.8,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "EQNR": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 46.98,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FANG": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 203.95,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FCEL": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 13,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "FMX": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 126.46,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "GDS": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 23.08,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "GLW": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 132,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "GLXY": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 16.14,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "LMT": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 552.09,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NGG": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 81.22,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NI": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 42.68,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NOC": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 519.86,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "PBA": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 50.1,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "QBTS": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 11.78,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "RTX": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 193.92,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "WDC": {
+    "first_seen": "2026-10-17",
+    "last_seen": "2026-10-17",
+    "pb_first_date": "2026-10-17",
+    "pb_first_price": 332,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "ALGN": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 174.26,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "ARWR": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 49.24,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "B": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 42.27,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CAPR": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 9.85,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "CAR": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 127.65,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "CLMT": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 36.06,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  },
+  "ETON": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 64.35,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "FLY": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 24.31,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "KRMN": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 45.9,
+    "pb_native_label": "Upward First Pullback",
+    "status": "dropped"
+  },
+  "LINE": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 39.66,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "LOGC": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 14,
+    "pb_native_label": "Standard Upward MR",
+    "status": "dropped"
+  },
+  "LOW": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 232.1,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "MSI": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 527.97,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "NEM": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 125.16,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "PPTA": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 21.16,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "PTON": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 5.95,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "REAL": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 14.65,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "SN": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 229.51,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "TGLS": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 47.09,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "VRDN": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-10",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 30.19,
+    "pb_native_label": "Strong Downward MR",
+    "status": "dropped"
+  },
+  "WD": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 41.49,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "WING": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 176.98,
+    "pb_native_label": "Standard Downward MR",
+    "status": "dropped"
+  },
+  "WTTR": {
+    "first_seen": "2026-11-09",
+    "last_seen": "2026-11-09",
+    "pb_first_date": "2026-11-09",
+    "pb_first_price": 15.07,
+    "pb_native_label": "Strong Upward MR",
+    "status": "dropped"
+  }
+}

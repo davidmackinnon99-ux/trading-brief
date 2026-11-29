@@ -125,11 +125,8 @@ function lorpScore(r) {
 // ── Persistent LORP Watchlist ─────────────────────────────────────
 // Tracks LORP Buy VD tickers across brief runs so they stay visible
 // through the pullback phase even after dropping out of TV Screener.
-const LORP_WATCHLIST_PATH = path.join(
-  process.env.HOME,
-  'Library', 'Mobile Documents', 'com~apple~CloudDocs',
-  'Working Files', 'Trading', 'MCP', 'lorp_watchlist.json'
-);
+// Moved into the repo 29 Nov 2026 (was iCloud Working Files/Trading/MCP — Bitdefender Safe Files blocked writes there).
+const LORP_WATCHLIST_PATH = path.join(__dirname, '..', 'data', 'lorp_watchlist.json');
 
 function loadLorpWatchlist() {
   try {
