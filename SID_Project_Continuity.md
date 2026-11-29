@@ -841,7 +841,7 @@ Shown in the Caution column of SID table 2 plus a callout line under the tables 
 - **Continuity doc copies (28–29 Nov):** the iCloud copy failed because **Bitdefender Safe Files** blocks zsh from writing
   into protected folders (it was never macOS or the Claude app). The launchd job `com.davidmackinnon.continuity-icloud-mirror`
   (`scripts/continuity-icloud-mirror.sh`, every 15 min) now copies SID/LORP continuity + STRATEGIES.md to
-  `~/Trading Indicators/continuity/` (gitignored), which Google Drive syncs. iCloud copy dropped; git post-commit hook disabled. 29 Nov: David removed iCloud Working Files/Trading from Safe Files; LORP watchlist moved into the repo (`data/lorp_watchlist.json`).
+  `~/Trading Indicators/continuity/` (gitignored), which Google Drive syncs. iCloud copy dropped; git post-commit hook disabled. 29 Nov: David removed iCloud Working Files/Trading from Safe Files; LORP watchlist moved into the repo (`data/lorp_watchlist.json`). Trading Inbox (Drive) is now a drop box only — the pickup job clears files once they are in ~/Downloads/Briefs or SBT_Latest (see LORP continuity).
 - **Open:** whole-number stop rounding on low-priced stocks (David at install); V 18 Jan 2023 high $224.99 (TV) vs
   $225.85 (SOW); gate ATR SL v2.9 blue lines with the toggle?; strategy "Show ATR SL lines" off by default?
 

@@ -9,6 +9,8 @@
 #   sector_rotation_YYYY-MM-DD_tvmcp.md|json  -> ~/Downloads/Briefs/tvmcp_test/
 #   tvremix_sid_lorp_YYYY-MM-DD.csv           -> ~/Downloads/SBT_Latest/
 #   TVX_SID_ / TVX_LORP_YYYY-MM-DD.csv        -> ~/Downloads/SBT_Latest/ (from 16 Nov 2026)
+# From 29 Nov 2026 Trading Inbox is a drop box only: once a recognised file is safely in place on the Mac
+# (Downloads is backed up to Drive as "My Mac Mini"), the Inbox original is deleted (Drive Trash keeps it 30 days).
 # Anything else in the folder is ignored. Files are only ever copied as data
 # (never executed), never overwrite an existing file, and each name is copied
 # once (ledger), so the SBT merge app archiving SBT_Latest does not cause a
@@ -28,11 +30,16 @@ ts() { date "+%Y-%m-%d %H:%M:%S"; }
 
 [ -d "$INBOX" ] || { echo "$(ts) inbox not found (Drive not syncing?): $INBOX" >> "$LOG"; exit 0; }
 
+# delete the Inbox original (only called once the file is safely on the Mac)
+clear_inbox() {
+  if rm -f "$SRC" 2>>"$LOG"; then echo "$(ts) cleared from Inbox: $NAME" >> "$LOG"
+  else echo "$(ts) could not clear from Inbox (will retry): $NAME" >> "$LOG"; fi
+}
+
 shopt -s nullglob
 for SRC in "$INBOX"/*; do
   [ -f "$SRC" ] || continue
   NAME=$(basename "$SRC")
-  grep -qxF "$NAME" "$LEDGER" && continue
 
   case "$NAME" in
     sector_rotation_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_tvmcp.md|\
@@ -46,15 +53,19 @@ for SRC in "$INBOX"/*; do
     TVX_LORP_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv)
       DEST="$SBT" ;;
     pickup_test_*.txt)
-      echo "$(ts) test file seen: $NAME" >> "$LOG"; echo "$NAME" >> "$LEDGER"; continue ;;
+      grep -qxF "$NAME" "$LEDGER" || { echo "$(ts) test file seen: $NAME" >> "$LOG"; echo "$NAME" >> "$LEDGER"; }
+      clear_inbox; continue ;;
     *)
       continue ;;   # not ours — leave it alone
   esac
 
+  # already handled on an earlier run: just clear the Inbox copy
+  if grep -qxF "$NAME" "$LEDGER"; then clear_inbox; continue; fi
+
   mkdir -p "$DEST"
   if [ -e "$DEST/$NAME" ]; then
     echo "$(ts) already present, not overwritten: $DEST/$NAME" >> "$LOG"
-    echo "$NAME" >> "$LEDGER"; continue
+    echo "$NAME" >> "$LEDGER"; clear_inbox; continue
   fi
   # Copy to a temp name first so readers never see a half-written file
   # (Drive may still be downloading an online-only file).
@@ -64,6 +75,7 @@ for SRC in "$INBOX"/*; do
     mv "$DEST/.$NAME.part" "$DEST/$NAME"
     echo "$NAME" >> "$LEDGER"
     echo "$(ts) copied $NAME -> $DEST/" >> "$LOG"
+    clear_inbox
   else
     rm -f "$DEST/.$NAME.part"
     echo "$(ts) copy failed (will retry next run): $NAME" >> "$LOG"
