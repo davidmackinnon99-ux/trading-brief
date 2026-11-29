@@ -844,13 +844,13 @@ function passesPriceRange(s) {
 const INDEX_FEED = /^(SP|SP_DLY|TVC|DJ|DJ_DLY|CBOE|CBOE_DLY|INDEX|NASDAQ_DLY|NYSE_DLY|RUSSELL|CBOT|CME|ECONOMICS)$/;
 const INDEX_TICKERS = new Set(['SPX', 'NDX', 'DJI', 'VIX', 'RUT', 'COMP', 'IXIC', 'RUSSELL', 'SPXEW', 'OEX', 'NYA']);
 const indexesDropped = new Set();
-function notIndex(s) {
+function notIndex(s, keepContext = false) {
   if (!s) return true;
   const resolved = String(s.state?.symbol || s.symbol || '');
   const ex = resolved.includes(':') ? resolved.split(':')[0].toUpperCase() : '';
   const bare = (resolved.includes(':') ? resolved.split(':')[1] : resolved).toUpperCase();
   const listed = String(s.symbol || ''), listedBare = listed.includes(':') ? listed.split(':')[1] : listed;
-  if (lorpContextOnlySet.has(listedBare) || lorpContextOnlySet.has(listed)) return true;   // PRE MARKET CHECKLIST etc. keep their indexes/futures
+  if (keepContext && (lorpContextOnlySet.has(listedBare) || lorpContextOnlySet.has(listed))) return true;   // LORP context rows (PRE MARKET CHECKLIST etc.) keep their indexes/futures; never SID candidates
   if (INDEX_FEED.test(ex) || INDEX_TICKERS.has(bare) || bare.includes('!')) { indexesDropped.add(bare); return false; }
   return true;
 }
@@ -1461,7 +1461,7 @@ if (DEBUG) {
 }
 
 // ── Extract per symbol ───────────────────────────────────────────
-const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol) && notIndex(s) && passesPriceRange(s)).map(s => {
+const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol) && notIndex(s, true) && passesPriceRange(s)).map(s => {
   if (s.error) return { sym: s.symbol, error: s.error };
 
   const studies = s.indicators?.studies || [];
