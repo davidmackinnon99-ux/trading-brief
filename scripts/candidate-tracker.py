@@ -81,6 +81,34 @@ def outcome(c):
             r[f'mae_d{n}'] = round(sign * (adv / e - 1) * 100, 2)
     return r
 
+def align_tables(lines):
+    """Pad markdown table cells so columns line up when the .md is read as plain text (29 Nov 2026).
+    Numeric columns (---: in the separator) are right-aligned, centred (:-:) centred, others left."""
+    out, block = [], []
+    def flush():
+        if not block: return
+        rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in block]
+        sep_i = next((i for i, r in enumerate(rows) if r and all(set(c) <= set(':-') and c for c in r)), None)
+        ncol = max(len(r) for r in rows)
+        rows = [r + [''] * (ncol - len(r)) for r in rows]
+        kinds = []
+        for j in range(ncol):
+            c = rows[sep_i][j] if sep_i is not None else ''
+            kinds.append('r' if c.endswith(':') and not c.startswith(':') else 'c' if c.startswith(':') and c.endswith(':') else 'l')
+        w = [max(3, max(len(r[j]) for i, r in enumerate(rows) if i != sep_i)) for j in range(ncol)]
+        for i, r in enumerate(rows):
+            if i == sep_i:
+                cells = [('-' * (w[j] - 1) + ':') if kinds[j] == 'r' else (':' + '-' * (w[j] - 2) + ':') if kinds[j] == 'c' else '-' * w[j] for j in range(ncol)]
+            else:
+                cells = [r[j].rjust(w[j]) if kinds[j] == 'r' else r[j].center(w[j]) if kinds[j] == 'c' else r[j].ljust(w[j]) for j in range(ncol)]
+            out.append('| ' + ' | '.join(cells) + ' |')
+        block.clear()
+    for l in lines:
+        if l.lstrip().startswith('|'): block.append(l)
+        else: flush(); out.append(l)
+    flush()
+    return out
+
 def main():
     # data/taken.csv: opened,symbol,side (from STB My Trades). A candidate counts as taken when the
     # same symbol and direction was opened from 2 days before (STB dates the entry a day earlier than the AEST brief) to 5 days after the brief date.
@@ -144,7 +172,7 @@ def main():
                      f"{r.get('sessions', 0)} | {f_(r.get('ret_d1'))} | {f_(r.get('ret_d3'))} |")
     L += ['', f'Full table: `data/candidate_tracker.csv` ({len(rows)} candidates). '
           'Taken trades come from `data/taken.csv` (STB My Trades: opened,symbol,side), refreshed when Claude pulls your STB trade list.']
-    open(REVIEW, 'w').write('\n'.join(L) + '\n')
+    open(REVIEW, 'w').write('\n'.join(align_tables(L)) + '\n')
     print(f'[ok] {len(rows)} candidates -> {OUT}; review -> {REVIEW}')
 
 if __name__ == '__main__':
