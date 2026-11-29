@@ -13,7 +13,7 @@ Outputs
 data/taken.csv (opened,symbol,side, from STB My Trades) marks the ones actually traded.
 Prices: Yahoo Finance daily bars (cached per run).
 """
-import csv, glob, json, os, re, sys, time, urllib.request, datetime as dt
+import csv, glob, json, math, os, re, sys, time, urllib.request, datetime as dt
 from statistics import mean
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,20 +77,31 @@ def rsi_series(closes, n=14):
         out[i] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
     return out
 
-def sid_outcome(c):
+def sid_outcome(c, a=None):
     """SID-style result (29 Nov 2026): entry = open of the first session after the brief; exit = close of the first
     session where RSI(14) is back across 50 (long >= 50, short <= 50), within SID_EXPIRY sessions. No stop modelled."""
     allb = bars(c['symbol'])
     i0 = next((i for i, x in enumerate(allb) if x[0] >= c['date']), None)
-    r = dict(rsi50='', bars_to_rsi50='', sid_ret=None)
+    r = dict(rsi50='', bars_to_rsi50='', sid_ret=None, sid_ret_stop=None, stopped='', finished='')
     if i0 is None: return r
     rs = rsi_series([x[4] for x in allb]); sign = -1 if c['direction'] == 'Short' else 1; e = allb[i0][1]
-    for k in range(i0, min(i0 + SID_EXPIRY, len(allb))):
+    stop = None   # SID stop approximated from the audit: floor/ceil(close -/+ Gap/ATR x ATR) (Gap/ATR = proxy before 23 Nov)
+    if a and all(isinstance(a.get(k), (int, float)) for k in ('close', 'atr', 'gatr')) and a['gatr'] > 0:
+        stop = math.floor(a['close'] - a['gatr'] * a['atr']) if sign > 0 else math.ceil(a['close'] + a['gatr'] * a['atr'])
+    end = min(i0 + SID_EXPIRY, len(allb)); r['finished'] = 'Y' if end - i0 >= SID_EXPIRY else ''
+    for k in range(i0, end):
+        o, h, l, cl = allb[k][1], allb[k][2], allb[k][3], allb[k][4]
+        if stop is not None and r['sid_ret_stop'] is None and (l <= stop if sign > 0 else h >= stop):
+            fill = min(stop, o) if sign > 0 else max(stop, o)
+            r['sid_ret_stop'] = round(sign * (fill / e - 1) * 100, 2); r['stopped'] = 'Y'
         if rs[k] is not None and (rs[k] >= 50 if sign > 0 else rs[k] <= 50):
-            r.update(rsi50='Y', bars_to_rsi50=k - i0 + 1, sid_ret=round(sign * (allb[k][4] / e - 1) * 100, 2)); return r
-    n = min(i0 + SID_EXPIRY, len(allb)) - i0
-    if n >= SID_EXPIRY:
+            r.update(rsi50='Y', bars_to_rsi50=k - i0 + 1, sid_ret=round(sign * (cl / e - 1) * 100, 2))
+            if r['sid_ret_stop'] is None: r['sid_ret_stop'] = r['sid_ret']
+            r['finished'] = 'Y'; return r
+    if r['finished']:
         r.update(rsi50='N', sid_ret=round(sign * (allb[i0 + SID_EXPIRY - 1][4] / e - 1) * 100, 2))
+        if r['sid_ret_stop'] is None: r['sid_ret_stop'] = r['sid_ret']
+    elif r['stopped']: r['finished'] = 'Y'
     return r
 
 def audit_index():
@@ -106,7 +117,7 @@ def audit_index():
             idx[(rec.get('brief_date'), bare, dr)] = dict(
                 status=der.get('status') or rec.get('status') or '',
                 reasons=' '.join(der.get('reasons') or rec.get('reason_codes') or []),
-                gatr=raw.get('gatr'), rvol=round(raw['rvol'], 2) if isinstance(raw.get('rvol'), (int, float)) else None,
+                gatr=raw.get('gatr'), close=raw.get('close'), atr=raw.get('atr'), rvol=round(raw['rvol'], 2) if isinstance(raw.get('rvol'), (int, float)) else None,
                 rsi_alert=raw.get('rsi'))
     return idx
 
@@ -175,14 +186,15 @@ def main():
     for c in candidates():
         c.update(outcome(c))
         if c['strategy'] == 'SID':
-            c.update(sid_outcome(c))
-            c.update(aud.get((c['date'], c['symbol'].upper(), c['direction']), {}))
+            a = aud.get((c['date'], c['symbol'].upper(), c['direction']), {})
+            c.update(sid_outcome(c, a))
+            c.update({k: v for k, v in a.items() if k not in ('close', 'atr')})
         c['taken'] = 'Y' if is_taken(c) else ''
         rows.append(c)
     rows.sort(key=lambda r: (r['date'], r['strategy'], r['symbol']))
     cols = ['date', 'strategy', 'direction', 'symbol', 'detail', 'brief_price', 'taken', 'entry_date', 'entry', 'sessions'] + \
            [f'ret_d{n}' for n in CHECKS] + ['mfe_d5', 'mae_d5', 'mfe_d10', 'mae_d10',
-           'rsi50', 'bars_to_rsi50', 'sid_ret', 'status', 'reasons', 'gatr', 'rvol', 'rsi_alert']
+           'rsi50', 'bars_to_rsi50', 'sid_ret', 'sid_ret_stop', 'stopped', 'finished', 'status', 'reasons', 'gatr', 'rvol', 'rsi_alert']
     with open(OUT, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
 
@@ -228,27 +240,30 @@ def main():
         for r in sorted(just, key=lambda r: (r['strategy'], r['direction'], r['symbol'])):
             L.append(f"| {r['date']} | {r['strategy']} {r['direction'] if r['strategy']=='SID' else ''} | {r['symbol']} | {r['taken']} | "
                      f"{r.get('status') or ''} | {g_(r)} | {f_(r.get('ret_d1'))} | {f_(r.get('ret_d5'))} | "
-                     f"{f_(r.get('ret_d10'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {yn(r)} | {f_(r.get('sid_ret'))} |")
+                     f"{f_(r.get('ret_d10'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {yn(r)} | {f_(r.get('sid_ret_stop'))} |")
 
     # ── Running scorecard: does the brief's SID triage pick the better ones? ──
     def pf(v):
         g = sum(x for x in v if x > 0); l = -sum(x for x in v if x < 0)
         return '–' if not v else ('inf' if l == 0 else f'{g / l:.2f}')
-    sid_done = [r for r in rows if r['strategy'] == 'SID' and r.get('rsi50') in ('Y', 'N')]
+    sid_done = [r for r in rows if r['strategy'] == 'SID' and r.get('finished') == 'Y']
     if sid_done:
-        L += ['', '## SID scorecard — triage status vs outcome (all candidates with a finished 15-session window)', '',
-              'RSI 50 reached = SID target hit within 15 sessions. SID result = entry at the next open, exit at the close of the '
-              'RSI 50 cross (or day 15); no stop modelled.', '',
-              '| Direction | Triage status | n | RSI 50 reached | Avg SID result | PF | Avg day 5 |', '|---|---|---:|---:|---:|---:|---:|']
+        L += ['', '## SID scorecard — triage status vs outcome (finished trades only)', '',
+              'Finished = RSI 50 reached, stopped out, or 15 sessions passed. Entry at the next open; exit at the close of the RSI 50 '
+              'cross, at the SID stop (approximated from the audit), or day 15. Win = result > 0.', '',
+              '| Direction | Triage status | n | Win (with stop) | Avg (with stop) | PF (with stop) | Stopped | Avg (no stop) |',
+              '|---|---|---:|---:|---:|---:|---:|---:|']
         order = ['Review now', 'Conditional', 'Exclude today', 'Data incomplete', '']
         for dr in ('Long', 'Short'):
-            for stt in order:
-                g = [r for r in sid_done if r['direction'] == dr and (r.get('status') or '') == stt]
+            for stt in order + ['TAKEN']:
+                g = [r for r in sid_done if r['direction'] == dr and (r['taken'] == 'Y' if stt == 'TAKEN' else (r.get('status') or '') == stt)]
                 if not g: continue
-                v = [r['sid_ret'] for r in g if r.get('sid_ret') is not None]; d5 = [r['ret_d5'] for r in g if r.get('ret_d5') is not None]
-                L.append(f"| {dr} | {stt or 'no triage record'} | {len(g)} | {sum(r['rsi50'] == 'Y' for r in g) / len(g) * 100:.0f}% | "
-                         f"{mean(v):+.2f} | {pf(v)} | {(mean(d5) if d5 else 0):+.2f} |")
-        L += ['', 'Still a small, single-period sample (from Oct 2026) — read as a progress check, not proof.']
+                v = [r['sid_ret_stop'] for r in g if r.get('sid_ret_stop') is not None]
+                v0 = [r['sid_ret'] for r in g if r.get('sid_ret') is not None]
+                label = 'Taken (your trades)' if stt == 'TAKEN' else (stt or 'no triage record (no stop known)')
+                L.append(f"| {dr} | {label} | {len(g)} | {(sum(x > 0 for x in v) / len(v) * 100 if v else 0):.0f}% | "
+                         f"{(mean(v) if v else 0):+.2f} | {pf(v)} | {sum(r.get('stopped') == 'Y' for r in g)} | {(mean(v0) if v0 else 0):+.2f} |")
+        L += ['', 'Small, single-period sample (from Oct 2026) — a progress check, not proof.']
 
     newest = sorted([r for r in rows if r.get('ret_d5') is None and (r.get('sessions') or 0) >= 1], key=lambda r: (r['date'], r['strategy'], r['symbol']), reverse=True)[:40]
     if newest:
