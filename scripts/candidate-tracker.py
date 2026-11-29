@@ -85,9 +85,20 @@ def sid_outcome(c, a=None):
     r = dict(rsi50='', bars_to_rsi50='', sid_ret=None, sid_ret_stop=None, stopped='', finished='')
     if i0 is None: return r
     rs = rsi_series([x[4] for x in allb]); sign = -1 if c['direction'] == 'Short' else 1; e = allb[i0][1]
-    stop = None   # SID stop approximated from the audit: floor/ceil(close -/+ Gap/ATR x ATR) (Gap/ATR = proxy before 23 Nov)
-    if a and all(isinstance(a.get(k), (int, float)) for k in ('close', 'atr', 'gatr')) and a['gatr'] > 0:
+    # True SID stop rebuilt from prices (29 Nov 2026): signal bar = last session before the brief's first session;
+    # setup window = latest bar where RSI enters the zone (long <=30 from >30, short >=70 from <70) within 30 bars,
+    # through the signal bar; stop = floor(lowest low) / ceil(highest high). Falls back to the audit Gap/ATR estimate.
+    stop = None; sig = i0 - 1
+    if sig >= 15:
+        st0 = next((k for k in range(sig, max(sig - 30, 14), -1) if rs[k] is not None and rs[k-1] is not None and
+                    ((rs[k] <= 30 and rs[k-1] > 30) if sign > 0 else (rs[k] >= 70 and rs[k-1] < 70))), None)
+        if st0 is not None:
+            stop = math.floor(min(x[3] for x in allb[st0:sig + 1])) if sign > 0 else math.ceil(max(x[2] for x in allb[st0:sig + 1]))
+    r['stop_src'] = 'setup' if stop is not None else ''
+    if stop is None and a and all(isinstance(a.get(k), (int, float)) for k in ('close', 'atr', 'gatr')) and a['gatr'] > 0:
         stop = math.floor(a['close'] - a['gatr'] * a['atr']) if sign > 0 else math.ceil(a['close'] + a['gatr'] * a['atr'])
+        r['stop_src'] = 'audit estimate'
+    r['sid_stop'] = stop
     end = min(i0 + SID_EXPIRY, len(allb)); r['finished'] = 'Y' if end - i0 >= SID_EXPIRY else ''
     for k in range(i0, end):
         o, h, l, cl = allb[k][1], allb[k][2], allb[k][3], allb[k][4]
@@ -195,7 +206,7 @@ def main():
     rows.sort(key=lambda r: (r['date'], r['strategy'], r['symbol']))
     cols = ['date', 'strategy', 'direction', 'symbol', 'detail', 'brief_price', 'taken', 'entry_date', 'entry', 'sessions'] + \
            [f'ret_d{n}' for n in CHECKS] + ['mfe_d5', 'mae_d5', 'mfe_d10', 'mae_d10',
-           'rsi50', 'bars_to_rsi50', 'sid_ret', 'sid_ret_stop', 'stopped', 'finished', 'status', 'reasons', 'gatr', 'rvol', 'rsi_alert']
+           'rsi50', 'bars_to_rsi50', 'sid_ret', 'sid_ret_stop', 'stopped', 'finished', 'sid_stop', 'stop_src', 'status', 'reasons', 'gatr', 'rvol', 'rsi_alert']
     with open(OUT, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
 
@@ -251,7 +262,7 @@ def main():
     if sid_done:
         L += ['', '## SID scorecard — triage status vs outcome (finished trades only)', '',
               'Finished = RSI 50 reached, stopped out, or 15 sessions passed. Entry at the next open; exit at the close of the RSI 50 '
-              'cross, at the SID stop (approximated from the audit), or day 15. Win = result > 0.', '',
+              'cross, at the SID stop (rebuilt from the setup low/high in the price data), or day 15. Win = result > 0.', '',
               '| Direction | Triage status | n | Win (with stop) | Avg (with stop) | PF (with stop) | Stopped | Avg (no stop) |',
               '|---|---|---:|---:|---:|---:|---:|---:|']
         order = ['Review now', 'Conditional', 'Exclude today', 'Data incomplete', '']
@@ -265,7 +276,7 @@ def main():
                 if not g: continue
                 v = [r['sid_ret_stop'] for r in g if r.get('sid_ret_stop') is not None]
                 v0 = [r['sid_ret'] for r in g if r.get('sid_ret') is not None]
-                label = {'TAKEN': 'Taken (your trades)', 'EXCL_ROOM': '↳ excluded for room', 'EXCL_OTHER': '↳ excluded, other reasons'}.get(stt) or (stt or 'no triage record (no stop known)')
+                label = {'TAKEN': 'Taken (your trades)', 'EXCL_ROOM': '↳ excluded for room', 'EXCL_OTHER': '↳ excluded, other reasons'}.get(stt) or (stt or 'no triage record (1–5 Oct)')
                 L.append(f"| {dr} | {label} | {len(g)} | {(sum(x > 0 for x in v) / len(v) * 100 if v else 0):.0f}% | "
                          f"{(mean(v) if v else 0):+.2f} | {pf(v)} | {sum(r.get('stopped') == 'Y' for r in g)} | {(mean(v0) if v0 else 0):+.2f} |")
         L += ['', 'Small, single-period sample (from Oct 2026) — a progress check, not proof.']
