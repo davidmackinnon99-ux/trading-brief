@@ -98,17 +98,17 @@ These tools can return large payloads. Follow these rules to avoid context bloat
 8. **Cap your OHLCV requests** — `count: 20` for quick analysis, `count: 100` for deeper work, `count: 500` only when specifically needed
 
 ### Output Size Estimates (compact mode)
-| Tool | Typical Output |
-|------|---------------|
-| `quote_get` | ~200 bytes |
-| `data_get_study_values` | ~500 bytes (all indicators) |
-| `data_get_pine_lines` | ~1-3 KB per study (deduplicated levels) |
-| `data_get_pine_labels` | ~2-5 KB per study (capped at 50) |
-| `data_get_pine_tables` | ~1-4 KB per study (formatted rows) |
-| `data_get_pine_boxes` | ~1-2 KB per study (deduplicated zones) |
-| `data_get_ohlcv` (summary) | ~500 bytes |
-| `data_get_ohlcv` (100 bars) | ~8 KB |
-| `capture_screenshot` | ~300 bytes (returns file path, not image data) |
+| Tool                        | Typical Output                                 |
+| --------------------------- | ---------------------------------------------- |
+| `quote_get`                 | ~200 bytes                                     |
+| `data_get_study_values`     | ~500 bytes (all indicators)                    |
+| `data_get_pine_lines`       | ~1-3 KB per study (deduplicated levels)        |
+| `data_get_pine_labels`      | ~2-5 KB per study (capped at 50)               |
+| `data_get_pine_tables`      | ~1-4 KB per study (formatted rows)             |
+| `data_get_pine_boxes`       | ~1-2 KB per study (deduplicated zones)         |
+| `data_get_ohlcv` (summary)  | ~500 bytes                                     |
+| `data_get_ohlcv` (100 bars) | ~8 KB                                          |
+| `capture_screenshot`        | ~300 bytes (returns file path, not image data) |
 
 ## Tool Conventions
 

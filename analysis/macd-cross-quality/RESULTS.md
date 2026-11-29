@@ -11,24 +11,24 @@ rapid; waiting for confirming candles makes entries late. Is there information a
 
 ## Findings
 
-| Factor (at cross-bar close) | Effect on 3-bar failure | Verdict |
-|---|---|---|
-| Cross-bar separation (MACD Sep "Separation") | lowest quintile 35% → highest 7% | **Strongest — use** |
-| Punch-through (bar-on-bar histogram jump) | 40% → 6% | Same information as separation (redundant) |
-| Cross depth vs zero (MACD / σ100) | longs: below zero 9% vs above zero 32% | **Useful for longs**; shorts see fewer fails when crossing above zero but *worse* 10-bar returns (consistent with the earlier wide-gap-short warning) — info only for shorts |
-| Approach speed into the cross | 24% → 14% | Weak |
-| Ticker's own whipsaw history (last 10 crosses) | ~20% → 23–28% | **No useful effect — dropped** |
-| WaveTrend alignment (classic WT as WT3D proxy) | not aligned 33–39% vs aligned ~19% | Only ~6% of crosses are unaligned; adds little once separation is known |
+| Factor (at cross-bar close)                    | Effect on 3-bar failure                | Verdict                                                                                                                                                                      |
+| ---------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cross-bar separation (MACD Sep "Separation")   | lowest quintile 35% → highest 7%       | **Strongest — use**                                                                                                                                                          |
+| Punch-through (bar-on-bar histogram jump)      | 40% → 6%                               | Same information as separation (redundant)                                                                                                                                   |
+| Cross depth vs zero (MACD / σ100)              | longs: below zero 9% vs above zero 32% | **Useful for longs**; shorts see fewer fails when crossing above zero but *worse* 10-bar returns (consistent with the earlier wide-gap-short warning) — info only for shorts |
+| Approach speed into the cross                  | 24% → 14%                              | Weak                                                                                                                                                                         |
+| Ticker's own whipsaw history (last 10 crosses) | ~20% → 23–28%                          | **No useful effect — dropped**                                                                                                                                               |
+| WaveTrend alignment (classic WT as WT3D proxy) | not aligned 33–39% vs aligned ~19%     | Only ~6% of crosses are unaligned; adds little once separation is known                                                                                                      |
 
 **Combined rules**
 
-| Rule | Crosses kept | Fail (L / S) | 10-bar return long |
-|---|---|---|---|
-| All crosses | 100% | 20.4% / 20.1% | +0.75% |
-| Separation ≥ 0.22× | 40% | 9.8% / 10.2% | +0.97% |
-| Separation ≥ 0.35× | 23% | 7.7% / 8.0% | +1.07% |
-| ≥ 0.22× + far side of zero | 22% (L) | 6.2% / 7.9% | +1.10% |
-| < 0.22× and WT not aligned | 6–8% | 36% / 39% | — (avoid) |
+| Rule                       | Crosses kept | Fail (L / S)  | 10-bar return long |
+| -------------------------- | ------------ | ------------- | ------------------ |
+| All crosses                | 100%         | 20.4% / 20.1% | +0.75%             |
+| Separation ≥ 0.22×         | 40%          | 9.8% / 10.2%  | +0.97%             |
+| Separation ≥ 0.35×         | 23%          | 7.7% / 8.0%   | +1.07%             |
+| ≥ 0.22× + far side of zero | 22% (L)      | 6.2% / 7.9%   | +1.10%             |
+| < 0.22× and WT not aligned | 6–8%         | 36% / 39%     | — (avoid)          |
 
 ## Caveats
 - Filtering halves the whipsaw rate but only modestly lifts 10-bar returns — a raw MACD cross has

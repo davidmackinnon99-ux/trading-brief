@@ -2875,7 +2875,9 @@ if (!VERBOSE) {
     const T = sidTriageLib;
     const alertLog = loadSidAlertLog();
     const reviewSet = sidReviewSet(sidAllFired, alertLog);
-    const triaged = buildSidTriage(reviewSet);
+    // 29 Nov 2026 (David): earnings within 14 trading days are NEVER taken — drop them from the brief entirely
+    // (still kept in the audit file so the follow-up tracker can see and skip them).
+    const triaged = buildSidTriage(reviewSet).filter(t => !(t.reasons || []).includes('EARNINGS_NEAR'));
     const by = s => triaged.filter(t => t.status === s);
     const nL = triaged.filter(t => t.dir === 'long').length, nS = triaged.length - nL;
     const nFund = triaged.filter(t => t.isFund).length;

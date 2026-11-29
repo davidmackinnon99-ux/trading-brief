@@ -17,7 +17,7 @@ confirmation. Most effective when confirmed by other signals.
 
 ## Members - snapshot 2026-06-08
 | Symbol | Name | Close | %Chg | ADX | +DI | -DI | Grade | Sector |
-|--------|------|------:|-----:|----:|----:|----:|------:|--------|
+| ------ | ---- | ----: | ---: | --: | --: | --: | ----: | ------ |
 
 | NASDAQ:ORKA | Oruka Therapeutics, Inc. | 64.06 | 6.52 | 17.5 | 26.8 | 18.4 | 89.8 | Healthcare |
 | NASDAQ:SUNE | SUNation Energy, Inc. | 5.88 | 420.35 | 18.1 | 84.9 | 4.8 | 94.5 | Technology |

@@ -13,14 +13,14 @@ would act as a gate, `STRATEGIES.md` + `confluence_check.py` win.
 Manual pre-entry score. Long shown; Short is the mirror (RSI ≥ 70, BB Upper, buyers
 exhausting, resistance / supply zone).
 
-| # | Condition | Source | Weight |
-|---|-----------|--------|--------|
-| 1 | RSI ≤ 30 → Armed Long = 1 | SID Pro | Trigger |
-| 2 | MACD cross above signal (or divergence forming) | MACD_Cross Zero | 🔑 Highest conviction |
-| 3 | Price touching / piercing BB Lower | Standard Bollinger Bands | Extreme reached |
-| 4 | Volume Z-score > 1.0 | RVOL + Volume Z | Institutional |
-| 5 | Delta decelerating (sellers exhausting) | Volume Delta | Exhaustion |
-| 6 | Nearby structural support or demand zone | S&R + CAP Tools (S&D) | Floor beneath entry |
+| #   | Condition                                       | Source                   | Weight                |
+| --- | ----------------------------------------------- | ------------------------ | --------------------- |
+| 1   | RSI ≤ 30 → Armed Long = 1                       | SID Pro                  | Trigger               |
+| 2   | MACD cross above signal (or divergence forming) | MACD_Cross Zero          | 🔑 Highest conviction |
+| 3   | Price touching / piercing BB Lower              | Standard Bollinger Bands | Extreme reached       |
+| 4   | Volume Z-score > 1.0                            | RVOL + Volume Z          | Institutional         |
+| 5   | Delta decelerating (sellers exhausting)         | Volume Delta             | Exhaustion            |
+| 6   | Nearby structural support or demand zone        | S&R + CAP Tools (S&D)    | Floor beneath entry   |
 
 **Scoring:** 6/6 = highest conviction · 5/6 = take with caution · 4/6 or fewer = pass.
 
@@ -65,14 +65,14 @@ Revised from the saved checklist, which had dropped Aroon. Aroon is re-added **a
 as a gate** — this keeps it consistent with `confluence_check.py` (Aroon = "colour only / NOT
 validated") and STRATEGIES.md (LORP verdict = MACD0 up AND LC Premium Buy).
 
-| # | Condition | Source | Role |
-|---|-----------|--------|------|
-| 1 | ADX > 20 + DI direction | ADX and DI | Trend strength gate |
-| 2 | RVOL Z-score > 1.0 | RVOL + Volume Z | Volume confirmation |
-| 3 | Volume Delta confirms direction | Volume Delta | Directional conviction |
-| 4 | BB width expanding | Bollinger Bands | Not compression |
-| 5 | MACD line vs signal line | MACD_Cross Zero | Momentum alignment |
-| 6 | Aroon not contradicting | Aroon Oscillator | No reversal warning ⚠️ (CONTEXT, not a gate) |
+| #   | Condition                       | Source           | Role                                        |
+| --- | ------------------------------- | ---------------- | ------------------------------------------- |
+| 1   | ADX > 20 + DI direction         | ADX and DI       | Trend strength gate                         |
+| 2   | RVOL Z-score > 1.0              | RVOL + Volume Z  | Volume confirmation                         |
+| 3   | Volume Delta confirms direction | Volume Delta     | Directional conviction                      |
+| 4   | BB width expanding              | Bollinger Bands  | Not compression                             |
+| 5   | MACD line vs signal line        | MACD_Cross Zero  | Momentum alignment                          |
+| 6   | Aroon not contradicting         | Aroon Oscillator | No reversal warning ⚠️ (CONTEXT, not a gate) |
 
 **How to read condition 6:** Aroon doesn't need to be bullish — it just shouldn't be screaming
 the opposite direction. If all five other conditions are green but Aroon is −51% with no sign of

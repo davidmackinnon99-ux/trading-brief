@@ -14,10 +14,10 @@ trades. 30 entries total (29 closed, 1 open). See `inputs/`, full run in `output
 
 ## Result
 
-| Bucket | Trades | Win rate | Avg win | Avg loss | Expectancy |
-|---|---|---|---|---|---|
-| **Extended** (Dist > 1.5) | 17 | 47% | +12.0% | −7.9% | **+1.49%/trade** |
-| **Not extended** (Dist ≤ 1.5) | 12 | 58% | +13.9% | −7.5% | **+4.97%/trade** |
+| Bucket                        | Trades | Win rate | Avg win | Avg loss | Expectancy       |
+| ----------------------------- | ------ | -------- | ------- | -------- | ---------------- |
+| **Extended** (Dist > 1.5)     | 17     | 47%      | +12.0%  | −7.9%    | **+1.49%/trade** |
+| **Not extended** (Dist ≤ 1.5) | 12     | 58%      | +13.9%  | −7.5%    | **+4.97%/trade** |
 
 ## Read
 

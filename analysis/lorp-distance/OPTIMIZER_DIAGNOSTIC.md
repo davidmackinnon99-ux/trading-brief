@@ -3,11 +3,11 @@
 Three Optuna studies (100 trials each, Sortino objective, **full-history in-sample** → optimistic).
 Sortino here is the optimizer's per-BAR basis (≈1/√holding of the adapter's per-TRADE Sortino).
 
-| Ticker | Best Sortino | Negative trials | Regime/vol explored? | Basin verdict |
-|---|---|---|---|---|
-| CIFR | **0.084** | 0 / 14 | regimethreshold varied | genuine positive edge |
-| OUST | **0.065** | 2 / 25 | regimethreshold varied | genuine positive edge |
-| IBM  | 0.016 | 25 / 55 | regime+vol FIXED OFF, adx fixed | marginal / edge-less |
+| Ticker | Best Sortino | Negative trials | Regime/vol explored?            | Basin verdict         |
+| ------ | ------------ | --------------- | ------------------------------- | --------------------- |
+| CIFR   | **0.084**    | 0 / 14          | regimethreshold varied          | genuine positive edge |
+| OUST   | **0.065**    | 2 / 25          | regimethreshold varied          | genuine positive edge |
+| IBM    | 0.016        | 25 / 55         | regime+vol FIXED OFF, adx fixed | marginal / edge-less  |
 
 ## Read
 

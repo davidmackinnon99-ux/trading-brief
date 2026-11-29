@@ -21,7 +21,7 @@ from losers).
 
 ## Members - snapshot 2026-06-08 (2-day window)
 | Symbol | Name | Close | %Chg | ADX | +DI | -DI | Grade | Sector |
-|--------|------|------:|-----:|----:|----:|----:|------:|--------|
+| ------ | ---- | ----: | ---: | --: | --: | --: | ----: | ------ |
 
 | NYSE:OSCR | Oscar Health Inc | 27.39 | 11.75 | 41.9 | 41.6 | 14.4 | 100.0 | Healthcare |
 | NYSE:PBI | Pitney Bowes Inc. | 16.94 | 0.50 | 39.0 | 37.3 | 15.5 | 99.9 | Industrials |

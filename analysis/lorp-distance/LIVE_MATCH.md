@@ -4,16 +4,16 @@ Pairs the live journal R-multiples (screenshot 2026-07-06) with the Distance-fro
 at the matching Buy entry in each ticker's CSV. This is GROUND-TRUTH outcome (not the
 systematic sim) on a set that now includes winners, so it breaks the earlier selection bias.
 
-| Ticker | Opened | Live R | Live P&L% | Entry Dist | Type | MACD0 at signal |
-|---|---|---|---|---|---|---|
-| OUST | 2026-06-30 | −1.01R | −18.95% | 2.88 | Breakout | ok |
-| BEAM | 2026-06-22 | −0.47R | −4.31% | 1.95 | Breakout | ok |
-| BE | 2026-06-22 | −1.04R | −11.36% | 2.56 | Breakout | ok |
-| CIFR | 2026-06-18 | −0.95R | −11.62% | 1.80 | Breakout | ok |
-| RSI | 2026-06-15 | −1.00R | −5.25% | 2.68 | Breakout | ok |
-| **TGTX** | 2026-06-09 | **+5.72R** | +9.69% | **2.15** | Breakout | ok |
-| TSM | 2026-06-15 | −1.03R | −3.53% | 0.87 | Trend | **FAILED** |
-| AVLV | 2026-06-12 | −1.03R | −1.30% | 1.14 | Trend | **FAILED** |
+| Ticker   | Opened     | Live R     | Live P&L% | Entry Dist | Type     | MACD0 at signal |
+| -------- | ---------- | ---------- | --------- | ---------- | -------- | --------------- |
+| OUST     | 2026-06-30 | −1.01R     | −18.95%   | 2.88       | Breakout | ok              |
+| BEAM     | 2026-06-22 | −0.47R     | −4.31%    | 1.95       | Breakout | ok              |
+| BE       | 2026-06-22 | −1.04R     | −11.36%   | 2.56       | Breakout | ok              |
+| CIFR     | 2026-06-18 | −0.95R     | −11.62%   | 1.80       | Breakout | ok              |
+| RSI      | 2026-06-15 | −1.00R     | −5.25%    | 2.68       | Breakout | ok              |
+| **TGTX** | 2026-06-09 | **+5.72R** | +9.69%    | **2.15**   | Breakout | ok              |
+| TSM      | 2026-06-15 | −1.03R     | −3.53%    | 0.87       | Trend    | **FAILED**      |
+| AVLV     | 2026-06-12 | −1.03R     | −1.30%    | 1.14       | Trend    | **FAILED**      |
 
 (AAL live 2026-06-12 winner not matched: its CSV Buy is 2026-06-24, not near the live open — needs a look.)
 

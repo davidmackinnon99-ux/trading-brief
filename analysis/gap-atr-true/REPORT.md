@@ -14,10 +14,10 @@ Scripts: `true_gap_atr.py`, `compare.py`. Output kept out of repo
 - Rank agreement with the proxy is only ~0.4: many trades land in a different bucket.
 
 ## Win rate by true Gap/ATR
-| Longs (n=1,061) | <1.0 | 1.0–1.5 | 1.5–2.0 | 2.0–3.0 | 3.0–4.0 | >4.0 |
-|---|---|---|---|---|---|---|
-| WR | 71% | **68%** | **80%** | 77% | **68%** | 72% |
-| 2020+ WR | 82% (n=28) | 75% | 80% | 78% | 61% (n=33) | 70% (n=10) |
+| Longs (n=1,061) | <1.0       | 1.0–1.5 | 1.5–2.0 | 2.0–3.0 | 3.0–4.0    | >4.0       |
+| --------------- | ---------- | ------- | ------- | ------- | ---------- | ---------- |
+| WR              | 71%        | **68%** | **80%** | 77%     | **68%**    | 72%        |
+| 2020+ WR        | 82% (n=28) | 75%     | 80%     | 78%     | 61% (n=33) | 70% (n=10) |
 
 Shorts (n=1,478): WR flat at 61–69% in every bucket, but mean return deteriorates as the
 stop widens: >3 ATR mean −1.4% / −3.7%; since 2020 −4.6% (3–4) and −19.4% (>4, n=13).

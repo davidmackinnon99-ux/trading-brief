@@ -17,13 +17,13 @@ strongest validated signal meets worst stop geometry.
 - **Framework read:** validated MACD0 gate = strong GO (do not skip — cf. TGTX +5.72R). Extension = **size down + watch the post-entry 3-bar gap**; scratch early if the gap narrows rather than feeding the fragile stop.
 - **Runner/reverter verdict:** pending — depends on MACD gap over the sessions after 07-02 (not in the entry-bar export; read live).
 
-| Field | Value |
-|---|---|
-| Entry date | 2026-07-02 |
-| Entry price | 252.44 |
-| Dist (ATR) | 3.85 |
-| MACD0 gap | +3.18 |
-| ADX | 30.5 |
-| 1.5-ATR stop | 241.42 |
-| Outcome | _open_ |
-| Exit date / R | _tbd_ |
+| Field         | Value      |
+| ------------- | ---------- |
+| Entry date    | 2026-07-02 |
+| Entry price   | 252.44     |
+| Dist (ATR)    | 3.85       |
+| MACD0 gap     | +3.18      |
+| ADX           | 30.5       |
+| 1.5-ATR stop  | 241.42     |
+| Outcome       | _open_     |
+| Exit date / R | _tbd_      |

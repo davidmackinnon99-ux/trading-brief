@@ -187,6 +187,7 @@ def main():
         c.update(outcome(c))
         if c['strategy'] == 'SID':
             a = aud.get((c['date'], c['symbol'].upper(), c['direction']), {})
+            if 'EARNINGS_NEAR' in (a.get('reasons') or ''): continue   # earnings within 14 trading days: never taken (29 Nov 2026)
             c.update(sid_outcome(c, a))
             c.update({k: v for k, v in a.items() if k not in ('close', 'atr')})
         c['taken'] = 'Y' if is_taken(c) else ''
@@ -255,12 +256,16 @@ def main():
               '|---|---|---:|---:|---:|---:|---:|---:|']
         order = ['Review now', 'Conditional', 'Exclude today', 'Data incomplete', '']
         for dr in ('Long', 'Short'):
-            for stt in order + ['TAKEN']:
-                g = [r for r in sid_done if r['direction'] == dr and (r['taken'] == 'Y' if stt == 'TAKEN' else (r.get('status') or '') == stt)]
+            room = lambda r: any(k in (r.get('reasons') or '') for k in ('INSIDE_OPPOSING_ZONE', 'HURDLE_NEAR'))
+            for stt in order + ['EXCL_ROOM', 'EXCL_OTHER', 'TAKEN']:
+                if stt == 'TAKEN': g = [r for r in sid_done if r['direction'] == dr and r['taken'] == 'Y']
+                elif stt == 'EXCL_ROOM': g = [r for r in sid_done if r['direction'] == dr and r.get('status') == 'Exclude today' and room(r)]
+                elif stt == 'EXCL_OTHER': g = [r for r in sid_done if r['direction'] == dr and r.get('status') == 'Exclude today' and not room(r)]
+                else: g = [r for r in sid_done if r['direction'] == dr and (r.get('status') or '') == stt]
                 if not g: continue
                 v = [r['sid_ret_stop'] for r in g if r.get('sid_ret_stop') is not None]
                 v0 = [r['sid_ret'] for r in g if r.get('sid_ret') is not None]
-                label = 'Taken (your trades)' if stt == 'TAKEN' else (stt or 'no triage record (no stop known)')
+                label = {'TAKEN': 'Taken (your trades)', 'EXCL_ROOM': '↳ excluded for room', 'EXCL_OTHER': '↳ excluded, other reasons'}.get(stt) or (stt or 'no triage record (no stop known)')
                 L.append(f"| {dr} | {label} | {len(g)} | {(sum(x > 0 for x in v) / len(v) * 100 if v else 0):.0f}% | "
                          f"{(mean(v) if v else 0):+.2f} | {pf(v)} | {sum(r.get('stopped') == 'Y' for r in g)} | {(mean(v0) if v0 else 0):+.2f} |")
         L += ['', 'Small, single-period sample (from Oct 2026) — a progress check, not proof.']

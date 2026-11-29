@@ -10,18 +10,18 @@ CSV reconstruction (see Methodology note).
 ## 2026-06-05 — February sweep closed; Crossover Lag 2→5 validated (ODFL)
 
 ### Confirmed current LC Premium kernel settings
-| Parameter        | Value | Status                                  |
-|------------------|-------|-----------------------------------------|
-| Relative Weight  | 20    | moved 8→20 (Feb rec) — in target band   |
-| Neighbors        | 15    | moved 10→15 (Feb rec) — in target band  |
-| Regression Level | 15    | (was 25)                                |
-| Lookback Window  | 10    | unchanged                               |
-| Crossover Lag    | 5     | moved 2→5 — validated this session      |
-| Max Bars Back    | 3000  | truncates signals to Aug 2014 (~12 yr)  |
+| Parameter        | Value | Status                                 |
+| ---------------- | ----- | -------------------------------------- |
+| Relative Weight  | 20    | moved 8→20 (Feb rec) — in target band  |
+| Neighbors        | 15    | moved 10→15 (Feb rec) — in target band |
+| Regression Level | 15    | (was 25)                               |
+| Lookback Window  | 10    | unchanged                              |
+| Crossover Lag    | 5     | moved 2→5 — validated this session     |
+| Max Bars Back    | 3000  | truncates signals to Aug 2014 (~12 yr) |
 
 ### ODFL Crossover Lag sweep (TV Strategy Tester, full layout, MBB 3000)
 | Metric        | Lag = 2 | Lag = 5 |
-|---------------|---------|---------|
+| ------------- | ------- | ------- |
 | Total trades  | 41      | 45      |
 | Win rate      | 58.5%   | 62.2%   |
 | Profit factor | 1.41    | 1.56    |
