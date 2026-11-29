@@ -45,7 +45,7 @@ _cache = {}
 def bars(sym):
     if sym in _cache: return _cache[sym]
     y = sym.replace('.', '-')
-    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{y}?range=6mo&interval=1d'
+    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{y}?range=1y&interval=1d'
     out = []
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -62,13 +62,61 @@ def bars(sym):
     time.sleep(0.3)
     return out
 
+SID_EXPIRY = 15   # sessions: RSI 50 must be reached within this many (matches sid-outcomes.cjs)
+AUDIT_DIR = os.path.expanduser('~/.tradingview-mcp/briefs')
+
+def rsi_series(closes, n=14):
+    out = [None] * len(closes)
+    if len(closes) <= n: return out
+    g = [max(closes[i] - closes[i-1], 0) for i in range(1, len(closes))]
+    l = [max(closes[i-1] - closes[i], 0) for i in range(1, len(closes))]
+    ag, al = sum(g[:n]) / n, sum(l[:n]) / n
+    out[n] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    for i in range(n + 1, len(closes)):
+        ag = (ag * (n - 1) + g[i-1]) / n; al = (al * (n - 1) + l[i-1]) / n
+        out[i] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    return out
+
+def sid_outcome(c):
+    """SID-style result (29 Nov 2026): entry = open of the first session after the brief; exit = close of the first
+    session where RSI(14) is back across 50 (long >= 50, short <= 50), within SID_EXPIRY sessions. No stop modelled."""
+    allb = bars(c['symbol'])
+    i0 = next((i for i, x in enumerate(allb) if x[0] >= c['date']), None)
+    r = dict(rsi50='', bars_to_rsi50='', sid_ret=None)
+    if i0 is None: return r
+    rs = rsi_series([x[4] for x in allb]); sign = -1 if c['direction'] == 'Short' else 1; e = allb[i0][1]
+    for k in range(i0, min(i0 + SID_EXPIRY, len(allb))):
+        if rs[k] is not None and (rs[k] >= 50 if sign > 0 else rs[k] <= 50):
+            r.update(rsi50='Y', bars_to_rsi50=k - i0 + 1, sid_ret=round(sign * (allb[k][4] / e - 1) * 100, 2)); return r
+    n = min(i0 + SID_EXPIRY, len(allb)) - i0
+    if n >= SID_EXPIRY:
+        r.update(rsi50='N', sid_ret=round(sign * (allb[i0 + SID_EXPIRY - 1][4] / e - 1) * 100, 2))
+    return r
+
+def audit_index():
+    """(brief_date, bare symbol, Long/Short) -> triage status, reasons, Gap/ATR, RVOL from the SID audit records."""
+    idx = {}
+    for f in sorted(glob.glob(os.path.join(AUDIT_DIR, 'brief-*-sid-audit.json'))):
+        try: recs = json.load(open(f)).get('records', [])
+        except Exception: continue
+        for rec in recs:
+            bare = rec.get('symbol', '').split(':')[-1].upper()
+            dr = 'Long' if rec.get('direction') == 'long' else 'Short'
+            raw = rec.get('raw') or {}; der = rec.get('derived') or {}
+            idx[(rec.get('brief_date'), bare, dr)] = dict(
+                status=der.get('status') or rec.get('status') or '',
+                reasons=' '.join(der.get('reasons') or rec.get('reason_codes') or []),
+                gatr=raw.get('gatr'), rvol=round(raw['rvol'], 2) if isinstance(raw.get('rvol'), (int, float)) else None,
+                rsi_alert=raw.get('rsi'))
+    return idx
+
 def outcome(c):
     b = [x for x in bars(c['symbol']) if x[0] >= c['date']]
     r = dict(entry_date='', entry=None, sessions=0)
     if not b: return r
     sign = -1 if c['direction'] == 'Short' else 1
     e = b[0][1]; r['entry_date'] = b[0][0]; r['entry'] = round(e, 4)
-    win = b[:HORIZON]; r['sessions'] = len(win)
+    win = b[:HORIZON]; r['sessions'] = len(win); r['sessions_total'] = len(b)
     for n in CHECKS:
         if len(win) >= n:
             r[f'ret_d{n}'] = round(sign * (win[n-1][4] / e - 1) * 100, 2)
@@ -123,13 +171,18 @@ def main():
             if -2 <= (dt.date.fromisoformat(o) - d0).days <= 5: return True
         return False
     rows = []
+    aud = audit_index()
     for c in candidates():
         c.update(outcome(c))
+        if c['strategy'] == 'SID':
+            c.update(sid_outcome(c))
+            c.update(aud.get((c['date'], c['symbol'].upper(), c['direction']), {}))
         c['taken'] = 'Y' if is_taken(c) else ''
         rows.append(c)
     rows.sort(key=lambda r: (r['date'], r['strategy'], r['symbol']))
     cols = ['date', 'strategy', 'direction', 'symbol', 'detail', 'brief_price', 'taken', 'entry_date', 'entry', 'sessions'] + \
-           [f'ret_d{n}' for n in CHECKS] + ['mfe_d5', 'mae_d5', 'mfe_d10', 'mae_d10']
+           [f'ret_d{n}' for n in CHECKS] + ['mfe_d5', 'mae_d5', 'mfe_d10', 'mae_d10',
+           'rsi50', 'bars_to_rsi50', 'sid_ret', 'status', 'reasons', 'gatr', 'rvol', 'rsi_alert']
     with open(OUT, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore'); w.writeheader(); w.writerows(rows)
 
@@ -163,6 +216,39 @@ def main():
     for r in recent:
         L.append(f"| {r['date']} | {r['strategy']} {r['direction'] if r['strategy']=='SID' else ''} | {r['symbol']} | {r['taken']} | "
                  f"{f_(r.get('ret_d1'))} | {f_(r.get('ret_d3'))} | {f_(r.get('ret_d5'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {f_(r.get('ret_d10'))} |")
+    # ── Reached day 5 / day 10 on this run (29 Nov 2026): did each entry work? ──
+    yn = lambda r: '' if r['strategy'] != 'SID' else (f"Y ({r['bars_to_rsi50']})" if r.get('rsi50') == 'Y' else 'N' if r.get('rsi50') == 'N' else 'not yet')
+    for n in (5, 10):
+        just = [r for r in rows if r.get('sessions_total') == n]
+        if not just: continue
+        L += ['', f'## Reached day {n} on this run — did the entry work?', '',
+              '| Brief | Strategy | Symbol | Taken | Triage | Gap/ATR | Day 1 | Day 5 | Day 10 | Best 5d | Worst 5d | RSI 50 (bars) | SID result |',
+              '|---|---|---|:-:|---|---:|---:|---:|---:|---:|---:|---|---:|']
+        for r in sorted(just, key=lambda r: (r['strategy'], r['direction'], r['symbol'])):
+            L.append(f"| {r['date']} | {r['strategy']} {r['direction'] if r['strategy']=='SID' else ''} | {r['symbol']} | {r['taken']} | "
+                     f"{r.get('status') or ''} | {'' if not isinstance(r.get('gatr'), (int, float)) else f"{r['gatr']:.2f}"} | {f_(r.get('ret_d1'))} | {f_(r.get('ret_d5'))} | "
+                     f"{f_(r.get('ret_d10'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {yn(r)} | {f_(r.get('sid_ret'))} |")
+
+    # ── Running scorecard: does the brief's SID triage pick the better ones? ──
+    def pf(v):
+        g = sum(x for x in v if x > 0); l = -sum(x for x in v if x < 0)
+        return '–' if not v else ('inf' if l == 0 else f'{g / l:.2f}')
+    sid_done = [r for r in rows if r['strategy'] == 'SID' and r.get('rsi50') in ('Y', 'N')]
+    if sid_done:
+        L += ['', '## SID scorecard — triage status vs outcome (all candidates with a finished 15-session window)', '',
+              'RSI 50 reached = SID target hit within 15 sessions. SID result = entry at the next open, exit at the close of the '
+              'RSI 50 cross (or day 15); no stop modelled.', '',
+              '| Direction | Triage status | n | RSI 50 reached | Avg SID result | PF | Avg day 5 |', '|---|---|---:|---:|---:|---:|---:|']
+        order = ['Review now', 'Conditional', 'Exclude today', 'Data incomplete', '']
+        for dr in ('Long', 'Short'):
+            for stt in order:
+                g = [r for r in sid_done if r['direction'] == dr and (r.get('status') or '') == stt]
+                if not g: continue
+                v = [r['sid_ret'] for r in g if r.get('sid_ret') is not None]; d5 = [r['ret_d5'] for r in g if r.get('ret_d5') is not None]
+                L.append(f"| {dr} | {stt or 'no triage record'} | {len(g)} | {sum(r['rsi50'] == 'Y' for r in g) / len(g) * 100:.0f}% | "
+                         f"{mean(v):+.2f} | {pf(v)} | {(mean(d5) if d5 else 0):+.2f} |")
+        L += ['', 'Still a small, single-period sample (from Oct 2026) — read as a progress check, not proof.']
+
     newest = sorted([r for r in rows if r.get('ret_d5') is None and (r.get('sessions') or 0) >= 1], key=lambda r: (r['date'], r['strategy'], r['symbol']), reverse=True)[:40]
     if newest:
         L += ['', '## Newest candidates (fewer than 5 sessions so far)', '',
