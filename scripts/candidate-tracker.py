@@ -22,6 +22,7 @@ OUT = os.path.join(REPO, 'data', 'candidate_tracker.csv')
 TAKEN = os.path.join(REPO, 'data', 'taken.csv')
 REVIEW = os.path.join(BRIEFS, 'candidate-review-latest.md')
 HORIZON = 10
+INDEXES = {'SPX', 'NDX', 'DJI', 'VIX', 'RUT', 'COMP', 'IXIC', 'RUSSELL', 'SPXEW', 'OEX', 'NYA'}   # plus futures (ticker contains '!')   # not tradeable candidates (29 Nov 2026)
 CHECKS = (1, 3, 5, 10)
 
 def candidates():
@@ -29,7 +30,7 @@ def candidates():
     for f in sorted(glob.glob(os.path.join(BRIEFS, 'brief-*-data.csv'))):
         d = re.search(r'brief-(\d{4}-\d{2}-\d{2})-data', f).group(1)
         for r in csv.DictReader(open(f, encoding='utf-8-sig')):
-            if (r.get('Section') or '').strip() == 'SID' and r.get('Type') in ('Long', 'Short'):
+            if (r.get('Section') or '').strip() == 'SID' and r.get('Type') in ('Long', 'Short') and r['Ticker'].upper() not in INDEXES and '!' not in r['Ticker']:
                 c[(d, r['Ticker'], 'SID')] = dict(date=d, symbol=r['Ticker'], strategy='SID',
                     direction=r['Type'], brief_price=r.get('Price', ''), detail='')
     lp = os.path.join(REPO, 'data', 'lorp_signal_log.csv')
@@ -134,6 +135,13 @@ def main():
     for r in recent:
         L.append(f"| {r['date']} | {r['strategy']} {r['direction'] if r['strategy']=='SID' else ''} | {r['symbol']} | {r['taken']} | "
                  f"{f_(r.get('ret_d1'))} | {f_(r.get('ret_d3'))} | {f_(r.get('ret_d5'))} | {f_(r.get('mfe_d5'))} | {f_(r.get('mae_d5'))} | {f_(r.get('ret_d10'))} |")
+    newest = sorted([r for r in rows if r.get('ret_d5') is None and (r.get('sessions') or 0) >= 1], key=lambda r: (r['date'], r['strategy'], r['symbol']), reverse=True)[:40]
+    if newest:
+        L += ['', '## Newest candidates (fewer than 5 sessions so far)', '',
+              '| Brief | Strategy | Symbol | Taken | Sessions | Day 1 | Day 3 |', '|---|---|---|:-:|---:|---:|---:|']
+        for r in newest:
+            L.append(f"| {r['date']} | {r['strategy']} {r['direction'] if r['strategy']=='SID' else ''} | {r['symbol']} | {r['taken']} | "
+                     f"{r.get('sessions', 0)} | {f_(r.get('ret_d1'))} | {f_(r.get('ret_d3'))} |")
     L += ['', f'Full table: `data/candidate_tracker.csv` ({len(rows)} candidates). '
           'Taken trades come from `data/taken.csv` (STB My Trades: opened,symbol,side), refreshed when Claude pulls your STB trade list.']
     open(REVIEW, 'w').write('\n'.join(L) + '\n')

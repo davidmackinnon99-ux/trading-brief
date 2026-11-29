@@ -840,14 +840,29 @@ function passesPriceRange(s) {
   outsidePriceRange.set(bare.toUpperCase(), px);
   return false;
 }
+// Indexes are not tradeable candidates (29 Nov 2026: SPX scanned as SP_DLY:SPX and reached the candidate tracker).
+const INDEX_FEED = /^(SP|SP_DLY|TVC|DJ|DJ_DLY|CBOE|CBOE_DLY|INDEX|NASDAQ_DLY|NYSE_DLY|RUSSELL|CBOT|CME|ECONOMICS)$/;
+const INDEX_TICKERS = new Set(['SPX', 'NDX', 'DJI', 'VIX', 'RUT', 'COMP', 'IXIC', 'RUSSELL', 'SPXEW', 'OEX', 'NYA']);
+const indexesDropped = new Set();
+function notIndex(s) {
+  if (!s) return true;
+  const resolved = String(s.state?.symbol || s.symbol || '');
+  const ex = resolved.includes(':') ? resolved.split(':')[0].toUpperCase() : '';
+  const bare = (resolved.includes(':') ? resolved.split(':')[1] : resolved).toUpperCase();
+  const listed = String(s.symbol || ''), listedBare = listed.includes(':') ? listed.split(':')[1] : listed;
+  if (lorpContextOnlySet.has(listedBare) || lorpContextOnlySet.has(listed)) return true;   // PRE MARKET CHECKLIST etc. keep their indexes/futures
+  if (INDEX_FEED.test(ex) || INDEX_TICKERS.has(bare) || bare.includes('!')) { indexesDropped.add(bare); return false; }
+  return true;
+}
 function priceRangeNote() {
+  if (indexesDropped.size) console.log(`\n> 📉 Indexes are not candidates — dropped: ${[...indexesDropped].join(', ')} (remove from the SID watchlist sections to stop alerts)`);
   if (!outsidePriceRange.size) return;
   const list = [...outsidePriceRange.entries()].sort((a, b) => a[1] - b[1]).map(([t, px]) => `${t} $${px.toFixed(2)}`).join(', ');
   console.log(`\n> 💲 Outside the $${MIN_PRICE}-$${MAX_PRICE} candidate range — not included as SID/LORP candidates (remove from the TradingView watchlist to stop alerts): ${list}`);
 }
 
 // ── Process SID brief (from SID layout scan) ─────────────────────
-const sidResults = sidBrief ? sidBrief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol) && !SID_LEVERAGED_EXCLUDE.has(s.symbol.includes(':') ? s.symbol.split(':')[1] : s.symbol) && passesPriceRange(s)).map(s => {
+const sidResults = sidBrief ? sidBrief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol) && !SID_LEVERAGED_EXCLUDE.has(s.symbol.includes(':') ? s.symbol.split(':')[1] : s.symbol) && notIndex(s) && passesPriceRange(s)).map(s => {
   if (s.error) return { sym: s.symbol, error: s.error };
   const studies = s.indicators?.studies || [];
   const price   = s.quote?.last;
@@ -1446,7 +1461,7 @@ if (DEBUG) {
 }
 
 // ── Extract per symbol ───────────────────────────────────────────
-const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol) && passesPriceRange(s)).map(s => {
+const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol) && notIndex(s) && passesPriceRange(s)).map(s => {
   if (s.error) return { sym: s.symbol, error: s.error };
 
   const studies = s.indicators?.studies || [];
