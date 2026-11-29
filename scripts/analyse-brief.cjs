@@ -2552,7 +2552,8 @@ if (!VERBOSE) {
     })();
 
     return {
-      entry: [r.sym, sigStr, `$${fmt(r.price)}`, barStr, dipStr, histStr, patStr],
+      // 30 Nov 2026 (David): ADX added to section 1 after Signals (LORP has no Side column — long-only).
+      entry: [r.sym, sigStr, adxStr, `$${fmt(r.price)}`, barStr, dipStr, histStr, patStr],
       // layout v2 (24 Nov 2026): Path/First hurdle/Room/CAP/SD and AVWAP dropped — CAP is on LORP Clean,
       // AVWAP hidden, SD removed by David. (pathStr/capStr/avwapStr/sdStr kept for the CSV/log paths.)
       path: [r.sym, macd0Str, diStr, adxStr, rvolStr, vdBrief, atrBrief, distStr],
@@ -2574,7 +2575,7 @@ if (!VERBOSE) {
       console.log('');
     };
     if (!keyOnly) {
-    render('1. Entry, structure & ticker history', 'entry', ['Ticker', 'Signals', 'Price', 'Bar', 'Structure', 'Matching history', 'Pattern'], new Set([2, 3]));
+    render('1. Entry, structure & ticker history', 'entry', ['Ticker', 'Signals', 'ADX', 'Price', 'Bar', 'Structure', 'Matching history', 'Pattern'], new Set([3, 4]));
     console.log('• Bar = signal candle’s high–low in ATR (⚠️ ≥1.5, 🚩 ≥2.0 — big entry candle = chasing; context, not a gate)');
     console.log('• Matching history = this ticker’s prior adapter results for the current PB / TREND / OTHER structure, using the adapter’s selected test range and exits; fewer than 6 trades is always labelled small. It is a triage flag, not a gate.\n');
     render('2. Momentum', 'path', ['Ticker', 'MACD0', 'DI', 'ADX', 'RVOL', 'VD', 'ATR%', 'Kernel dist'], new Set([4, 5, 6, 7]));
@@ -2980,7 +2981,8 @@ if (!VERBOSE) {
         if (t.dir !== 'long' && g >= 20) out += ' ⚠️';
         return out;
       };
-      mdTable(['Ticker', 'Side', 'RSI', 'Status', 'DI', 'Price', 'Path', 'First hurdle', 'Room'],
+      // 30 Nov 2026 (David): ADX column after Side (same value/arrow as section 2's ADX).
+      mdTable(['Ticker', 'Side', 'ADX', 'RSI', 'Status', 'DI', 'Price', 'Path', 'First hurdle', 'Room'],
         primary.map(t => {
           const r = rowOf.get(t.sym);
           // 13 Nov 2026 (David): section 1 stays structural, but flag ⚠️ when section 2 carries a
@@ -2988,10 +2990,11 @@ if (!VERBOSE) {
           const gW = r.gatrRatio != null && (t.dir === 'long' ? r.gatrRatio >= 3.0 : r.gatrRatio > 3.0);
           const s2Warn = (t.warnings || []).length > 0 || gW;
           const rsi = r.triageRaw && r.triageRaw.rsi != null ? Number(r.triageRaw.rsi).toFixed(1) : '-';
-          return [T.bare(t.sym), t.dir === 'long' ? 'Long' : 'Short', rsi, t.status + (s2Warn ? ' ⚠️' : ''), diCell(t), fmt(r.triageRaw.close ?? r.price), t.path,
+          const adx = t.cells && t.cells.adx ? t.cells.adx.replace('rising', '↑').replace('falling', '↓').replace('flat', '→') : 'n/a';
+          return [T.bare(t.sym), t.dir === 'long' ? 'Long' : 'Short', adx, rsi, t.status + (s2Warn ? ' ⚠️' : ''), diCell(t), fmt(r.triageRaw.close ?? r.price), t.path,
             t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '-',
             t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '-'];
-        }), new Set([2, 5, 8]));
+        }), new Set([3, 6, 9]));
       console.log('\n**Section 1 Keys:**\n');
       console.log([
         '• ⚠️ on Status = structure OK but section 2 has a caution (Gap/ATR long ≥ 3.0 / short > 3.0, short buyer DI ≥ 20 or long unusual stretch)',
