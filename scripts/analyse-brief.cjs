@@ -624,6 +624,8 @@ const macdSepSid  = macdSepIndex(sidBrief);
 // Load previous brief for ADX slope (↑/↓ direction arrow in ADX Breakout section)
 // Looks back up to 7 calendar days for the most recent prior main brief file.
 const prevAdxMap    = {};
+// 30 Nov 2026 (David): ADX ~3 trading days before the signal bar, for the short "✓ ADX falling" tick.
+const adxSlopeMap   = new Map();
 const prevDiPlusMap  = {};
 const prevDiMinusMap = {};
 const prevSigMap     = {};   // ticker -> Set of signal markers fired in the most recent prior brief (freshness de-dup)
@@ -1247,6 +1249,7 @@ function buildSidTriage(fired) {
     const h = hist.get(bareSym(r.sym)) || [];
     const h3 = pick(h, [3, 4, 2]);
     const h1 = pick(h, [1, 2]);
+    adxSlopeMap.set(r.sym, h3 && h3.adx != null ? { adx3: h3.adx, bars: h3.tdAgo } : null);
     const ev = events.get(bareSym(r.sym));
     const barDate = etDateOf(tr.barTime);
     let earnings = null;
@@ -2948,7 +2951,16 @@ if (!VERBOSE) {
         if (t.dir === 'long' && g != null && g >= 3.0) out.push('Gap/ATR 3.0+ (weak long band)');
         if (t.dir !== 'long' && g != null && g > 3.0) out.push('Gap/ATR >3.0 (short tail-loss risk)');
         if (t.dir !== 'long' && sidMarket && sidMarket.stress === false) out.push('Non-stress short');
+        if (adxFallingShort(t)) out.push('✓ ADX falling');
         return out;
+      }
+      // 30 Nov 2026 (David): shorts entered with ADX falling over ~3 bars (< −0.5) — corrected engine 63% vs 49% WR,
+      // PF 1.52 vs 0.87, 30% vs 46% stops (trading-indicators analysis/sid-di-zones/ADX_SLOPE_RESULTS.md). Supportive only.
+      function adxFallingShort(t) {
+        if (t.dir === 'long') return null;
+        const r = rowOf.get(t.sym), h = adxSlopeMap.get(t.sym);
+        if (!r || r.adx == null || !h) return null;
+        return r.adx - h.adx3 < -0.5 ? { from: h.adx3, to: r.adx } : null;
       }
       // DI flags (David, 12 Nov 2026 — items 2 & 4 of the DI/ADX review; info only, never a gate).
       // DI against = DI+ − DI− for shorts, DI− − DI+ for longs. Source: analysis/sid-whipsaw.
@@ -3029,7 +3041,7 @@ if (!VERBOSE) {
         '• Gap/ATR (SID setup extreme vs signal close ÷ ATR14) ⭐ = long 1.0–2.0, the best long band · ⚠️ = long ≥ 3.0 (weakest band) or short > 3.0 (tail-loss risk)',
         '• Body = short signal-candle body in ATR, ▲ = top quartile (favourable short context; no threshold rule)',
         '• History = this ticker’s corrected-engine SID record in this direction (wins/trades, win rate, PF); Unrated below 10 trades; n/a = not in the research archive; descriptive only, never a gate',
-        '• Cautions are separate flags, not a score.',
+        '• Cautions are separate flags, not a score. ✓ ADX falling = short entered with ADX down > 0.5 over ~3 bars (supportive, not a gate).',
       ].join('\n'));
       printSidCallouts();   // layout v2: validated-caution call-outs sit with section 2
       console.log('\n**3. Price, sector & event context**\n');
@@ -3059,6 +3071,8 @@ if (!VERBOSE) {
       const diSup = rvS.filter(r => { const g = diGap(r); return g != null && g < 10; });
       if (diSup.length) console.log(`\n> ✓ SHORT DI supportive — DI against < 10 (best short group: +0.03% avg, 29% whipsaw): ${diSup.map(r => `${T.bare(r.sym)} (${diGap(r).toFixed(0)})`).join(', ')}`);
       const rough = rv.filter(r => r.isLongPass && diGap(r) != null && -diGap(r) >= 20);
+      { const af = primary.filter(t => adxFallingShort(t));
+        if (af.length) console.log(`\n> ✓ SHORT ADX falling at entry (corrected engine: 63% vs 49% win rate, PF 1.52 vs 0.87, 30% vs 46% stopped out; supportive, not a gate — only ~11% of shorts qualify): ${af.map(t => { const a = adxFallingShort(t); return `${T.bare(t.sym)} (${a.from.toFixed(0)}→${a.to.toFixed(0)})`; }).join(', ')}`); }
       if (rough.length) console.log(`\n> ℹ️ LONG rough ride — sellers lead the DI by ≥ 20 (corrected engine: 55% vs 67% win rate, PF 1.10 vs 1.52, 39% vs 30% stopped out; a heads-up, not a skip — the bigger the lead, the rougher): ${rough.map(r => `${T.bare(r.sym)} (${(-diGap(r)).toFixed(0)})`).join(', ')}`);
       const ustr = primary.filter(t => (t.warnings || []).includes('LONG_UNUSUAL_STRETCH'));
       if (ustr.length) console.log(`\n> ⚠️ LONG unusual stretch — further below the BB mid than this stock usually goes (top 20% of its own 500 bars; 63% vs 78% WR, flagged losers larger): ${ustr.map(t => `${T.bare(t.sym)} (P${Math.round(t.stretchPctl)})`).join(', ')}`);
