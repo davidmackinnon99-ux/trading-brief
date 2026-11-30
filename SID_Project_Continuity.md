@@ -174,7 +174,7 @@ histogram keeps converging post-entry.
 ## 4. Validated findings still standing
 - **Pre-entry danger flags (2+ = avoid):** F1 Gap/ATR < 1.5 · F2 ADX 20–25 (per STRATEGIES.md)
   · F3 MACD0 normalised <5 or >95 · F4 RVOL < 0.75. Worst combo F1+RVOL<1.0 = 64% SL.
-- **RVOL:** <0.75 = 50–68% SL; >2.0 = 72% WR. **ATR%:** <2% tight-SL trap; >3% reduce size.
+- **RVOL:** <0.75 = 50–68% SL; >2.0 = 72% WR. ⚠️ SUPERSEDED for SID by the corrected-engine RVOL test (`analysis/sid-rvol/RESULTS_V10.5.25.md`): longs with RVOL < 0.8 did *better* (PF 2.06 vs 1.27, avg loss −3.9% vs −6.0%, all three periods); shorts with RVOL < 0.8 did worse (45.5% vs 53.7% WR, PF 0.76 vs 0.98, 49% vs 41% stops). Re-confirmed 30 Nov 2026 (PEGA discussion). **ATR%:** <2% tight-SL trap; >3% reduce size.
 - **SL distance:** main stop-hit predictor — <2% hit >70%; wider safer.
 - **Sectors:** favour Financials, Real Estate, Utilities, Consumer Defensive, **ETFs** (~4.0
   PF). Avoid Energy, Technology, Materials, Communication.
