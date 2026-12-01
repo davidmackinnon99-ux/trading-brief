@@ -1,7 +1,7 @@
 # SID Strategy — Project Continuity
 
 **Living doc — git is the version history (no more numbered copies).**
-**Last updated:** 28 November 2026
+**Last updated:** 1 December 2026
 **Supersedes:** SID_Project_Continuity_9 (29 Mar 2026) + the iCloud `v10` draft — both archive only.
 **Strategy:** SID Strategy v10.5.21 (backtest) · **Indicator:** SID Trading Signals Pro v8.5.22 (entry+confluence) — code in `~/Trading Indicators` repo, `current/` folder; what is on each chart is in that repo's `CHART_INVENTORY.md`
 
@@ -171,13 +171,35 @@ histogram keeps converging post-entry.
 
 ---
 
-## 4. Validated findings still standing
-- **Pre-entry danger flags (2+ = avoid):** F1 Gap/ATR < 1.5 · F2 ADX 20–25 (per STRATEGIES.md)
-  · F3 MACD0 normalised <5 or >95 · F4 RVOL < 0.75. Worst combo F1+RVOL<1.0 = 64% SL.
-- **RVOL:** <0.75 = 50–68% SL; >2.0 = 72% WR. ⚠️ SUPERSEDED for SID by the corrected-engine RVOL test (`analysis/sid-rvol/RESULTS_V10.5.25.md`): longs with RVOL < 0.8 did *better* (PF 2.06 vs 1.27, avg loss −3.9% vs −6.0%, all three periods); shorts with RVOL < 0.8 did worse (45.5% vs 53.7% WR, PF 0.76 vs 0.98, 49% vs 41% stops). Re-confirmed 30 Nov 2026 (PEGA discussion). **ATR%:** <2% tight-SL trap; >3% reduce size.
-- **SL distance:** main stop-hit predictor — <2% hit >70%; wider safer.
-- **Sectors:** favour Financials, Real Estate, Utilities, Consumer Defensive, **ETFs** (~4.0
-  PF). Avoid Energy, Technology, Materials, Communication.
+## 4. Findings register (rewritten 1 Dec 2026)
+**Rule for this section:** only findings re-tested on the corrected engine (v10.5.25+ outcomes) may be quoted as
+rules or used in the brief. Anything older is listed as superseded / not re-tested and must not be quoted as a rule.
+
+**Confirmed on the corrected engine (in the brief):**
+- Gap/ATR (anchored SID stop): long ⭐ 1.0–2.0; caution long ≥ 3.0 / short > 3.0. No caution for low Gap/ATR (old < 1.5 dropped).
+- Long "rough ride": sellers lead the DI by ≥ 20 → 55% vs 67% WR, more stops. Heads-up, not a skip.
+- Short buyer DI ≥ 20 → more stops / lower completion. Short ADX falling at entry → supportive tick.
+- Long unusual stretch below BB mid (own 500 bars, ≥ P80) → caution in calm markets (STRETCH_RESULTS.md).
+- Long far below SMA50 (own 500 bars, ≥ P90) → 56% vs 68% WR, 41% vs 26% stopped, average not worse
+  (analysis/sid-sma50-stockwr, 1 Dec 2026). Caution only.
+
+**Tested on the corrected engine — NOT a warning:**
+- RVOL: SID longs with RVOL < 0.8 did *better* (PF 2.06 vs 1.27); shorts < 0.8 worse (context only). Not a SID filter.
+- ATR% (analysis/sid-atr-pct, 1 Dec 2026): win rate flat across bands (61–65% longs); ATR% ≥ 5 longs had higher average
+  returns but ~4× larger average losses in % (−12.5% vs −2.7%). Position-sizing arithmetic only — size by stop distance.
+- Stock's own previous SID long win rate (analysis/sid-sma50-stockwr, 1 Dec 2026): does not predict the next trade
+  (rank corr +0.04; < 60% vs rest CI spans zero). SID Stretch v1.5 shows it as descriptive history only.
+- Sector rotation direction (Supported/Opposed): no reliable expectancy effect (21 Nov) — display context only.
+
+**Superseded / not re-tested — do not quote as rules:**
+- Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
+- "ATR% < 2% tight-SL trap; > 3% reduce size" — older engine; superseded by the ATR% test above.
+- "SL distance < 2% hit > 70%" — older engine, not re-tested.
+- Sector list ("favour Financials… avoid Energy…"): from the Mar 2026 99-ticker report, post-2020, ticker-averaged.
+  Energy = 4 tickers (long 44.2% / short 42.5% WR). Earlier copies here wrongly made it a general "avoid" and listed
+  Communication (viable for shorts in the source). The corrected trade sets contain no Energy stocks, so it cannot be
+  re-tested yet. Not a rule.
+
 - **Direction:** longs primary (~55% post-2020, PF ~2); shorts weaker (~47%) — bear regime,
   viable sectors, ADX>25, smaller size.
 - **Exit:** RSI re-entry into OS/OB marks a troubled trade (10% vs 70% WR — observational), but a 21 Nov 2026
@@ -844,6 +866,36 @@ Shown in the Caution column of SID table 2 plus a callout line under the tables 
   `~/Trading Indicators/continuity/` (gitignored), which Google Drive syncs. iCloud copy dropped; git post-commit hook disabled. 29 Nov: David removed iCloud Working Files/Trading from Safe Files; LORP watchlist moved into the repo (`data/lorp_watchlist.json`). Temp Trading Inbox (Drive) is now a drop box only — the pickup job clears files once they are in ~/Downloads/Briefs or SBT_Latest (see LORP continuity).
 - **Open:** whole-number stop rounding on low-priced stocks (David at install); V 18 Jan 2023 high $224.99 (TV) vs
   $225.85 (SOW); gate ATR SL v2.9 blue lines with the toggle?; strategy "Show ATR SL lines" off by default?
+
+## 2z. SID Stretch v1.5 — per-stock win rate replaces the fixed 78% — 1 December 2026
+- **Issue (David):** every chart showed "SID longs at this stretch: 78% WR (normal)" whatever the stretch. In v1.2–v1.4
+  that line was fixed text — the pooled BTW figure from STRETCH_RESULTS.md (78% normal band, 63% unusual / 73% since 2018).
+- **Fix (David chose option 2): SID Stretch v1.5** (`current/indicators/SID_Stretch_v1.5.pine`). Replays SID longs on the
+  stock's loaded history with v10.5.27 rules (fresh RSI-30 touch within 10 bars after last exit, RSI < 50 and rising, MACD
+  line rising, this-week weekly RSI rising, 2-bar cooldown; exits Hard SL = floor of setup low, 20-bar time stop, OS
+  re-entry, RSI-50 cross; fills at close, win = exit > entry). Each trade tagged with its stretch band at entry; line shows
+  this stock's WR for today's band with n. Fewer than 15 in the band → pooled figure, flagged as too few. New Data Window
+  keys "SID Long WR (stock, band)" / "SID Long n (stock, band)"; existing keys unchanged, brief unaffected.
+- **First read (1 Dec, normal band):** CVI 50% (n=32) · PBF 53% (n=30) · MS 66% (n=47) — all well under the 78% shown.
+- **Limits:** longs only; uses all loaded bars, not the strategy's 2020 window.
+- **Installed by David 1 Dec.** v1.0–v1.4 archived.
+- **testing/ clean-out (1 Dec):** testing/ emptied — see CHART_INVENTORY.md (1 Dec).
+
+- **BTW section restored (1 Dec):** the BTW watchlist section was found empty (already 0 in rules.json before the 1 Dec brief).
+  Restored from the 16 Oct backup (`rules.backup-2026-10-16-full-watchlist.json`, 90 tickers); it is now the last section.
+  Any changes Sid made after 16 Oct are not included. TV REMIX (stale tvremix tickers) being retired.
+
+## 2z-b. Findings register + brief warning audit — 1 December 2026
+- Trigger: CVI review — Claude quoted "reduce size above 3% ATR", "avoid Energy" and low RVOL as rules from old §4; none
+  were corrected-engine findings and RVOL had already been superseded. §4 rewritten as a findings register (above).
+- New tests (corrected v10.5.25 trades, ticker-bootstrap CIs): ATR% (no warning), SMA50 stretch (caution added),
+  stock's own SID WR (not predictive — no warning).
+- Brief: sid-triage 1.10 adds LONG_SMA50_STRETCH (long below SMA50 at ≥ P90 of own 500 bars, from SID Stretch v1.5
+  "SMA50 Pctl"/"SMA50 Dist ATR"). Callout + footer key in analyse-brief.cjs. Tests added; the two existing failures
+  ("missing CAP never creates a pass", "data gaps cap at Conditional") pre-date this change.
+- **Found:** SID Stretch is NOT on the SID layout the brief scans (XN1LuowU) — no Stretch values in any SID scan since at
+  least 20 Nov, so the unusual-stretch caution has never fired. **Fixed 1 Dec:** SID Stretch v1.5 added to the SID layout
+  (scripts/add-study-to-layout.mjs, via CDP). 1 Dec brief addendum: far below SMA50 — CVI (P94), PARR (P98); no unusual BB stretch.
 
 ## 5. Open items (need input — not resolvable from files)
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.

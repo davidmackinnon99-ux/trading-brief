@@ -14,6 +14,11 @@ the corrected watchlist-sections note in Section 8 below and SID_Project_Continu
 ║ beneath as history)                                                ║
 ╚═══════════════════════════════════════════════════════════════════════╝
 
+REPO CLEAN-OUT (testing/) — 1 December 2026 (David):
+• Archived: ten LORP_Premium_*_Audit scripts (8–9 Nov), LORP Donchian Confirmation v1.0, Backtest Adapter v2.31a ATR
+  Warm-up, and the v2.31 tablefix (not needed — TradingView now lets the table be moved off the chart; v2.31 on the LORP
+  layout stays current). CAP Tools v1.9 installed by David 1 Dec → current/; v1.7 archived (off all layouts).
+
 CAP TOOLS v1.9 + S/R ZONE TEST FOR LORP — 14 November 2026 (David):
 • v1.9 (trading-indicators testing/indicators/) replaces every-wick zones with 10-bar swings merged into
   touch-counted zones, shows 2+ touches, nearest 2 per side within 3 ATR. Data Window keys unchanged, so

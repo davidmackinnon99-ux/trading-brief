@@ -303,3 +303,17 @@ test('stretch below threshold, above the mid, or on a short: no caution', () => 
   assert.ok(!T.triageAlert(shortBase({ stretch: { pctl: 95, side: 1 }, marketCalm: true })).warnings.includes('LONG_UNUSUAL_STRETCH'));
   assert.equal(T.triageAlert(longBase()).stretchInfo, false); // indicator not on chart → unchanged behaviour
 });
+
+// 1 Dec 2026 — SMA50 stretch caution (longs only, own-history P90+)
+test('long far below SMA50 (P90+): caution', () => {
+  const t = T.triageAlert(longBase({ stretch: { pctl: 50, side: -1, atr: -1.0, sma50Pctl: 94, sma50Dist: -7.1 } }));
+  assert.ok(t.warnings.includes('LONG_SMA50_STRETCH'));
+  assert.equal(t.status, T.STATUS.COND);
+  assert.equal(t.sma50Pctl, 94);
+});
+test('SMA50 stretch: no caution below P90, above SMA50, on shorts or when missing', () => {
+  for (const st of [{ pctl: 50, side: -1, sma50Pctl: 85, sma50Dist: -3 }, { pctl: 50, side: -1, sma50Pctl: 95, sma50Dist: 3 }, { pctl: 50, side: -1 }]) {
+    assert.ok(!T.triageAlert(longBase({ stretch: st })).warnings.includes('LONG_SMA50_STRETCH'));
+  }
+  assert.ok(!T.triageAlert(shortBase({ stretch: { pctl: 50, side: 1, sma50Pctl: 95, sma50Dist: -5 } })).warnings.includes('LONG_SMA50_STRETCH'));
+});

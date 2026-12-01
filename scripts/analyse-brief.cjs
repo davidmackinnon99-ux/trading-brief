@@ -991,6 +991,7 @@ const sidResults = sidBrief ? sidBrief.symbols_scanned.filter(s => !EXCLUDED_TIC
     stretch: stretchSt ? {
       pctl: exactNum(stretchSt, 'Stretch Pctl'), atr: exactNum(stretchSt, 'Stretch ATR'),
       side: exactNum(stretchSt, 'Stretch Side'), unusual: exactNum(stretchSt, 'Unusual Stretch'),
+      sma50Pctl: exactNum(stretchSt, 'SMA50 Pctl'), sma50Dist: exactNum(stretchSt, 'SMA50 Dist ATR'),  // 1 Dec 2026 (Stretch v1.1+ table)
     } : null,
     ma50: exactNum(ribbonSt, 'MA #2'), ma200: exactNum(ribbonSt, 'MA #4'),
     resolvedSymbol: s.state?.symbol || null,
@@ -2942,6 +2943,7 @@ if (!VERBOSE) {
       const warningCell = t => (t.warnings || []).map(w => ({
         SHORT_DI_RUNOVER: 'Buyer DI≥20 (more stops)',
         LONG_UNUSUAL_STRETCH: `Unusual stretch P${Math.round(t.stretchPctl ?? 0)}`,
+        LONG_SMA50_STRETCH: `Far below SMA50 P${Math.round(t.sma50Pctl ?? 0)}`,
       }[w] || w)).concat(diFlags(t)).concat(extraFlags(t))
         .concat(t.stretchInfo ? [`ℹ️ Stretch P${Math.round(t.stretchPctl ?? 0)} (stressed mkt)`] : []).join(', ') || '—';
       // 21 Nov 2026 (corrected engine): separate flags, never combined into a score.
@@ -3010,6 +3012,7 @@ if (!VERBOSE) {
       console.log('\n**Section 1 Keys:**\n');
       console.log([
         '• ⚠️ on Status = structure OK but section 2 has a caution (Gap/ATR long ≥ 3.0 / short > 3.0, short buyer DI ≥ 20 or long unusual stretch)',
+        '• Far below SMA50 P = how far below the SMA50 vs this stock’s own last 500 bars (SID Stretch v1.5 table; ≥ P90 flagged, longs only) — more stop-outs, average not worse',
         '• Unusual stretch P = how far below the BB mid vs this stock’s own last 500 bars (SID Stretch v1.0; ≥ P80 flagged, longs only; a caution only when SPY > 200-day or VIX < 20, otherwise ℹ️ info)',
         '• Room = ATR to first hurdle · MA distances are descriptive context, not a SID veto',
         '• Hist% = (MACD − signal) / price × 100; conv/exp and fast/slow describe MACD Histogram behaviour, not the validated MACD-line speed measure',
@@ -3076,6 +3079,8 @@ if (!VERBOSE) {
       if (rough.length) console.log(`\n> ℹ️ LONG rough ride — sellers lead the DI by ≥ 20 (corrected engine: 55% vs 67% win rate, PF 1.10 vs 1.52, 39% vs 30% stopped out; a heads-up, not a skip — the bigger the lead, the rougher): ${rough.map(r => `${T.bare(r.sym)} (${(-diGap(r)).toFixed(0)})`).join(', ')}`);
       const ustr = primary.filter(t => (t.warnings || []).includes('LONG_UNUSUAL_STRETCH'));
       if (ustr.length) console.log(`\n> ⚠️ LONG unusual stretch — further below the BB mid than this stock usually goes (top 20% of its own 500 bars; 63% vs 78% WR, flagged losers larger): ${ustr.map(t => `${T.bare(t.sym)} (P${Math.round(t.stretchPctl)})`).join(', ')}`);
+      const usma = primary.filter(t => (t.warnings || []).includes('LONG_SMA50_STRETCH'));
+      if (usma.length) console.log(`\n> ⚠️ LONG far below SMA50 — top 10% of this stock's own 500 bars (corrected engine: 56% vs 68% win rate, 41% vs 26% stopped out; average return not worse — expect a rougher ride, not a veto): ${usma.map(t => `${T.bare(t.sym)} (P${Math.round(t.sma50Pctl)}, ${Math.abs(t.sma50Dist ?? 0).toFixed(1)} ATR)`).join(', ')}`);
       // Gap/ATR reminder (David, 6 Nov 2026; bands revised 23 Nov 2026 on the anchored SID definition —
       // analysis/sid-gap-atr-episode/RESULTS_REENTRY_CANDLE.md). Context, not a hard filter.
       const gWide = rv.filter(r => r.gatrRatio != null && (r.isLongPass ? r.gatrRatio >= 3.0 : r.gatrRatio > 3.0));

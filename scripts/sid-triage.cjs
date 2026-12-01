@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CFG = {
-  VERSION: 'sid-triage-1.9 (24 Nov 2026)',
+  VERSION: 'sid-triage-1.10 (1 Dec 2026)',
   ROOM_OPEN_ATR: 1.0,        // room to first hurdle >= this → path "Open"/"Cleared"; below → "Hurdle near"
   ROOM_MIN_ATR: 0.25,        // room below this → limited initial room (priority context, not a gate)
   CLUSTER_ATR: 0.5,          // levels within this of the first hurdle form a cluster
@@ -31,6 +31,7 @@ const CFG = {
   ENTRY_MISSED_ATR: 1.0,     // ... and price already moved this far in the trade direction since → missed
   SHORT_RVOL_LOW: 0.75,      // preliminary short context only; never changes status
   STRETCH_UNUSUAL_PCTL: 80,
+  SMA50_STRETCH_PCTL: 90,     // 1 Dec 2026: long below SMA50 at >= this pctl of its own 500 bars (SID Stretch v1.5 table) → caution
   RSI_NOGO_LO: 45,           // David's personal execution rule (21 Nov 2026): RSI 45–55 at the alert → Exclude today
   RSI_NOGO_HI: 55,  // SID Stretch percentile >= this (longs below the mid) → warning
 };
@@ -283,6 +284,13 @@ function triageAlert(a) {
   if (dir === 'long' && stretch && stretch.side < 0 && stretch.pctl >= CFG.STRETCH_UNUSUAL_PCTL) {
     if (a.marketCalm === false) stretchInfo = true; else warnings.push('LONG_UNUSUAL_STRETCH');
   }
+  // 1 Dec 2026 (David): long far below the SMA50 for THIS stock (SID Stretch v1.5 table, own 500-bar history, same side).
+  // Corrected engine (analysis/sid-sma50-stockwr/RESULTS.md, 1,288 longs): P90+ 56% vs 68% WR and 41% vs 26% stopped,
+  // average return not worse (bigger winners) — a stop-risk caution, not an expectancy gate.
+  const sma50Pctl = a.stretch && isNum(a.stretch.sma50Pctl) ? a.stretch.sma50Pctl : null;
+  if (dir === 'long' && sma50Pctl !== null && isNum(a.stretch.sma50Dist) && a.stretch.sma50Dist < 0 && sma50Pctl >= CFG.SMA50_STRETCH_PCTL) {
+    warnings.push('LONG_SMA50_STRETCH');
+  }
 
   // ── Path state ──
   let path;
@@ -378,7 +386,7 @@ function triageAlert(a) {
 
   return {
     sym: a.sym, dir, status, reasons, conditions, warnings, dataGaps, notes,
-    stretchPctl: stretch ? r2(stretch.pctl) : null, stretchInfo, isFund: !!(a.isFund || a.isBondEtf), isEtf: !!a.isEtf, source: a.source || 'Scan',
+    stretchPctl: stretch ? r2(stretch.pctl) : null, stretchInfo, sma50Pctl: r2(sma50Pctl), sma50Dist: a.stretch && isNum(a.stretch.sma50Dist) ? r2(a.stretch.sma50Dist) : null, isFund: !!(a.isFund || a.isBondEtf), isEtf: !!a.isEtf, source: a.source || 'Scan',
     path, roomAtr,
     hurdle: fh.hurdle ? { label: fh.hurdle.label, price: r2(fh.hurdle.price), distAtr: r2(fh.hurdle.distAtr) } : null,
     levelsAhead: fh.ahead.map((x) => ({ name: x.name, price: r2(x.price), distAtr: r2(x.distAtr) })),
@@ -422,6 +430,7 @@ const REASON_TEXT = {
   SHORT_DI_RUNOVER: 'short buyer-DI gap at least 20 — more stops / lower completion (44% vs 53% WR), not an expectancy gate',
   SECTOR_ROTATION_OPPOSED: 'sector rotation is opposed to the trade direction — lower priority, not an automatic veto',
   LONG_UNUSUAL_STRETCH: 'stretched below the BB mid further than this stock usually goes (top 20% of its own history) — weaker longs and larger failures, not a veto',
+  LONG_SMA50_STRETCH: 'far below the SMA50 for this stock (top 10% of its own history) — more stop-outs (41% vs 26%, 56% vs 68% WR), average return not worse; a caution, not a veto',
 };
 
 function whyLine(t) {
