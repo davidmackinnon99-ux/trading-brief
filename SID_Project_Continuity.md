@@ -897,6 +897,21 @@ Shown in the Caution column of SID table 2 plus a callout line under the tables 
   least 20 Nov, so the unusual-stretch caution has never fired. **Fixed 1 Dec:** SID Stretch v1.5 added to the SID layout
   (scripts/add-study-to-layout.mjs, via CDP). 1 Dec brief addendum: far below SMA50 — CVI (P94), PARR (P98); no unusual BB stretch.
 
+## 2z-c. BB mid close-through vs near miss — 1 December 2026 (PEGA question)
+trading-indicators `analysis/sid-bbmid-path/RESULTS.md`, corrected v10.5.25 longs (1,293).
+- Closing above the BB mid is the decisive event: 70% of longs do (median 5 bars) → 86% WR, 7% stopped. The 30% that never
+  close above it: 10% WR, 90% stopped, avg −5.1%. After the first close above the mid, the rest of the trade adds ~nothing
+  (median 0.0%, 48% positive) — the mid is effectively the objective.
+- Near miss (high within 0.5 ATR of the mid, closes below it and down on the day, before any close above): 44% of longs, median
+  3 bars in. 79% still close above the mid later (then 83% WR); from the near-miss bar to exit avg +1.1%, 70% positive.
+  The 21% that never get through: 5% WR, avg −4.8% from that bar. Within 0.25 ATR: 83% get through; 0.25–0.5 ATR: 73%.
+- What separates near misses that later get through (WHY_FAIL.md, 570 cases): most room above the stop (Q4 90% vs Q1 61%), higher
+  RSI on the near-miss bar (≥ 43.9: 89% vs < 38.7: 64%), already in profit, a mild down day, normal volume, not far below SMA50.
+  Evening Star on the near-miss bar: no difference (78% vs 79%, n=41). Combination (room < 1.7 ATR, day drop > 0.64 ATR,
+  RVOL > 1.12, high > 0.33 ATR short of mid): 0–1 flags 84–85% get through, 2 → 75%, 3–4 → ~47% (n=58). Thresholds picked from
+  the same data — treat as a lead to confirm, not a rule. PEGA 30 Nov: 4 of 4 flags.
+- Context only — not a brief rule.
+
 ## 5. Open items (need input — not resolvable from files)
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.
 - [x] RSI 45–55 no-go (David, 13 Nov 2026): a RULE, not a caution — too little left to RSI 50 to take a profit. In the brief since 21 Nov (sid-triage RSI_NO_GO → Exclude today); added to STRATEGIES.md hard filters 28 Nov.
