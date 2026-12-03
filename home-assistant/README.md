@@ -28,3 +28,8 @@
 - 28 Nov: Meross MST100 Smart Sprinkler Timer (sunroom) - disabled two entities the device never reports (always unavailable): binary_sensor.sunroom_smart_sprinkler_timer_problem and number.smart_sprinkler_timer_1b0093b008d8_watering_duration. Device itself working (battery, watering switch, duration number OK).
 - 28 Nov: Snapshot of live Pool Day Controller (madimack/pool_day_controller_2026-11-28.json) and GoSungrow Stale Data Alert saved - the repo copy of the pool controller was last updated 10 Oct, so later changes (incl. the 'Pool running without solar data' stale-data guard) were not in the repo until now.
 - 28 Nov: At David's request, removed the Sungrow stale-data safeguard from the Pool Day Controller (added during the 26 Nov GoSungrow 403 outage): dropped variable sungrow_fresh and its use in solar_good / solar_circulation_available / want_heat, the 'Pool running without solar data' notification block, the /15 time_pattern re-check trigger, and the description sentence. Current version: madimack/pool_day_controller.json; version with the safeguard: madimack/pool_day_controller_2026-11-28.json. Separate 'GoSungrow - Stale Data Alert' automation left as is.
+
+### 3 Dec 2026 — Air conditioners in Monitored Appliances
+- sensor.total_monitored_house_consumption now adds the five AC estimate sensors (sensor.kitchen_ac_power, lounge_room_ac_power, main_bedroom_ac_power, study_ac_power, bed2_ac_power; already kW).
+- Night breakdown card lists the ACs (kW converted to W); night analysis follows automatically via sensor.monitored_night_power.
+- House Power Inside section: new 'Air conditioners (estimated)' 24 h graph.
