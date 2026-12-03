@@ -1,0 +1,35 @@
+{
+  "id": "1796288848654",
+  "alias": "TV plugs: keep powered",
+  "description": "If the LG TV or Apple TV plug is switched off (e.g. accidental tap in GlassHome), turn it back on after 30 s and notify David.",
+  "triggers": [
+    {
+      "trigger": "state",
+      "entity_id": [
+        "switch.lg_tv_plug",
+        "switch.apple_tv_plug"
+      ],
+      "to": "off",
+      "for": {
+        "seconds": 30
+      }
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "action": "switch.turn_on",
+      "target": {
+        "entity_id": "{{ trigger.entity_id }}"
+      }
+    },
+    {
+      "action": "notify.mobile_app_davids_iphone_17",
+      "data": {
+        "title": "TV plug switched back on",
+        "message": "{{ state_attr(trigger.entity_id,'friendly_name') }} was turned off and has been switched back on."
+      }
+    }
+  ],
+  "mode": "parallel"
+}

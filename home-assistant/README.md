@@ -38,3 +38,4 @@
 - TVs for GlassHome: re-enabled and unhid media_player.lg_tv (webostv; unavailable while TV is off); renamed main Apple TV device to 'Lounge Apple TV' (media_player.lounge_room_lounge_room, entity id unchanged).
 - Lounge Apple TV (media_player.lounge_room_lounge_room) icon set to mdi:apple for GlassHome tile.
 - AppleTV 1 (media_player.flop_room_appletv_1) icon also set to mdi:apple. Note: GlassHome's Media Player widget ignores HA icons (shows album art); custom images only in Picture Frame/Scene widgets.
+- New automation 'TV plugs: keep powered' (id 1796288848654): if switch.lg_tv_plug or switch.apple_tv_plug is off for 30 s, turn it back on and notify David's iPhone. Added after an accidental (pocket) switch-off on 3 Dec.
