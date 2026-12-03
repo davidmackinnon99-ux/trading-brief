@@ -33,3 +33,4 @@
 - sensor.total_monitored_house_consumption now adds the five AC estimate sensors (sensor.kitchen_ac_power, lounge_room_ac_power, main_bedroom_ac_power, study_ac_power, bed2_ac_power; already kW).
 - Night breakdown card lists the ACs (kW converted to W); night analysis follows automatically via sensor.monitored_night_power.
 - House Power Inside section: new 'Air conditioners (estimated)' 24 h graph.
+- Night breakdown 'Drawing now': the five ACs are now one combined 'Air conditioners (est.)' row, always shown (0 W when all off).
