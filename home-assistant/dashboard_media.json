@@ -1,0 +1,101 @@
+{
+  "views": [
+    {
+      "title": "Media",
+      "path": "media",
+      "type": "sections",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Lounge Room"
+            },
+            {
+              "type": "media-control",
+              "entity": "media_player.lounge_room_lounge_room"
+            },
+            {
+              "type": "media-control",
+              "entity": "media_player.lg_tv"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Flop Room"
+            },
+            {
+              "type": "media-control",
+              "entity": "media_player.flop_room_appletv_1"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "HomePods"
+            },
+            {
+              "type": "media-control",
+              "entity": "media_player.lounge_room_homepod_l",
+              "name": "Lounge HomePod L"
+            },
+            {
+              "type": "media-control",
+              "entity": "media_player.kitchen_homepod_mini",
+              "name": "Kitchen HomePod mini"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "TV Power"
+            },
+            {
+              "type": "tile",
+              "entity": "input_boolean.tv_plug_protection",
+              "name": "TV Plug Protection",
+              "features_position": "bottom",
+              "vertical": false
+            },
+            {
+              "type": "tile",
+              "entity": "switch.lg_tv_plug",
+              "name": "LG TV plug"
+            },
+            {
+              "type": "tile",
+              "entity": "switch.apple_tv_plug",
+              "name": "Apple TV plug"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.lg_tv_plug_power",
+              "name": "LG TV power"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.apple_tv_plug_power",
+              "name": "Apple TV power"
+            },
+            {
+              "type": "markdown",
+              "content": "Plug switches stay on while **TV Plug Protection** is on (re-enabled nightly at midnight). Turn protection off first to cut a TV's power."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
