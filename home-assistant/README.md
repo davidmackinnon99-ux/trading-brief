@@ -34,3 +34,4 @@
 - Night breakdown card lists the ACs (kW converted to W); night analysis follows automatically via sensor.monitored_night_power.
 - House Power Inside section: new 'Air conditioners (estimated)' 24 h graph.
 - Night breakdown 'Drawing now': the five ACs are now one combined 'Air conditioners (est.)' row, always shown (0 W when all off).
+- Reset Study & Lounge AC history: estimates were stuck 'on' 24 Nov-1 Dec. Deleted and recreated Integral helpers sensor.lounge_room_ac_energy / sensor.study_ac_energy (source = *_ac_power, left, round 3, kWh), purged state history and cleared long-term statistics for both power and energy sensors. Totals start from 0 at the next AC change.
