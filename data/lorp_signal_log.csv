@@ -99,3 +99,7 @@ brief_date,symbol,price,native_label,entry_type,structure,pattern,sd_ago,extende
 2026-11-27,VVV,39.03,,Trend ↗,PB,none,,0,0.30,2.17,38.97,0.83,LORP
 2026-12-02,AVPT,18.18,,Trend ↗,TREND · HIST20,Dbl Bottom 8b,,0,0.08,1.79,32.41,1.03,SID
 2026-12-02,UPS,115.30,,Trend ↗,TREND · HIST20,none,,0,0.01,1.63,36.23,1.00,SID
+2026-12-03,CBIO,26.48,,Pullback 🔄,TREND,Dbl Bottom 6b,,1,1.27,5.49,20.07,1.45,LORP
+2026-12-03,D,69.94,,Trend ↗,TREND,none,,0,0.06,1.78,28.31,0.85,LORP
+2026-12-03,PTRN,23.75,,Trend ↗,PB,none,,0,0.28,2.68,28.33,2.21,LORP
+2026-12-03,RPD,17.63,,Trend ↗,TREND,none,,0,0.24,1.44,22.93,0.88,SID
