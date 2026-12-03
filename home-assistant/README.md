@@ -35,3 +35,4 @@
 - House Power Inside section: new 'Air conditioners (estimated)' 24 h graph.
 - Night breakdown 'Drawing now': the five ACs are now one combined 'Air conditioners (est.)' row, always shown (0 W when all off).
 - Reset Study & Lounge AC history: estimates were stuck 'on' 24 Nov-1 Dec. Deleted and recreated Integral helpers sensor.lounge_room_ac_energy / sensor.study_ac_energy (source = *_ac_power, left, round 3, kWh), purged state history and cleared long-term statistics for both power and energy sensors. Totals start from 0 at the next AC change.
+- TVs for GlassHome: re-enabled and unhid media_player.lg_tv (webostv; unavailable while TV is off); renamed main Apple TV device to 'Lounge Apple TV' (media_player.lounge_room_lounge_room, entity id unchanged).
