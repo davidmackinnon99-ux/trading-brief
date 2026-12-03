@@ -1,0 +1,27 @@
+{
+  "id": "1796290078564",
+  "alias": "TV Plug Protection: re-enable at midnight",
+  "description": "Turns TV Plug Protection back on each night so it is never left off by mistake.",
+  "triggers": [
+    {
+      "trigger": "time",
+      "at": "00:00:00"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "state",
+      "entity_id": "input_boolean.tv_plug_protection",
+      "state": "off"
+    }
+  ],
+  "actions": [
+    {
+      "action": "input_boolean.turn_on",
+      "target": {
+        "entity_id": "input_boolean.tv_plug_protection"
+      }
+    }
+  ],
+  "mode": "single"
+}
