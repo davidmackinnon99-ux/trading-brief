@@ -1001,18 +1001,6 @@
           ]
         }
       ]
-    },
-    {
-      "type": "sections",
-      "max_columns": 4,
-      "title": "Pool Manual Override",
-      "path": "pool-manual-override",
-      "sections": [
-        {
-          "type": "grid",
-          "cards": []
-        }
-      ]
     }
   ]
 }
