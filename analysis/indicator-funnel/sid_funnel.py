@@ -109,7 +109,7 @@ def perm_p(ret, mask, rng):
 
 
 # ---- B) exits ---------------------------------------------------------------------------------
-def sim_exit(d, i, row, mode):
+def sim_exit(d, i, row, mode, use_stop=True):
     s = 1 if row.direction == "long" else -1
     e = row.entry_price
     a = d["atr"].iat[i]
@@ -119,7 +119,7 @@ def sim_exit(d, i, row, mode):
     r, e9, e21, mc, ku = d["rsi"].values, d["ema9"].values, d["ema21"].values, d["macd"].values, d["k_up"].values
     lo10, hi10 = d["lo10"].values, d["hi10"].values
     for t in range(i + 1, min(i + 1 + MAX_HOLD, len(d))):
-        if (s > 0 and L[t] <= stop) or (s < 0 and H[t] >= stop):
+        if use_stop and ((s > 0 and L[t] <= stop) or (s < 0 and H[t] >= stop)):
             x = min(O[t], stop) if s > 0 else max(O[t], stop)
             return x, t - i, "stop"
         if mode == "RSI50":
@@ -155,10 +155,11 @@ def main():
             continue
         srows.append(dict(direction=row.direction, ret=row.return_pct, win=row.win, **states(row, d, i)))
         s = 1 if row.direction == "long" else -1
-        for mode in ["RSI50", "EMA921", "KERN", "DONCH", "MACD0"]:
-            x, bars, how = sim_exit(d, i, row, mode)
-            ret = (s * (x / row.entry_price - 1) - 2 * COST) * 100
-            xrows.append(dict(direction=row.direction, exit=mode, ret=ret, bars=bars, how=how))
+        for stop_on in [False, True]:
+            for mode in ["RSI50", "EMA921", "KERN", "DONCH", "MACD0"]:
+                x, bars, how = sim_exit(d, i, row, mode, stop_on)
+                ret = (s * (x / row.entry_price - 1) - 2 * COST) * 100
+                xrows.append(dict(direction=row.direction, exit=mode, ret=ret, bars=bars, how=how, stop=stop_on))
     S, X = pd.DataFrame(srows), pd.DataFrame(xrows)
 
     f1 = lambda v: "—" if pd.isna(v) else f"{v:.1f}"
@@ -184,6 +185,29 @@ def main():
                       [fs, fs, fi, f1, f2, fi, f1, f2, f3])
 
     # B) exits
+    X_all = X
+    blocks = []
+    for stop_on in [False, True]:
+        X = X_all[X_all.stop == stop_on]
+        B_tbl, P_tbl = exit_tables(X, rng, fs, fi, f1, f2)
+        title = ("B2) Exits WITH the swing-stop proxy (sensitivity check)" if stop_on else
+                 "B1) Exits, no stop — matches the recorded SID history (RSI-50 exit date matches 86% of trades)")
+        blocks += [f"## {title}", "", B_tbl, "", "Paired: each exit minus RSI-50 on the same trade (bootstrap 95% interval).",
+                   "", P_tbl, ""]
+    X = X_all
+
+    md = [f"# SID Indicator Test {VERSION}", "",
+          f"Run {pd.Timestamp.now():%Y-%m-%d %H:%M}. {len(S)} SID trades ({(S.direction=='long').sum()} long / "
+          f"{(S.direction=='short').sum()} short), {skipped} skipped (no price data / <210 bars history).", "",
+          "## A) Indicator state at the SID signal — WITH vs AGAINST the trade", "",
+          "Recorded SID returns (trades_all.csv). p = chance a random split of the same trades shows a gap this big;",
+          "p < 0.05 = unlikely to be luck.", "", A_tbl, ""] + blocks
+    open(os.path.join(HERE, "SID_REPORT.md"), "w").write("\n".join(md))
+    A.to_csv(os.path.join(HERE, "sid_filters.csv"), index=False)
+    print("\n".join(md))
+
+
+def exit_tables(X, rng, fs, fi, f1, f2):
     def pf(r):
         g, l = r[r > 0].sum(), -r[r < 0].sum()
         return g / l if l else np.nan
@@ -213,18 +237,7 @@ def main():
                       ["Side", "Exit vs RSI50", "Avg diff %", "95% low", "95% high", "Better on %"],
                       [fs, fs, f2, f2, f2, f1])
 
-    md = [f"# SID Indicator Test {VERSION}", "",
-          f"Run {pd.Timestamp.now():%Y-%m-%d %H:%M}. {len(S)} SID trades ({(S.direction=='long').sum()} long / "
-          f"{(S.direction=='short').sum()} short), {skipped} skipped (no price data / <210 bars history).", "",
-          "## A) Indicator state at the SID signal — WITH vs AGAINST the trade", "",
-          "Recorded SID returns (trades_all.csv). p = chance a random split of the same trades shows a gap this big;",
-          "p < 0.05 = unlikely to be luck.", "", A_tbl, "",
-          "## B) Exits — same entries, same swing stop, 0.20% costs", "", B_tbl, "",
-          "Paired: each exit minus RSI-50 on the same trade (bootstrap 95% interval).", "", P_tbl, ""]
-    open(os.path.join(HERE, "SID_REPORT.md"), "w").write("\n".join(md))
-    A.to_csv(os.path.join(HERE, "sid_filters.csv"), index=False)
-    B.drop(columns="o").to_csv(os.path.join(HERE, "sid_exits.csv"), index=False)
-    print("\n".join(md))
+    return B_tbl, P_tbl
 
 
 if __name__ == "__main__":
