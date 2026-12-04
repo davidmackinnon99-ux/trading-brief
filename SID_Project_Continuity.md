@@ -216,7 +216,8 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   no longer on the LORP layout — now Wilder ATR14 from the captured bars. **SID Stretch v1.6** (trading-indicators
   `testing/indicators/`, compile clean): above the mid the second line no longer quotes the SID LONG win rate (ADP 5 Dec
   showed "73% WR" while above the mid); new row with the same RSI-50 reach guide for today's room; Data Window keys RSI50
-  Reach % / Median Bars / Exit %. Pending David: replace v1.5 on SID and SID CLEAN.
+  Reach % / Median Bars / Exit %. v1.6 table too large on the chart (David) → **SID Stretch v1.7** same day: compact
+  6-row table, tiny text (Text size input), side + RSI-50 guide merged into one line. Pending David: replace v1.5/v1.6 with v1.7.
 - Tramline slope strength (5 Dec 2026, trading-indicators `analysis/sid-tramlines/slope_strength.py`, 99 US large caps,
   315k bars): top 20% of 10-bar slopes = ≥ 0.65%/bar up, ≥ 0.70%/bar down; volatility-adjusted ≥ 0.30 ATR/bar both ways
   (about half of those bars have ADX ≥ 25). Slope does NOT predict the next 10 bars (56–57% up / 41–45% down in every band).
