@@ -335,6 +335,21 @@
           "cards": [
             {
               "type": "heading",
+              "heading": "Red Energy Billing",
+              "heading_style": "title",
+              "icon": "mdi:receipt-text"
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set P = 'sensor.outside_9_berry_street_electricity_8599965_' -%}\n{%- set sup = states(P ~ 'rate_service_to_property') | float(0) -%}\n{%- set reb_d = (states('input_number.grid_rebate_per_bill') | float(0)) / ([states('input_number.grid_bill_period_days') | float(90), 1] | max) -%}\n{%- set start = (as_datetime(states(P ~ 'last_bill_date')) | as_local).date() + timedelta(days=1) -%}\n{%- set nxt = (as_datetime(states(P ~ 'next_bill_date')) | as_local).date() -%}\n{%- set today = now().date() -%}\n{%- set days_in = (today - start).days -%}\n{%- set days_tot = (nxt - start).days + 1 -%}\n{%- set ic = states(P ~ 'current_period_import_cost') | float(0) -%}\n{%- set xc = states(P ~ 'current_period_export_credit') | float(0) -%}\n{%- set s_so_far = sup * days_in -%}\n{%- set r_so_far = reb_d * days_in -%}\n{%- set net = ic - xc + s_so_far - r_so_far -%}\n{%- set proj = (net / days_in * days_tot) if days_in > 0 else 0 -%}\n**Yesterday (billed by Red Energy)**\n\n| | kWh | $ |\n|---|---:|---:|\n| Grid import | {{ states(P ~ 'daily_import_usage') | float(0) | round(2) }} | {{ '%.2f' | format(states(P ~ 'daily_import_cost') | float(0)) }} |\n| Solar export | {{ states(P ~ 'daily_export_usage') | float(0) | round(2) }} | \u2212{{ '%.2f' | format(states(P ~ 'daily_export_credit') | float(0)) }} |\n\n**This bill period** ({{ start.strftime('%d %b') }} \u2013 {{ nxt.strftime('%d %b') }}, day {{ days_in }} of {{ days_tot }})\n\n| | $ |\n|---|---:|\n| Grid import ({{ states(P ~ 'current_period_import_usage') | float(0) | round(1) }} kWh) | {{ '%.2f' | format(ic) }} |\n| Solar credit ({{ states(P ~ 'current_period_export_usage') | float(0) | round(1) }} kWh) | \u2212{{ '%.2f' | format(xc) }} |\n| Supply ({{ days_in }} days \u00d7 ${{ '%.4f' | format(sup) }}) | {{ '%.2f' | format(s_so_far) }} |\n| QLD rebate ({{ days_in }} days) | \u2212{{ '%.2f' | format(r_so_far) }} |\n| **Net so far** | **{{ '%.2f' | format(net) }}** |\n| **Projected bill** (at this pace) | **{{ '%.2f' | format(proj) }}** |\n\n*Red Energy updates once a day (~3\u20134 am). Rates inc GST from your plan; rebate from Grid Rates. Account balance: ${{ states(P ~ 'account_balance') }}.*"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
               "heading": "Grid Rates",
               "heading_style": "title"
             },
