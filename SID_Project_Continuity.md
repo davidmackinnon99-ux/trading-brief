@@ -210,6 +210,17 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   Momentum (MACD-line change on the signal bar) adds nothing once room is known — fast turns just happen closer to the mid.
   Rule of thumb (longs, reached trades): bars ≈ 4 + 1.7 × ATR room + 0.2 × RSI points to 50; R² 0.12, so a guide only
   (middle half of trades spans ~8 bars). Supports the existing >2 ATR "Stretched" caution. Context, not a rule change.
+- **Built 5 Dec 2026 (David approved):** brief SID table 1 now has "To BB mid" (ATR, ⚠️ > 2) and "RSI 50 reach" (pooled
+  reach % · median bars) next to Status, plus a "📏 FAR FROM THE BB MID" callout (sid-triage 1.11 `rsi50Reach`). "Room" in
+  table 1 renamed "Hurdle room" (ATR to the first MA hurdle beyond the mid). LORP ATR% column was blank — the ATR SL study is
+  no longer on the LORP layout — now Wilder ATR14 from the captured bars. **SID Stretch v1.6** (trading-indicators
+  `testing/indicators/`, compile clean): above the mid the second line no longer quotes the SID LONG win rate (ADP 5 Dec
+  showed "73% WR" while above the mid); new row with the same RSI-50 reach guide for today's room; Data Window keys RSI50
+  Reach % / Median Bars / Exit %. Pending David: replace v1.5 on SID and SID CLEAN.
+- Tramline slope strength (5 Dec 2026, trading-indicators `analysis/sid-tramlines/slope_strength.py`, 99 US large caps,
+  315k bars): top 20% of 10-bar slopes = ≥ 0.65%/bar up, ≥ 0.70%/bar down; volatility-adjusted ≥ 0.30 ATR/bar both ways
+  (about half of those bars have ADX ≥ 25). Slope does NOT predict the next 10 bars (56–57% up / 41–45% down in every band).
+  Descriptive only — use ATR/bar rather than %/bar (1%/bar is ordinary on a 3% ATR stock).
 
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
@@ -933,7 +944,6 @@ trading-indicators `analysis/sid-bbmid-path/RESULTS.md`, corrected v10.5.25 long
 - Context only — not a brief rule.
 
 ## 5. Open items (need input — not resolvable from files)
-- [ ] Pending David (4 Dec 2026): show the RSI-50 timing estimate (expected bars + reach % for today's room to the BB mid, from `analysis/sid-rsi50-timing`) as a line in the SID Stretch table and/or the brief. David pondering overnight.
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.
 - [x] RSI 45–55 no-go (David, 13 Nov 2026): a RULE, not a caution — too little left to RSI 50 to take a profit. In the brief since 21 Nov (sid-triage RSI_NO_GO → Exclude today); added to STRATEGIES.md hard filters 28 Nov.
 - [ ] Reconcile the 300-trade manual journal (`analysis/sid-btw-universe/Backtesting_Sheet_300_SID.xlsx`) against `data/trades/trades_all.csv` and the automated BTW-universe backtest — three SID datasets now exist and haven't been cross-checked against each other.
