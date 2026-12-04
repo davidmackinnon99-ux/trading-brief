@@ -1,0 +1,977 @@
+{
+  "views": [
+    {
+      "type": "sections",
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 3,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Current House Power",
+              "heading_style": "title",
+              "icon": "mdi:home-lightning-bolt"
+            },
+            {
+              "type": "history-graph",
+              "grid_options": {
+                "columns": 36,
+                "rows": 5
+              },
+              "entities": [
+                {
+                  "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_load_information_load_power",
+                  "name": "Current House Power"
+                }
+              ],
+              "title": "Current House Power \u2013 24 Hours",
+              "hours_to_show": 24
+            },
+            {
+              "type": "tile",
+              "grid_options": {
+                "columns": 18,
+                "rows": 1
+              },
+              "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_load_information_load_power",
+              "name": "Current House Power",
+              "color": "red",
+              "vertical": false,
+              "features_position": "bottom"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.total_monitored_house_consumption",
+              "name": "Monitored Appliances",
+              "vertical": false,
+              "features_position": "bottom",
+              "grid_options": {
+                "columns": 18,
+                "rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Daily House Energy",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "grid_options": {
+                "columns": 36,
+                "rows": 1
+              },
+              "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_other_information_daily_load_consumption",
+              "name": "Total House Energy Today \u2014 Grid + Solar",
+              "vertical": false,
+              "features_position": "bottom"
+            },
+            {
+              "type": "statistics-graph",
+              "grid_options": {
+                "columns": "full"
+              },
+              "entities": [
+                {
+                  "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_other_information_daily_load_consumption",
+                  "name": "Daily House Energy"
+                }
+              ],
+              "title": "30 Days Daily House Energy",
+              "days_to_show": 30,
+              "period": "day",
+              "chart_type": "bar",
+              "stat_types": [
+                "max"
+              ]
+            }
+          ],
+          "column_span": 3
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading_style": "title",
+              "heading": "Inside House Power Consumption",
+              "icon": "mdi:flash"
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.smart_switch_25082125780459513801c4e7ae2055b8_power"
+              ],
+              "title": "Washing Machine",
+              "hours_to_show": 12,
+              "min_y_axis": 0.1
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.smart_switch_25060319498379513801c4e7ae179ed1_power"
+              ],
+              "title": "Dishwasher",
+              "hours_to_show": 12,
+              "min_y_axis": 0.2
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.smart_switch_25082169977280513801c4e7ae2055c2_power"
+              ],
+              "title": "Refrigerator",
+              "hours_to_show": 12,
+              "show_names": true
+            },
+            {
+              "type": "history-graph",
+              "title": "LG TV",
+              "entities": [
+                "sensor.lg_tv_plug_power"
+              ]
+            },
+            {
+              "type": "history-graph",
+              "title": "Apple TV",
+              "entities": [
+                "sensor.apple_tv_plug_power"
+              ]
+            },
+            {
+              "type": "history-graph",
+              "title": "LIFX lights (estimated)",
+              "hours_to_show": 24,
+              "entities": [
+                "sensor.lounge_left_power",
+                "sensor.lounge_right_power",
+                "sensor.sunroom_front_power",
+                "sensor.sunroom_main_power",
+                "sensor.bed_david_power",
+                "sensor.bed_judy_power",
+                "sensor.porch_light_power"
+              ]
+            },
+            {
+              "type": "history-graph",
+              "title": "Air conditioners (estimated)",
+              "hours_to_show": 24,
+              "entities": [
+                "sensor.kitchen_ac_power",
+                "sensor.lounge_room_ac_power",
+                "sensor.main_bedroom_ac_power",
+                "sensor.study_ac_power",
+                "sensor.bed2_ac_power"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Outside House Power Consumption",
+              "heading_style": "title",
+              "icon": "mdi:home-battery"
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.outside_heat_pump_plug_power"
+              ],
+              "title": "Madimack Heat Pump",
+              "hours_to_show": 12
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.smart_switch_25060331373497513801c4e7ae1784e7_power"
+              ],
+              "title": "Pool Plug Power",
+              "hours_to_show": 12
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.smart_switch_26020957301179513804c4e7ae27f759_power"
+              ],
+              "title": "iStore Hot Water",
+              "hours_to_show": 12
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Solar",
+              "heading_style": "title",
+              "icon": "mdi:solar-power"
+            },
+            {
+              "type": "history-graph",
+              "entities": [
+                "sensor.solar_surplus_available"
+              ],
+              "title": "Solar Surplus",
+              "hours_to_show": 12
+            },
+            {
+              "type": "custom:apexcharts-card",
+              "cache": false,
+              "update_interval": "15min",
+              "graph_span": "7d",
+              "span": {
+                "end": "hour"
+              },
+              "header": {
+                "show": true,
+                "title": "Hourly Grid Import vs Solar (last 7 days)",
+                "show_states": false
+              },
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              },
+              "apex_config": {
+                "chart": {
+                  "height": 300
+                },
+                "legend": {
+                  "show": true
+                },
+                "xaxis": {
+                  "labels": {
+                    "datetimeUTC": false
+                  }
+                },
+                "tooltip": {
+                  "shared": true,
+                  "intersect": false,
+                  "x": {
+                    "format": "ddd d MMM, h tt"
+                  }
+                },
+                "stroke": {
+                  "width": [
+                    0,
+                    2,
+                    2
+                  ]
+                }
+              },
+              "yaxis": [
+                {
+                  "min": 0,
+                  "decimals": 1,
+                  "apex_config": {
+                    "title": {
+                      "text": "kW (hourly average)"
+                    }
+                  }
+                }
+              ],
+              "series": [
+                {
+                  "entity": "sensor.house_grid_import_power",
+                  "name": "Grid import",
+                  "type": "column",
+                  "color": "#6f86d6",
+                  "float_precision": 2,
+                  "show": {
+                    "legend_value": false
+                  },
+                  "statistics": {
+                    "type": "mean",
+                    "period": "hour",
+                    "align": "start"
+                  }
+                },
+                {
+                  "entity": "sensor.pv_generation",
+                  "name": "Solar",
+                  "type": "area",
+                  "color": "#f2c46d",
+                  "opacity": 0.35,
+                  "float_precision": 2,
+                  "show": {
+                    "legend_value": false
+                  },
+                  "statistics": {
+                    "type": "mean",
+                    "period": "hour",
+                    "align": "start"
+                  }
+                },
+                {
+                  "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_load_information_load_power",
+                  "name": "House load",
+                  "type": "line",
+                  "color": "#ef8a7a",
+                  "float_precision": 2,
+                  "show": {
+                    "legend_value": false
+                  },
+                  "statistics": {
+                    "type": "mean",
+                    "period": "hour",
+                    "align": "start"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Red Energy Billing",
+              "heading_style": "title",
+              "icon": "mdi:receipt-text"
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set P = 'sensor.outside_9_berry_street_electricity_8599965_' -%}\n{%- set sup = states(P ~ 'rate_service_to_property') | float(0) -%}\n{%- set reb_d = (states('input_number.grid_rebate_per_bill') | float(0)) / ([states('input_number.grid_bill_period_days') | float(90), 1] | max) -%}\n{%- set start = (as_datetime(states(P ~ 'last_bill_date')) | as_local).date() + timedelta(days=1) -%}\n{%- set nxt = (as_datetime(states(P ~ 'next_bill_date')) | as_local).date() -%}\n{%- set today = now().date() -%}\n{%- set days_in = (today - start).days -%}\n{%- set days_tot = (nxt - start).days + 1 -%}\n{%- set ic = states(P ~ 'current_period_import_cost') | float(0) -%}\n{%- set xc = states(P ~ 'current_period_export_credit') | float(0) -%}\n{%- set s_so_far = sup * days_in -%}\n{%- set r_so_far = reb_d * days_in -%}\n{%- set net = ic - xc + s_so_far - r_so_far -%}\n{%- set proj = (net / days_in * days_tot) if days_in > 0 else 0 -%}\n**Yesterday (billed by Red Energy)**\n\n| | kWh | $ |\n|---|---:|---:|\n| Grid import | {{ states(P ~ 'daily_import_usage') | float(0) | round(2) }} | {{ '%.2f' | format(states(P ~ 'daily_import_cost') | float(0)) }} |\n| Solar export | {{ states(P ~ 'daily_export_usage') | float(0) | round(2) }} | \u2212{{ '%.2f' | format(states(P ~ 'daily_export_credit') | float(0)) }} |\n\n**This bill period** ({{ start.strftime('%d %b') }} \u2013 {{ nxt.strftime('%d %b') }}, day {{ days_in }} of {{ days_tot }})\n\n| | $ |\n|---|---:|\n| Grid import ({{ states(P ~ 'current_period_import_usage') | float(0) | round(1) }} kWh) | {{ '%.2f' | format(ic) }} |\n| Solar credit ({{ states(P ~ 'current_period_export_usage') | float(0) | round(1) }} kWh) | \u2212{{ '%.2f' | format(xc) }} |\n| Supply ({{ days_in }} days \u00d7 ${{ '%.4f' | format(sup) }}) | {{ '%.2f' | format(s_so_far) }} |\n| QLD rebate ({{ days_in }} days) | \u2212{{ '%.2f' | format(r_so_far) }} |\n| **Net so far** | **{{ '%.2f' | format(net) }}** |\n| **Projected bill** (at this pace) | **{{ '%.2f' | format(proj) }}** |\n\n*Red Energy updates once a day (~3\u20134 am). Rates inc GST from your plan; rebate from Grid Rates. Account balance: ${{ states(P ~ 'account_balance') }}.*"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Grid Rates",
+              "heading_style": "title"
+            },
+            {
+              "type": "entities",
+              "title": "Grid rates",
+              "entities": [
+                {
+                  "entity": "input_number.grid_rate_peak",
+                  "name": "Peak (4\u20139 pm)"
+                },
+                {
+                  "entity": "input_number.grid_rate_shoulder",
+                  "name": "Shoulder (9 pm\u201311 am)"
+                },
+                {
+                  "entity": "input_number.grid_rate_off_peak",
+                  "name": "Off Peak (11 am\u20134 pm)"
+                },
+                {
+                  "entity": "input_number.grid_rate_solar_feed_in",
+                  "name": "Solar feed-in offset"
+                },
+                {
+                  "entity": "input_number.grid_daily_supply_charge",
+                  "name": "Daily supply charge"
+                },
+                {
+                  "entity": "input_number.grid_rebate_per_bill",
+                  "name": "Rebate per bill (QLD Govt, inc GST)"
+                },
+                {
+                  "entity": "input_number.grid_bill_period_days",
+                  "name": "Days in that bill"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Day / Night & Tariffs",
+              "heading_style": "title"
+            },
+            {
+              "type": "vertical-stack",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "Battery & Tariff Analysis",
+                  "content": "{%- set p = states('input_number.grid_rate_peak') | float(0) -%}\n{%- set s = states('input_number.grid_rate_shoulder') | float(0) -%}\n{%- set o = states('input_number.grid_rate_off_peak') | float(0) -%}\n{%- set f = states('input_number.grid_rate_solar_feed_in') | float(0) -%}\n{%- set sup = states('input_number.grid_daily_supply_charge') | float(0) -%}\n{%- set reb = (states('input_number.grid_rebate_per_bill') | float(0)) / ([states('input_number.grid_bill_period_days') | float(90), 1] | max) -%}\n{%- set t = states('sensor.red_energy_current_tariff') -%}\n{%- set cur = {'Peak': p, 'Shoulder': s, 'Off Peak': o}.get(t, 0) -%}\n{%- set kp = states('sensor.house_grid_import_by_tariff_peak') | float(0) -%}\n{%- set ks = states('sensor.house_grid_import_by_tariff_shoulder') | float(0) -%}\n{%- set ko = states('sensor.house_grid_import_by_tariff_off_peak') | float(0) -%}\n{%- set exp = states('sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_feed_in_energy_today') | float(0) -%}\n{%- set imp_cost = (kp*p + ks*s + ko*o) / 100 -%}\n{%- set exp_cost = exp * f / 100 -%}\n**Measurement period:** Day = sunrise to sunset; night = sunset to sunrise.\n\n**Current tariff:** {{ t }} at **{{ cur }} c/kWh**\n\n**Red Energy rates (from Grid Rates):** Peak 4\u20139 pm **{{ p }}c**, Shoulder 9 pm\u201311 am **{{ s }}c**, Off Peak 11 am\u20134 pm **{{ o }}c** per kWh. Solar feed-in **{{ f }}c/kWh**; daily supply **${{ '%.3f' | format(sup) }}/day**; rebate **\u2212${{ '%.2f' | format(reb) }}/day**.\n\n**Grid cost today so far:** ${{ '%.2f' | format(imp_cost) }} usage ({{ (kp+ks+ko) | round(1) }} kWh) + ${{ '%.2f' | format(sup) }} supply \u2212 ${{ '%.2f' | format(reb) }} rebate = **${{ '%.2f' | format(imp_cost + sup - reb) }}**"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "sensor.house_day_energy",
+                      "name": "Current daylight period"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "sensor.house_night_energy_since_sunset",
+                      "name": "Current night period"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "input_number.last_completed_day_energy",
+                      "name": "Last completed day"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "input_number.last_completed_night_energy",
+                      "name": "Last completed night"
+                    }
+                  ]
+                },
+                {
+                  "type": "history-graph",
+                  "title": "Completed day and night energy - 30 days",
+                  "hours_to_show": 720,
+                  "entities": [
+                    {
+                      "entity": "input_number.last_completed_day_energy",
+                      "name": "Day"
+                    },
+                    {
+                      "entity": "input_number.last_completed_night_energy",
+                      "name": "Night"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Grid import by Red Energy tariff",
+                  "entities": [
+                    {
+                      "entity": "sensor.red_energy_current_tariff",
+                      "name": "Current tariff"
+                    },
+                    {
+                      "entity": "sensor.house_grid_import_by_tariff_peak",
+                      "name": "Peak today (4-9 pm)"
+                    },
+                    {
+                      "entity": "sensor.house_grid_import_by_tariff_shoulder",
+                      "name": "Shoulder today (9 pm-11 am)"
+                    },
+                    {
+                      "entity": "sensor.house_grid_import_by_tariff_off_peak",
+                      "name": "Off Peak today (11 am-4 pm)"
+                    }
+                  ]
+                },
+                {
+                  "type": "history-graph",
+                  "title": "House load vs solar generation - 24 hours",
+                  "hours_to_show": 24,
+                  "entities": [
+                    {
+                      "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_load_information_load_power",
+                      "name": "House load"
+                    },
+                    {
+                      "entity": "sensor.pv_generation",
+                      "name": "Solar generation"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Night breakdown",
+                  "content": "{%- set night = is_state('sun.sun','below_horizon') -%}\n{%- set house_k = states('sensor.house_night_energy_since_sunset') | float(0) -%}\n{%- set mon_k = [states('sensor.monitored_night_energy_total') | float(0) - states('input_number.monitored_night_energy_at_sunset') | float(0), 0] | max -%}\n{%- set last_h = states('input_number.last_completed_night_energy') | float(0) -%}\n{%- set last_m = states('input_number.last_completed_monitored_night_energy') | float(0) -%}\n| Night energy | House | Monitored | Unmonitored |\n|---|---:|---:|---:|\n{% if night %}| Tonight so far | {{ '%.2f' | format(house_k) }} kWh | {{ '%.2f' | format(mon_k) }} kWh | {{ '%.2f' | format([house_k - mon_k, 0] | max) }} kWh |\n{% endif %}| Last completed night | {{ '%.2f' | format(last_h) }} kWh | {{ '%.2f' | format(last_m) if last_m > 0 else '\u2014' }} | {{ ('%.2f' | format([last_h - last_m, 0] | max)) ~ ' kWh' if last_m > 0 else '\u2014' }} |\n\n**Drawing now** (house {{ ((states('sensor.roof_gosungrow_1498605_sungrow_gosungrow_load_information_load_power') | float(0)) * 1000) | round(0) }} W)\n{%- set ns = namespace(rows=[], tot=0, small=0) -%}\n{%- for n, e in [[\"Heat pump\",\"sensor.outside_heat_pump_plug_power\"],[\"iStore water heater\",\"sensor.smart_switch_26020957301179513804c4e7ae27f759_power\"],[\"Pool plug\",\"sensor.smart_switch_25060331373497513801c4e7ae1784e7_power\"],[\"Washing machine\",\"sensor.smart_switch_25082125780459513801c4e7ae2055b8_power\"],[\"Dishwasher\",\"sensor.smart_switch_25060319498379513801c4e7ae179ed1_power\"],[\"Refrigerator\",\"sensor.smart_switch_25082169977280513801c4e7ae2055c2_power\"],[\"LG TV\",\"sensor.lg_tv_plug_power\"],[\"Apple TV\",\"sensor.apple_tv_plug_power\"],[\"Lounge left (est.)\",\"sensor.lounge_left_power\"],[\"Lounge right (est.)\",\"sensor.lounge_right_power\"],[\"Sunroom front (est.)\",\"sensor.sunroom_front_power\"],[\"Sunroom main (est.)\",\"sensor.sunroom_main_power\"],[\"Bed David (est.)\",\"sensor.bed_david_power\"],[\"Bed Judy (est.)\",\"sensor.bed_judy_power\"],[\"Porch (est.)\",\"sensor.porch_light_power\"]] -%}\n{%- set w = states(e) | float(0) -%}{%- set ns.tot = ns.tot + w -%}\n{%- if w >= 1 -%}{%- set ns.rows = ns.rows + [[w, n]] -%}{%- else -%}{%- set ns.small = ns.small + w -%}{%- endif -%}\n{%- endfor %}\n{%- set ac = (states('sensor.kitchen_ac_power') | float(0) + states('sensor.lounge_room_ac_power') | float(0) + states('sensor.main_bedroom_ac_power') | float(0) + states('sensor.study_ac_power') | float(0) + states('sensor.bed2_ac_power') | float(0)) * 1000 -%}\n{%- set ns.tot = ns.tot + ac -%}{%- set ns.rows = ns.rows + [[ac, 'Air conditioners (est.)']] %}\n\n| Device | W |\n|---|---:|\n{% for w, n in ns.rows | sort(reverse=true) -%}\n| {{ n }} | {{ w | round(0) }} |\n{% endfor -%}\n| Standby (under 1 W each) | {{ ns.small | round(1) }} |\n| **Monitored total** | **{{ ns.tot | round(0) }}** |\n| Unmonitored | {{ [ (states('sensor.roof_gosungrow_1498605_sungrow_gosungrow_load_information_load_power') | float(0)) * 1000 - ns.tot, 0] | max | round(0) }} |\n\n*Monitored = plugs + LIFX and air-conditioner estimates. The monitored share of each night is recorded from tonight's sunset, so \"Last completed night\" fills in from tomorrow morning.*"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Energy Comparison",
+              "heading_style": "title"
+            },
+            {
+              "type": "vertical-stack",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "## Electricity Company Comparison\nCompare completed Home Assistant days with Red Energy when Red publishes them the following day.\n**Red \u201ckWh used\u201d = HA Grid Import. Red \u201cSolar Cr\u201d = HA Solar Export.**\n"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_energy_purchased_today",
+                      "name": "Grid Import Today",
+                      "icon": "mdi:transmission-tower-import"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_feed_in_energy_today",
+                      "name": "Solar Export Today",
+                      "icon": "mdi:transmission-tower-export"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Cost \u2014 last 5 days",
+                  "content": "{%- set p = states('input_number.grid_rate_peak') | float(0) -%}\n{%- set s = states('input_number.grid_rate_shoulder') | float(0) -%}\n{%- set o = states('input_number.grid_rate_off_peak') | float(0) -%}\n{%- set f = states('input_number.grid_rate_solar_feed_in') | float(0) -%}\n{%- set sup = states('input_number.grid_daily_supply_charge') | float(0) -%}\n{%- set reb = (states('input_number.grid_rebate_per_bill') | float(0)) / ([states('input_number.grid_bill_period_days') | float(90), 1] | max) -%}\n{%- set today = {'d': now().strftime('%Y-%m-%d'), 'p': states('sensor.house_grid_import_by_tariff_peak')|float(0), 's': states('sensor.house_grid_import_by_tariff_shoulder')|float(0), 'o': states('sensor.house_grid_import_by_tariff_off_peak')|float(0), 'x': states('sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_feed_in_energy_today')|float(0)} -%}\n{%- set ns = namespace(rows=[today]) -%}\n{%- for n in range(1,6) -%}\n{%- set v = states('input_text.energy_day_' ~ n ~ '_ago') -%}\n{%- set q = v.split('|') -%}{%- if q | length == 5 -%}{%- set ns.rows = ns.rows + [{'d': q[0], 'p': q[1]|float(0), 's': q[2]|float(0), 'o': q[3]|float(0), 'x': q[4]|float(0)}] -%}{%- endif -%}\n{%- endfor -%}\n| Day | Import kWh | Import $ | Export kWh | Export $ | Supply $ | Rebate $ | **Net $** |\n|---|---:|---:|---:|---:|---:|---:|---:|\n{% for r in ns.rows -%}\n{%- set kwh = r.p + r.s + r.o -%}\n{%- set ic = (r.p*p + r.s*s + r.o*o)/100 -%}\n{%- set xc = r.x*f/100 -%}\n| {{ as_datetime(r.d).strftime('%a %d %b') }}{{ ' (so far)' if loop.first else '' }} | {{ '%.2f' | format(kwh) }} | {{ '%.2f' | format(ic) }} | {{ '%.2f' | format(r.x) }} | {{ '%.2f' | format(xc) }} | {{ '%.2f' | format(sup) }} | {{ '%.2f' | format(-reb) }} | **{{ '%.2f' | format(ic + xc + sup - reb) }}** |\n{% endfor %}\n*Costs use the current Grid Rates (inc GST). Rebate = rebate per bill \u00f7 days in that bill. Compare each completed day with Red's app once it updates (usually 1\u20132 days later).*"
+                },
+                {
+                  "type": "statistics-graph",
+                  "title": "30 Days \u2014 Grid Import and Solar Export",
+                  "chart_type": "bar",
+                  "period": "day",
+                  "days_to_show": 30,
+                  "stat_types": [
+                    "max"
+                  ],
+                  "entities": [
+                    {
+                      "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_energy_purchased_today",
+                      "name": "HA Grid Import"
+                    },
+                    {
+                      "entity": "sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_feed_in_energy_today",
+                      "name": "HA Solar Export"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Air Conditioner Estimates",
+              "heading_style": "title"
+            },
+            {
+              "type": "markdown",
+              "content": "{%- set p = states('input_number.grid_rate_peak') | float(0) -%}\n{%- set s = states('input_number.grid_rate_shoulder') | float(0) -%}\n{%- set o = states('input_number.grid_rate_off_peak') | float(0) -%}\n{%- set f = states('input_number.grid_rate_solar_feed_in') | float(0) -%}\n{%- set sup = states('input_number.grid_daily_supply_charge') | float(0) -%}\n{%- set t = states('sensor.red_energy_current_tariff') -%}\n{%- set cur = {'Peak': p, 'Shoulder': s, 'Off Peak': o}.get(t, 0) -%}\n{%- set kp = states('sensor.house_grid_import_by_tariff_peak') | float(0) -%}\n{%- set ks = states('sensor.house_grid_import_by_tariff_shoulder') | float(0) -%}\n{%- set ko = states('sensor.house_grid_import_by_tariff_off_peak') | float(0) -%}\n{%- set exp = states('sensor.roof_gosungrow_1498605_sungrow_gosungrow_grid_information_feed_in_energy_today') | float(0) -%}\n{%- set imp_cost = (kp*p + ks*s + ko*o) / 100 -%}\n{%- set exp_cost = exp * f / 100 -%}\n**Method:** When one AC starts while every other AC is off, HA records the whole-house load, waits **7 minutes**, and measures the increase. Later valid samples are smoothed to reduce normal household-load noise.\n\n| Air conditioner | Estimate | Cost per hour* | Since 13 Nov* |\n|---|---:|---:|---:|\n| Kitchen AC | {% set v = states('input_number.kitchen_ac_estimated_power') | float(0) %}{% set e = states('sensor.kitchen_ac_energy') | float(0) %}{% if v > 0 %}**{{ v | round(1) }} kW** | ${{ '%.2f' | format(v * cur / 100) }} | {{ e | round(1) }} kWh / ${{ '%.2f' | format(e * cur / 100) }}{% else %}Waiting for an isolated start | \u2013 | {{ e | round(1) }} kWh{% endif %} |\n| Lounge Room AC | {% set v = states('input_number.lounge_room_ac_estimated_power') | float(0) %}{% set e = states('sensor.lounge_room_ac_energy') | float(0) %}{% if v > 0 %}**{{ v | round(1) }} kW** | ${{ '%.2f' | format(v * cur / 100) }} | {{ e | round(1) }} kWh / ${{ '%.2f' | format(e * cur / 100) }}{% else %}Waiting for an isolated start | \u2013 | {{ e | round(1) }} kWh{% endif %} |\n| Main Bedroom AC | {% set v = states('input_number.main_bedroom_ac_estimated_power') | float(0) %}{% set e = states('sensor.main_bedroom_ac_energy') | float(0) %}{% if v > 0 %}**{{ v | round(1) }} kW** | ${{ '%.2f' | format(v * cur / 100) }} | {{ e | round(1) }} kWh / ${{ '%.2f' | format(e * cur / 100) }}{% else %}Waiting for an isolated start | \u2013 | {{ e | round(1) }} kWh{% endif %} |\n| Study AC | {% set v = states('input_number.study_ac_estimated_power') | float(0) %}{% set e = states('sensor.study_ac_energy') | float(0) %}{% if v > 0 %}**{{ v | round(1) }} kW** | ${{ '%.2f' | format(v * cur / 100) }} | {{ e | round(1) }} kWh / ${{ '%.2f' | format(e * cur / 100) }}{% else %}Waiting for an isolated start | \u2013 | {{ e | round(1) }} kWh{% endif %} |\n| Bed2 AC | {% set v = states('input_number.bed2_ac_estimated_power') | float(0) %}{% set e = states('sensor.bed2_ac_energy') | float(0) %}{% if v > 0 %}**{{ v | round(1) }} kW** | ${{ '%.2f' | format(v * cur / 100) }} | {{ e | round(1) }} kWh / ${{ '%.2f' | format(e * cur / 100) }}{% else %}Waiting for an isolated start | \u2013 | {{ e | round(1) }} kWh{% endif %} |\n\n*Costs use the current tariff rate ({{ t }}, {{ cur }} c/kWh) from Grid Rates. These are directional estimates, not meter-grade readings. Starts are ignored when another AC is already running.*"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Grid Import by Tariff",
+              "icon": "mdi:transmission-tower-import"
+            },
+            {
+              "type": "statistics-graph",
+              "grid_options": {
+                "columns": "full"
+              },
+              "entities": [
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_peak",
+                  "name": "Peak"
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_shoulder",
+                  "name": "Shoulder"
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_off_peak",
+                  "name": "Off Peak"
+                }
+              ],
+              "title": "Daily Imports (last 30 days)",
+              "days_to_show": 30,
+              "period": "day",
+              "chart_type": "bar",
+              "stat_types": [
+                "change"
+              ],
+              "unit": "kWh"
+            },
+            {
+              "type": "custom:apexcharts-card",
+              "header": {
+                "show": true,
+                "title": "Daily Costs (last 30 days)",
+                "show_states": false
+              },
+              "graph_span": "30d",
+              "span": {
+                "end": "day"
+              },
+              "stacked": true,
+              "apex_config": {
+                "legend": {
+                  "show": true
+                },
+                "tooltip": {
+                  "shared": true,
+                  "intersect": false
+                },
+                "chart": {
+                  "height": 280
+                },
+                "xaxis": {
+                  "labels": {
+                    "datetimeUTC": false
+                  }
+                }
+              },
+              "yaxis": [
+                {
+                  "min": 0,
+                  "decimals": 2,
+                  "apex_config": {
+                    "title": {
+                      "text": "$"
+                    }
+                  }
+                }
+              ],
+              "series": [
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_peak",
+                  "name": "Peak",
+                  "color": "#6f86d6",
+                  "type": "column",
+                  "unit": "$",
+                  "float_precision": 2,
+                  "statistics": {
+                    "type": "change",
+                    "period": "day",
+                    "align": "middle"
+                  },
+                  "transform": "const r = parseFloat(hass.states['input_number.grid_rate_peak'] ? hass.states['input_number.grid_rate_peak'].state : 0) || 0; return x * r / 100;",
+                  "show": {
+                    "legend_value": false
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_shoulder",
+                  "name": "Shoulder",
+                  "color": "#f2c46d",
+                  "type": "column",
+                  "unit": "$",
+                  "float_precision": 2,
+                  "statistics": {
+                    "type": "change",
+                    "period": "day",
+                    "align": "middle"
+                  },
+                  "transform": "const r = parseFloat(hass.states['input_number.grid_rate_shoulder'] ? hass.states['input_number.grid_rate_shoulder'].state : 0) || 0; return x * r / 100;",
+                  "show": {
+                    "legend_value": false
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_off_peak",
+                  "name": "Off Peak",
+                  "color": "#ef8a7a",
+                  "type": "column",
+                  "unit": "$",
+                  "float_precision": 2,
+                  "statistics": {
+                    "type": "change",
+                    "period": "day",
+                    "align": "middle"
+                  },
+                  "transform": "const r = parseFloat(hass.states['input_number.grid_rate_off_peak'] ? hass.states['input_number.grid_rate_off_peak'].state : 0) || 0; return x * r / 100;",
+                  "show": {
+                    "legend_value": false
+                  }
+                }
+              ],
+              "cache": false,
+              "update_interval": "15min",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "custom:apexcharts-card",
+              "header": {
+                "show": true,
+                "title": "Monthly Costs",
+                "show_states": false
+              },
+              "graph_span": "6month",
+              "span": {
+                "end": "month"
+              },
+              "apex_config": {
+                "legend": {
+                  "show": true
+                },
+                "plotOptions": {
+                  "bar": {
+                    "columnWidth": "70%"
+                  }
+                },
+                "stroke": {
+                  "width": [
+                    0,
+                    0,
+                    0,
+                    3,
+                    3,
+                    3
+                  ]
+                },
+                "markers": {
+                  "size": [
+                    0,
+                    0,
+                    0,
+                    4,
+                    4,
+                    4
+                  ]
+                },
+                "xaxis": {
+                  "type": "datetime",
+                  "labels": {
+                    "format": "MMM yyyy",
+                    "datetimeUTC": false
+                  },
+                  "tickAmount": 6
+                },
+                "tooltip": {
+                  "shared": true,
+                  "intersect": false,
+                  "x": {
+                    "format": "MMMM yyyy"
+                  }
+                },
+                "dataLabels": {
+                  "formatter": "EVAL:function(v){return v==null?\"\":\"$\"+Number(v).toFixed(2);}",
+                  "style": {
+                    "fontSize": "11px"
+                  },
+                  "background": {
+                    "enabled": true
+                  },
+                  "offsetY": -6
+                },
+                "chart": {
+                  "height": 320
+                }
+              },
+              "yaxis": [
+                {
+                  "id": "kwh",
+                  "min": 0,
+                  "decimals": 0,
+                  "apex_config": {
+                    "title": {
+                      "text": "kWh"
+                    }
+                  }
+                },
+                {
+                  "id": "cost",
+                  "opposite": true,
+                  "min": 0,
+                  "decimals": 0,
+                  "apex_config": {
+                    "title": {
+                      "text": "$"
+                    }
+                  }
+                }
+              ],
+              "series": [
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_peak",
+                  "name": "Peak",
+                  "color": "#6f86d6",
+                  "statistics": {
+                    "type": "change",
+                    "period": "month",
+                    "align": "middle"
+                  },
+                  "type": "column",
+                  "yaxis_id": "kwh",
+                  "unit": "",
+                  "float_precision": 0,
+                  "group_by": {
+                    "func": "last",
+                    "duration": "1month",
+                    "fill": "null"
+                  },
+                  "show": {
+                    "legend_value": false,
+                    "datalabels": false
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_shoulder",
+                  "name": "Shoulder",
+                  "color": "#f2c46d",
+                  "statistics": {
+                    "type": "change",
+                    "period": "month",
+                    "align": "middle"
+                  },
+                  "type": "column",
+                  "yaxis_id": "kwh",
+                  "unit": "",
+                  "float_precision": 0,
+                  "group_by": {
+                    "func": "last",
+                    "duration": "1month",
+                    "fill": "null"
+                  },
+                  "show": {
+                    "legend_value": false,
+                    "datalabels": false
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_off_peak",
+                  "name": "Off Peak",
+                  "color": "#ef8a7a",
+                  "statistics": {
+                    "type": "change",
+                    "period": "month",
+                    "align": "middle"
+                  },
+                  "type": "column",
+                  "yaxis_id": "kwh",
+                  "unit": "",
+                  "float_precision": 0,
+                  "group_by": {
+                    "func": "last",
+                    "duration": "1month",
+                    "fill": "null"
+                  },
+                  "show": {
+                    "legend_value": false,
+                    "datalabels": false
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_peak",
+                  "name": "Peak cost",
+                  "color": "#6f86d6",
+                  "statistics": {
+                    "type": "change",
+                    "period": "month",
+                    "align": "middle"
+                  },
+                  "type": "line",
+                  "yaxis_id": "cost",
+                  "unit": "",
+                  "float_precision": 2,
+                  "transform": "const r = parseFloat(hass.states['input_number.grid_rate_peak'] ? hass.states['input_number.grid_rate_peak'].state : 0) || 0; return x * r / 100;",
+                  "group_by": {
+                    "func": "last",
+                    "duration": "1month",
+                    "fill": "null"
+                  },
+                  "curve": "straight",
+                  "show": {
+                    "legend_value": false,
+                    "datalabels": true
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_shoulder",
+                  "name": "Shoulder cost",
+                  "color": "#f2c46d",
+                  "statistics": {
+                    "type": "change",
+                    "period": "month",
+                    "align": "middle"
+                  },
+                  "type": "line",
+                  "yaxis_id": "cost",
+                  "unit": "",
+                  "float_precision": 2,
+                  "transform": "const r = parseFloat(hass.states['input_number.grid_rate_shoulder'] ? hass.states['input_number.grid_rate_shoulder'].state : 0) || 0; return x * r / 100;",
+                  "group_by": {
+                    "func": "last",
+                    "duration": "1month",
+                    "fill": "null"
+                  },
+                  "curve": "straight",
+                  "show": {
+                    "legend_value": false,
+                    "datalabels": true
+                  }
+                },
+                {
+                  "entity": "sensor.house_grid_import_by_tariff_off_peak",
+                  "name": "Off Peak cost",
+                  "color": "#ef8a7a",
+                  "statistics": {
+                    "type": "change",
+                    "period": "month",
+                    "align": "middle"
+                  },
+                  "type": "line",
+                  "yaxis_id": "cost",
+                  "unit": "",
+                  "float_precision": 2,
+                  "transform": "const r = parseFloat(hass.states['input_number.grid_rate_off_peak'] ? hass.states['input_number.grid_rate_off_peak'].state : 0) || 0; return x * r / 100;",
+                  "group_by": {
+                    "func": "last",
+                    "duration": "1month",
+                    "fill": "null"
+                  },
+                  "curve": "straight",
+                  "show": {
+                    "legend_value": false,
+                    "datalabels": true
+                  }
+                }
+              ],
+              "cache": false,
+              "update_interval": "15min",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ],
+      "max_columns": 3,
+      "title": "All Power",
+      "icon": "mdi:home",
+      "cards": []
+    },
+    {
+      "type": "sections",
+      "max_columns": 4,
+      "title": "Pool Manual Override",
+      "path": "pool-manual-override",
+      "icon": "mdi:toggle-switch-variant",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": []
+        }
+      ]
+    }
+  ]
+}
