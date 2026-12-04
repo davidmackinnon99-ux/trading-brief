@@ -1,0 +1,78 @@
+{
+  "alias": "Grid rates: sync from Red Energy",
+  "description": "Keeps the Grid Rates helpers (inc GST) in line with the rates Red Energy reports for the plan. Runs when a Red Energy rate changes, daily at 5 am, and at HA start. Solar feed-in is stored as a negative offset.",
+  "mode": "single",
+  "triggers": [
+    {
+      "trigger": "state",
+      "entity_id": [
+        "sensor.outside_9_berry_street_electricity_8599965_rate_peak",
+        "sensor.outside_9_berry_street_electricity_8599965_rate_shoulder",
+        "sensor.outside_9_berry_street_electricity_8599965_rate_off_peak",
+        "sensor.outside_9_berry_street_electricity_8599965_rate_solar",
+        "sensor.outside_9_berry_street_electricity_8599965_rate_service_to_property"
+      ]
+    },
+    {
+      "trigger": "time",
+      "at": "05:00:00"
+    },
+    {
+      "trigger": "homeassistant",
+      "event": "start"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "template",
+      "value_template": "{{ states('sensor.outside_9_berry_street_electricity_8599965_rate_peak') | float(0) > 0 and states('sensor.outside_9_berry_street_electricity_8599965_rate_service_to_property') | float(0) > 0 }}"
+    }
+  ],
+  "actions": [
+    {
+      "action": "input_number.set_value",
+      "target": {
+        "entity_id": "input_number.grid_rate_peak"
+      },
+      "data": {
+        "value": "{{ (states('sensor.outside_9_berry_street_electricity_8599965_rate_peak') | float(0) * 100) | round(4) }}"
+      }
+    },
+    {
+      "action": "input_number.set_value",
+      "target": {
+        "entity_id": "input_number.grid_rate_shoulder"
+      },
+      "data": {
+        "value": "{{ (states('sensor.outside_9_berry_street_electricity_8599965_rate_shoulder') | float(0) * 100) | round(4) }}"
+      }
+    },
+    {
+      "action": "input_number.set_value",
+      "target": {
+        "entity_id": "input_number.grid_rate_off_peak"
+      },
+      "data": {
+        "value": "{{ (states('sensor.outside_9_berry_street_electricity_8599965_rate_off_peak') | float(0) * 100) | round(4) }}"
+      }
+    },
+    {
+      "action": "input_number.set_value",
+      "target": {
+        "entity_id": "input_number.grid_rate_solar_feed_in"
+      },
+      "data": {
+        "value": "{{ (states('sensor.outside_9_berry_street_electricity_8599965_rate_solar') | float(0) * -100) | round(4) }}"
+      }
+    },
+    {
+      "action": "input_number.set_value",
+      "target": {
+        "entity_id": "input_number.grid_daily_supply_charge"
+      },
+      "data": {
+        "value": "{{ (states('sensor.outside_9_berry_street_electricity_8599965_rate_service_to_property') | float(0) * 1) | round(4) }}"
+      }
+    }
+  ]
+}
