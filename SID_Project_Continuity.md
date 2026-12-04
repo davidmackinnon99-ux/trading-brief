@@ -199,6 +199,10 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   zero) but hold ~4× longer, win 45% vs 64%, earn less per bar and win on only ~29% of trades — that turns SID into a trend
   trade riding bull-market drift (same finding as the LORP funnel test). Shorts: every alternative exit is worse. Not adopted.
   First pass on the older trades_all.csv (public repo `analysis/indicator-funnel/SID_REPORT.md`) agrees.
+- SMA crossing frequency (SID Stretch "X / yr", SMA20/50/200, 500 bars before the signal) vs outcome (4 Dec 2026,
+  trading-indicators `analysis/sid-sma-crossings/RESULTS.md`; 3,129 trades). No effect: win rate, RSI-50-exit rate and
+  stop rate flat across low/mid/high crossers for every average, rank correlation ~0, all p > 0.05. Only hint: longs on
+  tickers that cross the SMA200 often averaged +1.19% vs +0.35% (p 0.08, WR equal). X / yr stays descriptive only.
 
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
