@@ -43,3 +43,6 @@
 - New 'Media' dashboard (dashboard-media): Lounge Room (Lounge Apple TV, LG TV), Flop Room (AppleTV 1), HomePods (Lounge HomePod L, Kitchen HomePod mini), TV Power (protection switch, plug switches and power).
 - Grid rates made GST-inclusive after checking Red Energy bill (2 Sep-30 Nov, issued 2 Dec): grid_rate_peak/shoulder/off_peak 25.431 -> 27.974 c/kWh; grid_daily_supply_charge 1.7455 -> 1.9201 $/day; feed-in unchanged at -5c (no GST). Bill matched meter: import 685 kWh, export 3185 kWh; $205.19 less QLD Electricity Rebate $98.51 = $106.68.
 - QLD Govt rebate as separate line: new input_number.grid_rebate_per_bill ($98.51) and input_number.grid_bill_period_days (90) in Grid Rates card; daily rebate = rebate/days. Day/Night 'Grid cost today' and Energy Comparison 5-day table now show a Rebate $ column/line and net after rebate.
+
+### 4 Dec 2026
+- Study AC measured: switched on 11:04 (cool, room 28.3C, target 22C) with no other AC running. Inverter house load minus monitored devices rose from avg 0.63 kW (10:25-11:03, 9 readings) to avg 1.13 kW (11:11-11:22, 3 readings) = ~0.5 kW (+/-0.2, unmonitored base varies). input_number.study_ac_estimated_power set 0.9 -> 0.5.
