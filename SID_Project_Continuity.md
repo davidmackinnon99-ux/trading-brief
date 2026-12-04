@@ -203,6 +203,13 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   trading-indicators `analysis/sid-sma-crossings/RESULTS.md`; 3,129 trades). No effect: win rate, RSI-50-exit rate and
   stop rate flat across low/mid/high crossers for every average, rank correlation ~0, all p > 0.05. Only hint: longs on
   tickers that cross the SMA200 often averaged +1.19% vs +0.35% (p 0.08, WR equal). X / yr stays descriptive only.
+- Room to the BB mid + momentum vs reaching RSI 50 (4 Dec 2026, trading-indicators `analysis/sid-rsi50-timing/RESULTS.md`;
+  3,399 trades). Room (ATR to SMA20 at the signal) is what matters. Longs reach RSI 50 within 20 bars 81–94% of the time up
+  to 2 ATR (median 5–8 bars; actual RSI-50 exit 63–77%), then 73% / 11 bars at 2–2.5, 60% / 12 at 2.5–3, 52% / 14 at 3+
+  (actual RSI-50 exit 56% / 43% / 33%). Shorts fade sooner: 81% up to 0.5 ATR, 73% at 1–1.5, 65% at 1.5–2, 52% at 2.5–3.
+  Momentum (MACD-line change on the signal bar) adds nothing once room is known — fast turns just happen closer to the mid.
+  Rule of thumb (longs, reached trades): bars ≈ 4 + 1.7 × ATR room + 0.2 × RSI points to 50; R² 0.12, so a guide only
+  (middle half of trades spans ~8 bars). Supports the existing >2 ATR "Stretched" caution. Context, not a rule change.
 
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
