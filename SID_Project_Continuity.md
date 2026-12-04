@@ -190,6 +190,15 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
 - Stock's own previous SID long win rate (analysis/sid-sma50-stockwr, 1 Dec 2026): does not predict the next trade
   (rank corr +0.04; < 60% vs rest CI spans zero). SID Stretch v1.5 shows it as descriptive history only.
 - Sector rotation direction (Supported/Opposed): no reliable expectancy effect (21 Nov) — display context only.
+- Video "top indicators" (Donchian, EMA 9/21, NW kernel, EMA 200) as SID filters or exits (4 Dec 2026, trading-indicators
+  `analysis/sid-indicator-funnel/RESULTS.md`; 3,303 trades, engine replication 100%). Filters: EMA 9/21 and the kernel are
+  never/almost never with a SID trade at the signal (SID is counter-trend by design) — no use as filters. Longs already
+  above EMA 200 (−0.08% vs +0.96%, p 0.04) or above the Donchian 20 mid (−0.63% vs +0.87%, p 0.05) averaged worse, WR higher;
+  borderline after 8 tests — not a warning. Shorts: nothing. Exits: RSI 50 stays. With the 20-bar time stop no alternative
+  beats it significantly; with no time stop, longs held to MACD0 / EMA 9/21 cross add ~+2% / +1.7% per trade (CI clear of
+  zero) but hold ~4× longer, win 45% vs 64%, earn less per bar and win on only ~29% of trades — that turns SID into a trend
+  trade riding bull-market drift (same finding as the LORP funnel test). Shorts: every alternative exit is worse. Not adopted.
+  First pass on the older trades_all.csv (public repo `analysis/indicator-funnel/SID_REPORT.md`) agrees.
 
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
