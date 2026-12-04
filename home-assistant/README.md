@@ -46,3 +46,4 @@
 
 ### 4 Dec 2026
 - Study AC measured: switched on 11:04 (cool, room 28.3C, target 22C) with no other AC running. Inverter house load minus monitored devices rose from avg 0.63 kW (10:25-11:03, 9 readings) to avg 1.13 kW (11:11-11:22, 3 readings) = ~0.5 kW (+/-0.2, unmonitored base varies). input_number.study_ac_estimated_power set 0.9 -> 0.5.
+- Air Conditioners dashboard (house-panel): each AC tile now has target-temperature and climate-fan-modes (icons: quiet/low/medium/[medium_high Lounge]/high/strong/auto) under the hvac-modes row, so fan speed can be set while cooling/heating.
