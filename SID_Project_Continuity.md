@@ -933,6 +933,7 @@ trading-indicators `analysis/sid-bbmid-path/RESULTS.md`, corrected v10.5.25 long
 - Context only — not a brief rule.
 
 ## 5. Open items (need input — not resolvable from files)
+- [ ] Pending David (4 Dec 2026): show the RSI-50 timing estimate (expected bars + reach % for today's room to the BB mid, from `analysis/sid-rsi50-timing`) as a line in the SID Stretch table and/or the brief. David pondering overnight.
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.
 - [x] RSI 45–55 no-go (David, 13 Nov 2026): a RULE, not a caution — too little left to RSI 50 to take a profit. In the brief since 21 Nov (sid-triage RSI_NO_GO → Exclude today); added to STRATEGIES.md hard filters 28 Nov.
 - [ ] Reconcile the 300-trade manual journal (`analysis/sid-btw-universe/Backtesting_Sheet_300_SID.xlsx`) against `data/trades/trades_all.csv` and the automated BTW-universe backtest — three SID datasets now exist and haven't been cross-checked against each other.
