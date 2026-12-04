@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CFG = {
-  VERSION: 'sid-triage-1.10 (1 Dec 2026)',
+  VERSION: 'sid-triage-1.11 (5 Dec 2026)',
   ROOM_OPEN_ATR: 1.0,        // room to first hurdle >= this → path "Open"/"Cleared"; below → "Hurdle near"
   ROOM_MIN_ATR: 0.25,        // room below this → limited initial room (priority context, not a gate)
   CLUSTER_ATR: 0.5,          // levels within this of the first hurdle form a cluster
@@ -392,6 +392,7 @@ function triageAlert(a) {
     levelsAhead: fh.ahead.map((x) => ({ name: x.name, price: r2(x.price), distAtr: r2(x.distAtr) })),
     cap: { available: capAvailable, supply, demand, opposing: { state: opp.state, relation: opp.rel, roomAtr: r2(opp.roomAtr) }, supportingRelation: support },
     bb: { ...bb, distAtr: r2(bb.distAtr) },
+    mid: isNum(bb.distAtr) ? rsi50Reach(dir, dir === 'long' ? bb.distAtr : -bb.distAtr) : null,
     ma: { ...ma, d50: r2(ma.d50), d200: r2(ma.d200), gapAtr: r2(ma.gapAtr), d50Move: r2(ma.d50Move), d200Move: r2(ma.d200Move) },
     di: { ...di, gap: r2(di.gap), gapChange3: r2(di.gapChange3) },
     macd: mc,
@@ -487,4 +488,21 @@ function sortTriaged(list) {
     || a.sym.localeCompare(b.sym));
 }
 
-module.exports = { CFG, STATUS, STATUS_ORDER, triageAlert, whyLine, appendixLine, sortTriaged, capOpposition, relation, zone, REASON_TEXT, bare };
+
+// 5 Dec 2026 (David): room to the BB mid is the main driver of reaching RSI 50 (trading-indicators
+// analysis/sid-rsi50-timing, 3,399 corrected-engine trades). Bins: past mid, 0-0.5, 0.5-1, 1-1.5, 1.5-2,
+// 2-2.5, 2.5-3, 3+ ATR. reach = RSI crosses 50 within 20 bars ignoring the stop; med = median bars;
+// exit = actual trade ended at the RSI 50 exit. Pooled guide, not a forecast; momentum added nothing.
+const RSI50_REACH = {
+  long:  { reach: [82, 94, 87, 81, 81, 73, 60, 52], med: [4, 7, 5, 7, 8, 11, 12, 14], exit: [77, 76, 77, 63, 63, 56, 43, 33] },
+  short: { reach: [80, 81, 78, 73, 65, 62, 52, 43], med: [2, 3, 7, 8, 9, 10, 13, 12], exit: [72, 75, 64, 53, 45, 38, 34, 33] },
+};
+const MID_WARN_ATR = 2.0;
+function rsi50Reach(dir, roomAtr) {
+  if (!isNum(roomAtr)) return null;
+  const b = roomAtr <= 0 ? 0 : roomAtr <= 0.5 ? 1 : roomAtr <= 1 ? 2 : roomAtr <= 1.5 ? 3 : roomAtr <= 2 ? 4 : roomAtr <= 2.5 ? 5 : roomAtr <= 3 ? 6 : 7;
+  const t = RSI50_REACH[dir === 'long' ? 'long' : 'short'];
+  return { roomAtr: Math.round(roomAtr * 10) / 10, reach: t.reach[b], med: t.med[b], exit: t.exit[b], warn: roomAtr > MID_WARN_ATR };
+}
+
+module.exports = { rsi50Reach, RSI50_REACH, MID_WARN_ATR, CFG, STATUS, STATUS_ORDER, triageAlert, whyLine, appendixLine, sortTriaged, capOpposition, relation, zone, REASON_TEXT, bare };

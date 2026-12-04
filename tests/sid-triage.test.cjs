@@ -317,3 +317,13 @@ test('SMA50 stretch: no caution below P90, above SMA50, on shorts or when missin
   }
   assert.ok(!T.triageAlert(shortBase({ stretch: { pctl: 50, side: 1, sma50Pctl: 95, sma50Dist: -5 } })).warnings.includes('LONG_SMA50_STRETCH'));
 });
+
+// 5 Dec 2026: RSI-50 reach guide by room to the BB mid (analysis/sid-rsi50-timing)
+test('rsi50Reach: bins, direction and 2-ATR warning', () => {
+  const { rsi50Reach } = require('../scripts/sid-triage.cjs');
+  assert.deepStrictEqual(rsi50Reach('long', 1.6), { roomAtr: 1.6, reach: 81, med: 8, exit: 63, warn: false });
+  assert.deepStrictEqual(rsi50Reach('short', 2.9), { roomAtr: 2.9, reach: 52, med: 13, exit: 34, warn: true });
+  assert.strictEqual(rsi50Reach('short', -0.3).reach, 80);   // already past the mid
+  assert.strictEqual(rsi50Reach('long', 3.4).reach, 52);
+  assert.strictEqual(rsi50Reach('long', null), null);
+});

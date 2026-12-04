@@ -1527,8 +1527,10 @@ const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol
   const wtBearCross = Object.prototype.hasOwnProperty.call(_wtVals, 'Bearish Cross') ? 1 : null;
   const vd      = parseVD(getVal(vdSt?.values, 'Volume Delta', 'Vol Delta', 'Delta', 'delta'));
   // ATR%: Average True Range Stop Loss Finder v2.4
-  const atrPct  = parseNum(getVal(atrSt?.values, 'ATR% raw (buffer ref)', 'ATR%', 'ATR %', 'atr%', 'ATR Percent', 'atr percent'));
-  const atrRaw  = parseNum(getVal(atrSt?.values, 'ATR (raw $)', 'ATR raw', 'ATR', 'atr'));
+  // 5 Dec 2026: the ATR SL study is no longer on the LORP layout, so ATR% was blank on every row —
+  // falls back to Wilder ATR14 from the captured bars (computed below with the Bar column).
+  let   atrPct  = parseNum(getVal(atrSt?.values, 'ATR% raw (buffer ref)', 'ATR%', 'ATR %', 'atr%', 'ATR Percent', 'atr percent'));
+  let   atrRaw  = parseNum(getVal(atrSt?.values, 'ATR (raw $)', 'ATR raw', 'ATR', 'atr'));
   const adx     = parseNum(getVal(adxSt?.values, 'ADX', 'adx', 'Average Directional Index'));
   const diPlus  = parseNum(getVal(adxSt?.values, 'DI+'));
   const diMinus = parseNum(getVal(adxSt?.values, 'DI-'));
@@ -1759,11 +1761,12 @@ const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol
     : wrbInPrior === false ? 'No WRB'
     : 'n/a';
 
-  const atrCtxLORP = atrPct != null
-    ? atrPct > 5  ? `${atrPct.toFixed(2)}% [HIGH RISK]`
-    : atrPct >= 3 ? `${atrPct.toFixed(2)}% ⚠️ elevated`
-    : `${atrPct.toFixed(2)}% ✓`
+  const atrCtxOf = v => v != null
+    ? v > 5  ? `${v.toFixed(2)}% [HIGH RISK]`
+    : v >= 3 ? `${v.toFixed(2)}% ⚠️ elevated`
+    : `${v.toFixed(2)}% ✓`
     : 'n/a';
+  let atrCtxLORP = atrCtxOf(atrPct);
 
   // All tickers pass — Screener is the gate
   const strategy = 'LORP';
@@ -1808,7 +1811,11 @@ const results = brief.symbols_scanned.filter(s => !EXCLUDED_TICKERS.has(s.symbol
     for (let i = n + 1; i < B.length; i++) atr = (atr * (n - 1) + tr(i)) / n;
     const L = B[B.length - 1];
     const fresh = price == null || Math.abs(L[4] - price) / price <= 0.03;   // same guard as Dip
-    if (atr > 0 && fresh) barRangeAtr = (L[2] - L[3]) / atr;
+    if (atr > 0 && fresh) {
+      barRangeAtr = (L[2] - L[3]) / atr;
+      if (atrRaw == null) atrRaw = atr;
+      if (atrPct == null && L[4] > 0) { atrPct = atr / L[4] * 100; atrCtxLORP = atrCtxOf(atrPct); }
+    }
   }
 
   return {
@@ -2996,7 +3003,11 @@ if (!VERBOSE) {
         return out;
       };
       // 30 Nov 2026 (David): ADX column after Side (same value/arrow as section 2's ADX).
-      mdTable(['Ticker', 'Side', 'ADX', 'RSI', 'Status', 'DI', 'Price', 'Path', 'First hurdle', 'Room'],
+      // 5 Dec 2026 (David): room to the BB mid drives reaching RSI 50 — shown next to Status with the pooled
+      // reach % / median bars (sid-triage rsi50Reach, analysis/sid-rsi50-timing). ⚠️ beyond 2 ATR.
+      const midCell = t => t.mid ? `${t.mid.roomAtr.toFixed(1)}${t.mid.warn ? ' ⚠️' : ''}` : 'n/a';
+      const reachCell = t => t.mid ? `${t.mid.reach}% · ${t.mid.med}b` : 'n/a';
+      mdTable(['Ticker', 'Side', 'ADX', 'RSI', 'Status', 'To BB mid', 'RSI 50 reach', 'DI', 'Price', 'Path', 'First hurdle', 'Hurdle room'],
         primary.map(t => {
           const r = rowOf.get(t.sym);
           // 13 Nov 2026 (David): section 1 stays structural, but flag ⚠️ when section 2 carries a
@@ -3005,16 +3016,17 @@ if (!VERBOSE) {
           const s2Warn = (t.warnings || []).length > 0 || gW;
           const rsi = r.triageRaw && r.triageRaw.rsi != null ? Number(r.triageRaw.rsi).toFixed(1) : '-';
           const adx = t.cells && t.cells.adx ? t.cells.adx.replace('rising', '↑').replace('falling', '↓').replace('flat', '→') : 'n/a';
-          return [T.bare(t.sym), t.dir === 'long' ? 'Long' : 'Short', adx, rsi, t.status + (s2Warn ? ' ⚠️' : ''), diCell(t), fmt(r.triageRaw.close ?? r.price), t.path,
+          return [T.bare(t.sym), t.dir === 'long' ? 'Long' : 'Short', adx, rsi, t.status + (s2Warn ? ' ⚠️' : ''), midCell(t), reachCell(t), diCell(t), fmt(r.triageRaw.close ?? r.price), t.path,
             t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '-',
             t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '-'];
-        }), new Set([3, 6, 9]));
+        }), new Set([3, 5, 6, 8, 11]));
       console.log('\n**Section 1 Keys:**\n');
       console.log([
         '• ⚠️ on Status = structure OK but section 2 has a caution (Gap/ATR long ≥ 3.0 / short > 3.0, short buyer DI ≥ 20 or long unusual stretch)',
         '• Far below SMA50 P = how far below the SMA50 vs this stock’s own last 500 bars (SID Stretch v1.5 table; ≥ P90 flagged, longs only) — more stop-outs, average not worse',
         '• Unusual stretch P = how far below the BB mid vs this stock’s own last 500 bars (SID Stretch v1.0; ≥ P80 flagged, longs only; a caution only when SPY > 200-day or VIX < 20, otherwise ℹ️ info)',
-        '• Room = ATR to first hurdle · MA distances are descriptive context, not a SID veto',
+        '• To BB mid = ATR from the close to the BB mid (the RSI-50 proxy) in the trade direction · ⚠️ beyond 2 ATR · RSI 50 reach = how often SID trades this far away reached RSI 50 within 20 bars, and the median bars (3,399 corrected-engine trades; pooled guide, not a forecast)',
+        '• Hurdle room = ATR to the first MA hurdle beyond the BB mid · MA distances are descriptive context, not a SID veto',
         '• Hist% = (MACD − signal) / price × 100; conv/exp and fast/slow describe MACD Histogram behaviour, not the validated MACD-line speed measure',
         '• DI = gap DI+ − DI− (− sellers lead, + buyers lead) · (%) = 3-bar change in the size of the gap: − narrowing (the leader losing ground), + widening · flip = leader changed in the last 3 bars · ℹ️ long gap ≤ −20 (rough ride) · ⚠️ short gap ≥ +20 (more stops) — matches the ADX/DI Table v3.4 on the chart',
       ].join('\n') + '\n');
@@ -3079,6 +3091,8 @@ if (!VERBOSE) {
       if (rough.length) console.log(`\n> ℹ️ LONG rough ride — sellers lead the DI by ≥ 20 (corrected engine: 55% vs 67% win rate, PF 1.10 vs 1.52, 39% vs 30% stopped out; a heads-up, not a skip — the bigger the lead, the rougher): ${rough.map(r => `${T.bare(r.sym)} (${(-diGap(r)).toFixed(0)})`).join(', ')}`);
       const ustr = primary.filter(t => (t.warnings || []).includes('LONG_UNUSUAL_STRETCH'));
       if (ustr.length) console.log(`\n> ⚠️ LONG unusual stretch — further below the BB mid than this stock usually goes (top 20% of its own 500 bars; 63% vs 78% WR, flagged losers larger): ${ustr.map(t => `${T.bare(t.sym)} (P${Math.round(t.stretchPctl)})`).join(', ')}`);
+      const farMid = primary.filter(t => t.mid && t.mid.warn);
+      if (farMid.length) console.log(`\n> 📏 FAR FROM THE BB MID — more than 2 ATR to travel; RSI 50 reached less often and later (corrected engine: longs 73% → 52%, shorts 62% → 43% as room goes 2 → 3+ ATR; actual RSI-50 exits 56% → 33% / 38% → 33%): ${farMid.map(t => `${T.bare(t.sym)} (${t.mid.roomAtr.toFixed(1)} ATR, ${t.mid.reach}% in ~${t.mid.med} bars, RSI-50 exit ${t.mid.exit}%)`).join(', ')}`);
       const usma = primary.filter(t => (t.warnings || []).includes('LONG_SMA50_STRETCH'));
       if (usma.length) console.log(`\n> ⚠️ LONG far below SMA50 — top 10% of this stock's own 500 bars (corrected engine: 56% vs 68% win rate, 41% vs 26% stopped out; average return not worse — expect a rougher ride, not a veto): ${usma.map(t => `${T.bare(t.sym)} (P${Math.round(t.sma50Pctl)}, ${Math.abs(t.sma50Dist ?? 0).toFixed(1)} ATR)`).join(', ')}`);
       // Gap/ATR reminder (David, 6 Nov 2026; bands revised 23 Nov 2026 on the anchored SID definition —
