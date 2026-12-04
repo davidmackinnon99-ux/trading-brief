@@ -103,3 +103,5 @@ brief_date,symbol,price,native_label,entry_type,structure,pattern,sd_ago,extende
 2026-12-03,D,69.94,,Trend ↗,TREND,none,,0,0.06,1.78,28.31,0.85,LORP
 2026-12-03,PTRN,23.75,,Trend ↗,PB,none,,0,0.28,2.68,28.33,2.21,LORP
 2026-12-03,RPD,17.63,,Trend ↗,TREND,none,,0,0.24,1.44,22.93,0.88,SID
+2026-12-04,BAH,98.06,,Trend ↗,PB,none,,0,0.59,3.21,21.04,2.09,BTW
+2026-12-04,ELF,125.23,,Trend ↗,TREND · HIST20,Dbl Bottom (forming) 7b,,0,1.13,1.85,20.01,0.87,BTW
