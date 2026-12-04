@@ -14,6 +14,21 @@ the corrected watchlist-sections note in Section 8 below and SID_Project_Continu
 ║ beneath as history)                                                ║
 ╚═══════════════════════════════════════════════════════════════════════╝
 
+INDICATOR FUNNEL TEST — 4 December 2026 (analysis/indicator-funnel/, funnel.py v1.0):
+• Prompted by a TV video ranking 36 indicators (crypto/FX/indices, daily, EMA200 filter, 1.5 ATR stop,
+  vs 60 coin-flip traders; top 3 Donchian PF 2.11, AlphaTrend 2.03, EMA 9/21 1.78; NW kernel #8 PF 1.42).
+• Replicated on 99 US large caps (4 sector groups), daily long-only 2014–2026, 1.5 ATR stop, 0.20% costs:
+  Donchian 20 / EMA 9/21 / NW kernel (LC defaults) × exits OWN / 2R / MACD0 / KERN × EMA200 on/off.
+  Controls: coin-flip entries with the identical exit, and the same tickers' bars shuffled (pure drift).
+• Video's funnel (beat coin 15%, both halves, 3/4 sectors, weekly) passes 5 — all Donchian-led, like the video.
+  BUT every system's PF is matched or beaten on shuffled data (real/shuffled avg 0.97, best 1.11).
+  => On US stocks the "edge" is the bull-market drift, not the indicator. No entry earns a place in LORP.
+• Exits (all entries, EMA200 on): MACD0 PF 1.41 / 0.20R best; OWN 1.34; KERN 1.28; fixed 2R worst 1.14.
+  Confirms MACD0 as LORP's prime exit; kernel-down is a weaker exit; don't add a fixed 2R target.
+• EMA200 filter did not help on US stocks (PF 1.28 on vs 1.32 off) — unlike the crypto result.
+• Caveats: today's large caps (survivorship inflates drift); shuffling also removes volatility clustering.
+  NOT adopted — research only.
+
 REPO CLEAN-OUT (testing/) — 1 December 2026 (David):
 • Archived: ten LORP_Premium_*_Audit scripts (8–9 Nov), LORP Donchian Confirmation v1.0, Backtest Adapter v2.31a ATR
   Warm-up, and the v2.31 tablefix (not needed — TradingView now lets the table be moved off the chart; v2.31 on the LORP
