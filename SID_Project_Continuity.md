@@ -944,6 +944,10 @@ trading-indicators `analysis/sid-bbmid-path/RESULTS.md`, corrected v10.5.25 long
   the same data — treat as a lead to confirm, not a rule. PEGA 30 Nov: 4 of 4 flags.
 - Context only — not a brief rule.
 
+LIVE TRADES REVIEW — 5 December 2026: STB export reviewed (results kept private — trading-indicators
+analysis/live-trades/RESULTS_2026-12-05.md and project doc Trades/Live_Trades_Review_2026-12-05.md). Candidate rules
+for David to decide, not adopted: market filter for new longs, ATR% ≥ 5 sizing, LORP extension above EMA21.
+
 ## 5. Open items (need input — not resolvable from files)
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.
 - [x] RSI 45–55 no-go (David, 13 Nov 2026): a RULE, not a caution — too little left to RSI 50 to take a profit. In the brief since 21 Nov (sid-triage RSI_NO_GO → Exclude today); added to STRATEGIES.md hard filters 28 Nov.

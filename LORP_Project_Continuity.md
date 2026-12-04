@@ -14,6 +14,10 @@ the corrected watchlist-sections note in Section 8 below and SID_Project_Continu
 ║ beneath as history)                                                ║
 ╚═══════════════════════════════════════════════════════════════════════╝
 
+LIVE TRADES REVIEW — 5 December 2026: STB export reviewed (results kept private — trading-indicators
+analysis/live-trades/RESULTS_2026-12-05.md and project doc Trades/Live_Trades_Review_2026-12-05.md). Candidate rules
+for David to decide, not adopted: market filter for new longs, ATR% ≥ 5 sizing, LORP extension above EMA21.
+
 INDICATOR FUNNEL TEST — 4 December 2026 (analysis/indicator-funnel/, funnel.py v1.0):
 • Prompted by a TV video ranking 36 indicators (crypto/FX/indices, daily, EMA200 filter, 1.5 ATR stop,
   vs 60 coin-flip traders; top 3 Donchian PF 2.11, AlphaTrend 2.03, EMA 9/21 1.78; NW kernel #8 PF 1.42).
