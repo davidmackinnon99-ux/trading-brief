@@ -230,7 +230,10 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   38% vs 24–27% stopped; p < 0.01; same 2018+; sector level the same or stronger). Lagging = two-thirds of SID longs.
   Shorts: no reliable state effect (Weakening 56% / +0.17%, p 0.06). Old 3-day Support backwards for longs again
   (+0.34% vs +1.03%, p 0.01). Proposed brief: replace 3-day Support with the state; longs ✓ Leading/Weakening, ⚠️ Lagging
-  (caution, not a skip); shorts context only. Pending David.
+  (caution, not a skip); shorts context only. **Built 5 Dec 2026 (David approved):** `scripts/industry-rs.py` (run by
+  morning-brief.sh → brief-DATE-industry-rs.json, non-fatal) + `industry-etf-map.json` (TradingView industry → ETF, else
+  SPDR sector). SID table 3 "Support" → "Industry vs SPY" (e.g. "⚠️ Lagging ↓ (KRE)"), why-lines say "industry <state>",
+  sort order uses the long rating. LORP table 3 shows the state as context only (not validated for LORP).
 - Tramline slope strength (5 Dec 2026, trading-indicators `analysis/sid-tramlines/slope_strength.py`, 99 US large caps,
   315k bars): top 20% of 10-bar slopes = ≥ 0.65%/bar up, ≥ 0.70%/bar down; volatility-adjusted ≥ 0.30 ATR/bar both ways
   (about half of those bars have ADX ≥ 25). Slope does NOT predict the next 10 bars (56–57% up / 41–45% down in every band).
