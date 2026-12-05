@@ -58,6 +58,14 @@ SECTOR SUPPORT RULE CORRECTED — 17 November 2026 (analyse-brief.cjs, shared wi
   both up). Both against = Unsupported; disagree or flat (±0.3%) = Neutral. Replaces the sector-vs-SPY
   relative-strength 3-scan rule, which was never David's intent. Details: SID continuity §2c.
 
+TVX + SBT LORP SCREENS TIGHTENED — 5 December 2026 (David, from the live-trade review):
+• TVX LORP Trend: RSI 55–75 (was 55–80), close > SMA50 and SMA200, ADX ≥ 25 with +DI > −DI, dropped if ≥ 2 ATR above
+  EMA21 (chasing) or ATR% ≥ 5, ranked by closeness to EMA21 instead of the day's % change (which picked chasers).
+• FOUND: TV MCP silently drops the market-cap filter for US stocks — the "≥ $10B" limit never applied. Universe is now
+  S&P 500 + Nasdaq 100 (index symbolset). Expect a list well under 25 most nights.
+• SBT: LORP steps rebuilt in "LORP Routines (new)" with above 50/200-day MA, RSI ≤ 75, $10–$300, ADX Trending Up
+  Strongly on MACD and 1,2,3 Pullback. SID details in SID continuity.
+
 TVX NIGHTLY PULL CHANGED — 17 November 2026 (David):
 • LORP Reversion screen dropped — LORP list is now LORP Trend only (RSI 55–80, mkt cap ≥ $10B, MACD > signal,
   close > EMA21, sorted by % change, top 25, earnings ≥ 14 trading days away).
