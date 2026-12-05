@@ -224,7 +224,13 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   back) 74% WR / +2.30% vs 64% / +0.70% all longs (n69, p 0.04, same 2018+). Shorts in **Lagging** groups NOT better
   (−0.44%, p 0.11) — the live 7-of-9 short result is not confirmed by 20 years. Old 3-day Sector Support is backwards for
   longs: Supported +0.39% vs not +1.27% (p 0.03) — matches the live review (all 7 Supported longs lost). Caveat: test
-  universe is 42 mostly large-cap/defensive names + ETFs. Brief change pending David.
+  universe is 42 mostly large-cap/defensive names + ETFs.
+  **Wider rerun same day** (`RESULTS_WIDE.md`; SID port + this-week weekly gate, 101 tickers, 8,393 trades): longs in groups
+  ABOVE their relative 50-day (Leading 68% / +1.35%, Weakening 69% / +1.30%) beat groups below (Lagging 58% / +0.34%,
+  38% vs 24–27% stopped; p < 0.01; same 2018+; sector level the same or stronger). Lagging = two-thirds of SID longs.
+  Shorts: no reliable state effect (Weakening 56% / +0.17%, p 0.06). Old 3-day Support backwards for longs again
+  (+0.34% vs +1.03%, p 0.01). Proposed brief: replace 3-day Support with the state; longs ✓ Leading/Weakening, ⚠️ Lagging
+  (caution, not a skip); shorts context only. Pending David.
 - Tramline slope strength (5 Dec 2026, trading-indicators `analysis/sid-tramlines/slope_strength.py`, 99 US large caps,
   315k bars): top 20% of 10-bar slopes = ≥ 0.65%/bar up, ≥ 0.70%/bar down; volatility-adjusted ≥ 0.30 ATR/bar both ways
   (about half of those bars have ADX ≥ 25). Slope does NOT predict the next 10 bars (56–57% up / 41–45% down in every band).
