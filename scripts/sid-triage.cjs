@@ -397,7 +397,7 @@ function triageAlert(a) {
     di: { ...di, gap: r2(di.gap), gapChange3: r2(di.gapChange3) },
     macd: mc,
     participation: part,
-    sector: { rotation, structure: 'n/a', turn: 'n/a', etf: a.sectorEtf || null, name: a.sectorName || null },
+    sector: { rotation, industry: a.industryText || null, structure: 'n/a', turn: 'n/a', etf: a.sectorEtf || null, name: a.sectorName || null },
     weeklyMacd: 'n/a',
     events: { earnings: a.earnings || null, ahMovePct: r2(a.ahMovePct), ahMoveAtr: r2(ahAtr), gapPct: r2(a.gapPct), entryMissed },
     cells: {
@@ -442,7 +442,7 @@ function whyLine(t) {
       : 'CAP n/a')
     : '';
   const diTxt = [t.di.shift, t.di.control].filter(Boolean).join(', ') || 'DI n/a';
-  const base = `Path ${t.path.toLowerCase()} to ${h}${capTxt ? '; ' + capTxt : ''}. MACD ${t.cells.macd.toLowerCase()}; ${diTxt}; ${t.sector.rotation.toLowerCase()}.`;
+  const base = `Path ${t.path.toLowerCase()} to ${h}${capTxt ? '; ' + capTxt : ''}. MACD ${t.cells.macd.toLowerCase()}; ${diTxt}; ${t.sector.industry || t.sector.rotation.toLowerCase()}.`;
   if (t.status === STATUS.REVIEW) return `Why review now: ${base}`;
   const open = t.conditions.map((c) => REASON_TEXT[c] || c).join('; ');
   const gaps = (t.dataGaps || []).map((c) => REASON_TEXT[c] || c).join('; ');

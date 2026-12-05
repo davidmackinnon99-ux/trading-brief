@@ -394,6 +394,47 @@ function sectorEtfCodeDisplay(bareSymbol) {
   return (info && info.etf) ? info.etf : 'n/a';
 }
 
+// ── Industry rotation state (5 Dec 2026, David) — replaces the 3-day Sector Support ──
+// industry ETF / SPY ratio vs its 50-day average + 20-bar change → Leading / Weakening / Lagging / Improving,
+// from scripts/industry-rs.py (brief-DATE-industry-rs.json). Industry ETF from industry-etf-map.json via the cached
+// TradingView industry, else the SPDR sector ETF. Evidence (trading-indicators analysis/sid-industry-rotation,
+// RESULTS_WIDE.md, 8,393 SID trades): longs in groups ABOVE their relative 50-day (Leading/Weakening) 68-69% WR vs
+// Lagging 58%, 38% vs ~25% stopped; shorts no reliable effect; the old 3-day Support was backwards for longs.
+let INDUSTRY_ETF_MAP = {};
+try { INDUSTRY_ETF_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'industry-etf-map.json'), 'utf8')); } catch (_) {}
+let INDUSTRY_RS = null;   // { asof, states: { ETF: { state, ... } } }
+function loadIndustryRS(dir) {
+  try {
+    const files = fs.readdirSync(dir).filter(f => /^brief-\d{4}-\d{2}-\d{2}-industry-rs\.json$/.test(f)).sort().reverse();
+    for (const f of files.slice(0, 4)) {
+      const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      if (d && d.states && Object.keys(d.states).length) return d;
+    }
+  } catch (_) {}
+  return null;
+}
+function industryStateOf(bareSymbol) {
+  const info = sectorMap[bareSymbol];
+  if (!INDUSTRY_RS || !info) return null;
+  const ind = info.industry && INDUSTRY_ETF_MAP[info.industry];
+  const etf = ind || info.etf;
+  const st = etf && INDUSTRY_RS.states[etf];
+  return st ? { etf, state: st.state, level: ind ? 'industry' : 'sector' } : null;
+}
+const IND_ARROW = { Leading: '↑', Weakening: '↘', Lagging: '↓', Improving: '↗' };
+// Long-side rating only (validated); shorts are context.
+function industryRating(st, direction) {
+  if (!st || direction !== 'long') return null;
+  return st.state === 'Leading' || st.state === 'Weakening' ? 'Supported' : st.state === 'Lagging' ? 'Unsupported' : 'Neutral';
+}
+function industryCell(bareSymbol, direction) {
+  const st = industryStateOf(bareSymbol);
+  if (!st) return 'n/a';
+  const r = industryRating(st, direction);
+  const mark = r === 'Supported' ? '✓ ' : r === 'Unsupported' ? '⚠️ ' : '';
+  return `${mark}${st.state} ${IND_ARROW[st.state]} (${st.etf})`;
+}
+
 // David (17 Sep 2026): ~30% of a typical brief's tickers (15/51 on 16 Sep, 13/40 on
 // 17 Sep) were closed-end funds/trusts/ETFs, not real operating-company equities --
 // TradingView's scanner tags these sector 'Miscellaneous' (which is exactly why they
@@ -614,6 +655,8 @@ const macdSepSid  = macdSepIndex(sidBrief);
   for (const s of (brief.symbols_scanned || [])) if (s && s.symbol) todaysSymbols.push(s.symbol);
   for (const s of ((sidBrief && sidBrief.symbols_scanned) || [])) if (s && s.symbol) todaysSymbols.push(s.symbol);
   if (todaysSymbols.length) sectorMap = fetchMissingSectors(todaysSymbols, sectorMap);
+  INDUSTRY_RS = loadIndustryRS(briefsDir);
+  if (!INDUSTRY_RS) process.stderr.write('[industry-rs] no industry rotation file in the last 4 briefs — Industry column n/a\n');
 }
 
 // SPY Regime Gate removed 28 Aug 2026 (David) — "still not correct, reading the same
@@ -1271,7 +1314,9 @@ function buildSidTriage(fired) {
         rawPrev: h1 ? h1.macdRaw : null, sepPrev: h1 ? h1.macdSep : null,
       },
       diPlus: r.diPlus, diMinus: r.diMinus, diGapShift3: tr.diGapShift3, adx: r.adx, rvol: r.rvol, rvolDir: r.rvolDir, vd: r.vd,
-      sectorRotation: SECTOR_ETFS.has(bareSym(r.sym)) ? rotationForEtf(bareSym(r.sym), dir) : sectorSupportTag(bareSym(r.sym), dir),
+      // 5 Dec 2026: industry rotation state replaces the 3-day Sector Support (rating for longs only).
+      sectorRotation: industryRating(industryStateOf(bareSym(r.sym)), dir) ?? (industryStateOf(bareSym(r.sym)) ? 'Neutral' : null),
+      industryText: (() => { const st = industryStateOf(bareSym(r.sym)); return st ? `industry ${st.state} ${IND_ARROW[st.state]} (${st.etf})` : null; })(),
       sectorEtf: SECTOR_ETFS.has(bareSym(r.sym)) ? bareSym(r.sym) : sectorEtfCodeDisplay(bareSym(r.sym)), sectorName: sectorNameDisplay(bareSym(r.sym)),
       earnings, ahMovePct: ev ? ev.ah : null, gapPct: ev ? ev.gap : null,
       hist: h3 || h1 ? {
@@ -2490,7 +2535,7 @@ if (!VERBOSE) {
                         : LORP_BULLISH_CODES.has(r.backtestStream) ? 'long'
                         : LORP_BEARISH_CODES.has(r.backtestStream) ? 'short'
                         : null;
-    const sectorStr = sectorTagDisplay(bareSym(r.sym), lorpDirection);
+    const sectorStr = industryCell(bareSym(r.sym), null);   // 5 Dec 2026: industry state, context only for LORP (rating validated on SID longs)
     const sectorNameStr = sectorNameDisplay(bareSym(r.sym));
     const sectorEtfStr = sectorEtfCodeDisplay(bareSym(r.sym));
     const macdXStr = macdCrossDisplay(macdSepLorp, r.sym, lorpDirection);
@@ -2591,7 +2636,7 @@ if (!VERBOSE) {
     console.log('• Matching history = this ticker’s prior adapter results for the current PB / TREND / OTHER structure, using the adapter’s selected test range and exits; fewer than 6 trades is always labelled small. It is a triage flag, not a gate.\n');
     render('2. Momentum', 'path', ['Ticker', 'MACD0', 'DI', 'ADX', 'RVOL', 'VD', 'ATR%', 'Kernel dist'], new Set([4, 5, 6, 7]));
     console.log('• Kernel dist = (close − LC Kernel Regression Estimate) ÷ ATR14\n');
-    render('3. Sector & MACD-cross context', 'context', ['Ticker', 'Sector / ETF', 'Sector Support', 'MACD Cross', 'Src']);
+    render('3. Sector & MACD-cross context', 'context', ['Ticker', 'Sector / ETF', 'Industry vs SPY', 'MACD Cross', 'Src']);
     }
     if (printKey) console.log('• RVOL, VD, ATR%, sector rotation and MACD Cross are context, not new entry gates.\n');
   }
@@ -3065,15 +3110,15 @@ if (!VERBOSE) {
         return rot === 'Rotation supportive' ? '🟢 Supported' : rot === 'Rotation opposed' ? '🔴 Unsupported'
              : rot === 'Rotation neutral' ? '⚪ Neutral' : 'n/a';
       };
-      mdTable(['Ticker', 'BB mid', 'SMA50 / SMA200 (ATR)', 'Sector / ETF', 'Support', 'Event', 'Src'],
+      mdTable(['Ticker', 'BB mid', 'SMA50 / SMA200 (ATR)', 'Sector / ETF', 'Industry vs SPY', 'Event', 'Src'],
         primary.map(t => {
           const sector = (t.sector && t.sector.name && t.sector.name !== 'n/a' && t.sector.name !== 'Miscellaneous') ? t.sector.name : (t.isEtf ? 'ETF' : 'n/a');
           const etf = (t.sector && t.sector.etf && t.sector.etf !== 'n/a') ? t.sector.etf : 'n/a';
           return [T.bare(t.sym), t.cells.bb.replace(' ATR', ''), t.cells.ma.replace('50 ', '').replace(' · 200 ', ' / ').replace(' · gap ', ' · '),
-            `${sector} / ${etf}`, supportCell(t), t.cells.event, srcTag(t)];
+            `${sector} / ${etf}`, industryCell(T.bare(t.sym), t.dir), t.cells.event, srcTag(t)];
         }));
       console.log('\n**Section 3 Keys:**\n');
-      console.log('• Sector Support = SPY and the sector ETF both moving in the trade direction over the last 3 days (🟢 both with the trade · 🔴 both against · ⚪ they disagree or one is flat, ±0.3%) · Src A = TV alert, S = scan\n');
+      console.log('• Industry vs SPY = the industry ETF ÷ SPY line (sector ETF if no industry match): Leading ↑ above its 50-day and rising · Weakening ↘ above, falling · Lagging ↓ below, falling · Improving ↗ below, rising. Longs: ✓ Leading/Weakening (68–69% WR), ⚠️ Lagging (58%, more stops) — caution, not a veto. Shorts: context only (no reliable effect). Replaces the 3-day Sector Support, which was backwards for longs · Src A = TV alert, S = scan\n');
 
       // Validated cautions (unchanged logic) — shown for the reviewed rows only.
       function printSidCallouts() {

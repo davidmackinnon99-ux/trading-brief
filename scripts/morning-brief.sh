@@ -268,6 +268,11 @@ PYEOF2
 rm -rf "$SECTOR_TMP_DIR"
 echo "[$(date)] Sector ETF rotation scan complete" >> "$LOGFILE"
 
+# Industry rotation state (5 Dec 2026, David): industry ETF / SPY vs its 50-day + 20-bar change -> Leading /
+# Weakening / Lagging / Improving. Replaces the 3-day Sector Support in the brief. Non-fatal.
+OUTFILE_INDRS="$BRIEFS_DIR/brief-$DATE-industry-rs.json"
+/usr/bin/python3 "$TV_DIR/scripts/industry-rs.py" "$OUTFILE_INDRS" >> "$LOGFILE" 2>&1 || echo "[$(date)] Industry RS failed (non-fatal)" >> "$LOGFILE"
+
 # Import the rich cloud report attachment from Apple Mail before the morning
 # brief is assembled. If Mail or the attachment is unavailable, create the
 # compact sector-vs-SPY report from the local scan as a clearly limited fallback.

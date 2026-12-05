@@ -1,0 +1,21 @@
+{
+  "_comment": "TradingView industry (scanner 'industry' field, as cached in sector-map.json) -> industry ETF for the SID/LORP industry rotation state (5 Dec 2026, trading-indicators analysis/sid-industry-rotation). Industries not listed fall back to the stock's SPDR sector ETF. Read by scripts/industry-rs.py and scripts/analyse-brief.cjs.",
+  "Packaged Software": "IGV", "Internet Software/Services": "IGV", "Data Processing Services": "IGV", "Information Technology Services": "IGV",
+  "Biotechnology": "XBI",
+  "Pharmaceuticals: Major": "XPH", "Pharmaceuticals: Other": "XPH", "Pharmaceuticals: Generic": "XPH",
+  "Medical Specialties": "IHI",
+  "Medical/Nursing Services": "IHF", "Hospital/Nursing Management": "IHF", "Managed Health Care": "IHF", "Services to the Health Industry": "IHF",
+  "Regional Banks": "KRE", "Savings Banks": "KRE", "Major Banks": "KBE",
+  "Investment Managers": "IAI", "Investment Banks/Brokers": "IAI",
+  "Property/Casualty Insurance": "KIE", "Multi-Line Insurance": "KIE", "Life/Health Insurance": "KIE", "Insurance Brokers/Services": "KIE", "Specialty Insurance": "KIE",
+  "Semiconductors": "SMH", "Electronic Production Equipment": "SMH",
+  "Aerospace & Defense": "ITA",
+  "Specialty Stores": "XRT", "Apparel/Footwear Retail": "XRT", "Department Stores": "XRT", "Discount Stores": "XRT", "Internet Retail": "XRT",
+  "Home Improvement Chains": "XRT", "Electronics/Appliance Stores": "XRT", "Drugstore Chains": "XRT", "Food Retail": "XRT",
+  "Homebuilding": "XHB", "Building Products": "XHB",
+  "Precious Metals": "GDX", "Steel": "SLX", "Other Metals/Minerals": "XME", "Aluminum": "XME",
+  "Integrated Oil": "XLE", "Oil Refining/Marketing": "XLE", "Oil & Gas Production": "XOP",
+  "Oilfield Services/Equipment": "OIH", "Contract Drilling": "OIH",
+  "Airlines": "JETS",
+  "Air Freight/Couriers": "IYT", "Trucking": "IYT", "Railroads": "IYT", "Marine Shipping": "IYT", "Other Transportation": "IYT"
+}
