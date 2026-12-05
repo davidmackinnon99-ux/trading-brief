@@ -105,3 +105,9 @@ brief_date,symbol,price,native_label,entry_type,structure,pattern,sd_ago,extende
 2026-12-03,RPD,17.63,,Trend ↗,TREND,none,,0,0.24,1.44,22.93,0.88,SID
 2026-12-04,BAH,98.06,,Trend ↗,PB,none,,0,0.59,3.21,21.04,2.09,BTW
 2026-12-04,ELF,125.23,,Trend ↗,TREND · HIST20,Dbl Bottom (forming) 7b,,0,1.13,1.85,20.01,0.87,BTW
+2026-12-05,COGT,39.99,,Trend ↗,TREND · HIST20,none,,0,1.18,2.77,30.31,1.34,LORP
+2026-12-05,CYRX,20.15,,—,TREND · HIST20,none,,0,0.00,0.54,20.68,0.33,SID
+2026-12-05,IBM,270.61,,Trend ↗,PB,none,,0,3.72,2.81,20.28,1.55,BTW
+2026-12-05,KD,17.61,,Trend ↗,PB,Dbl Top 13b,,0,0.03,1.34,26.03,0.92,LORP
+2026-12-05,LNT,73.59,,—,PB,none,,0,-0.07,0.63,32.50,0.72,LORP
+2026-12-05,MGNI,28.86,,Trend ↗,TREND · HIST20,Dbl Top (forming) 1b,,0,0.05,1.09,20.81,1.30,LORP
