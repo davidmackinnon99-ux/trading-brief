@@ -65,6 +65,9 @@ TVX + SBT LORP SCREENS TIGHTENED — 5 December 2026 (David, from the live-trade
   S&P 500 + Nasdaq 100 (index symbolset). Expect a list well under 25 most nights.
 • SBT: LORP steps rebuilt in "LORP Routines (new)" with above 50/200-day MA, RSI ≤ 75, $10–$300, ADX Trending Up
   Strongly on MACD and 1,2,3 Pullback. SID details in SID continuity.
+• DECISION (David, 5 Dec): the TradingView "USA LORP" screener stays the primary LORP feed (TVX has failed before);
+  TVX LORP Trend kept as a backup — overlap is de-duplicated by the Nightly Merge and the brief. Screener edits
+  (drop Chg>0 / Chg 1W>0, add price > SMA50 & SMA200, ATR% < 5) and the ETF screener fixes are David's to apply.
 
 TVX NIGHTLY PULL CHANGED — 17 November 2026 (David):
 • LORP Reversion screen dropped — LORP list is now LORP Trend only (RSI 55–80, mkt cap ≥ $10B, MACD > signal,
