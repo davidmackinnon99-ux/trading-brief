@@ -246,6 +246,10 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   green 74% / PF 2.63 vs not 54% / 0.75; short next red 62% / 1.48 vs not 42% / 0.59) but exiting on an adverse next candle
   is worse than holding — warning sign only. Live-trade check kept private (same file). Not adopted as a filter.
 
+- Wording (6 Dec 2026, David): the brief's **Market:** line now says **steady / unsettled** (steady = SPY above 200-day OR
+  VIX < 20; drives the long unusual-stretch caution) instead of calm / stressed. **Stress** is kept only for the SID regime
+  line (VIX ≥ 30 or SPY ≥ 10% below its 52-week high; regime = calm / middle / STRESS). Labels only — no logic change.
+
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
 - "ATR% < 2% tight-SL trap; > 3% reduce size" — older engine; superseded by the ATR% test above.

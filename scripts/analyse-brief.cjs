@@ -1172,7 +1172,7 @@ function fetchMarketState() {
     // Calm = either condition holds. Unknown (fetch failed) → null → triage keeps the caution (fail-safe).
     st.calm = st.spyAbove200 == null && st.vix == null ? null
       : (st.spyAbove200 === true) || (st.vix != null && st.vix < 20);
-    process.stderr.write(`[sid-triage] market: SPY ${st.spy} vs 200d ${st.spy200 && st.spy200.toFixed(2)}, VIX ${st.vix} → ${st.calm ? 'calm' : st.calm === false ? 'stressed' : 'unknown'}\n`);
+    process.stderr.write(`[sid-triage] market: SPY ${st.spy} vs 200d ${st.spy200 && st.spy200.toFixed(2)}, VIX ${st.vix} → ${st.calm ? 'steady' : st.calm === false ? 'unsettled' : 'unknown'}\n`);
     return st;
   } catch (e) {
     process.stderr.write(`[sid-triage] market state fetch failed (${e.message}) — stretch caution applied regardless\n`);
@@ -2976,7 +2976,7 @@ if (!VERBOSE) {
         const m = sidMarket;
         const spyTxt = m.spy != null && m.spy200 != null ? `SPY ${m.spy.toFixed(2)} ${m.spyAbove200 ? 'above' : 'below'} 200-day (${m.spy200.toFixed(2)})` : 'SPY n/a';
         const vixTxt = m.vix != null ? `VIX ${m.vix.toFixed(1)}` : 'VIX n/a';
-        console.log(`\n**Market:** ${spyTxt} · ${vixTxt} → ${m.calm ? 'calm — unusual-stretch caution active for longs' : m.calm === false ? 'stressed — unusual stretch shown as info only' : 'unknown'}`);
+        console.log(`\n**Market:** ${spyTxt} · ${vixTxt} → ${m.calm ? 'steady (SPY above 200-day or VIX < 20) — unusual-stretch caution active for longs' : m.calm === false ? 'unsettled (SPY below 200-day and VIX ≥ 20) — unusual stretch shown as info only' : 'unknown'}`);
         // 21 Nov 2026: SID research regime (corrected engine). Stress widens long win/loss tails; it is not a long veto.
         const ddTxt = m.spyDd != null ? `SPY ${(m.spyDd * 100).toFixed(1)}% below 52-wk high` : 'SPY drawdown n/a';
         const reg = m.stress ? 'STRESS' : m.calmRegime ? 'calm' : 'middle';
@@ -2997,7 +2997,7 @@ if (!VERBOSE) {
         LONG_UNUSUAL_STRETCH: `Unusual stretch P${Math.round(t.stretchPctl ?? 0)}`,
         LONG_SMA50_STRETCH: `Far below SMA50 P${Math.round(t.sma50Pctl ?? 0)}`,
       }[w] || w)).concat(diFlags(t)).concat(extraFlags(t))
-        .concat(t.stretchInfo ? [`ℹ️ Stretch P${Math.round(t.stretchPctl ?? 0)} (stressed mkt)`] : []).join(', ') || '—';
+        .concat(t.stretchInfo ? [`ℹ️ Stretch P${Math.round(t.stretchPctl ?? 0)} (unsettled mkt)`] : []).join(', ') || '—';
       // 21 Nov 2026 (corrected engine): separate flags, never combined into a score.
       function extraFlags(t) {
         const r = rowOf.get(t.sym), out = [], g = r && r.gatrRatio;
