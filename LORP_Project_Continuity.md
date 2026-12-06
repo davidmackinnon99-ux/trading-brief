@@ -70,6 +70,8 @@ TVX + SBT LORP SCREENS TIGHTENED — 5 December 2026 (David, from the live-trade
   (drop Chg>0 / Chg 1W>0, add price > SMA50 & SMA200, ATR% < 5) and the ETF screener fixes are David's to apply.
 • The TradingView "USA Pullback" screener (Pullback strategy retired Oct 2026) still runs and feeds the LORP SCREENER
   section (David, 5 Dec): uptrend (price > SMA50 > SMA200), down day, ADX 20–53, ATR 0.5–5%. Suggested: price $10–$300.
+• Two-green-candle rule on live LORP longs re-checked 6 Dec — results private (trading-indicators analysis/sid-two-candle/
+  RESULTS.md): the 29 Oct live finding does not reproduce and is withdrawn; too few trades to call either way.
 
 TVX NIGHTLY PULL CHANGED — 17 November 2026 (David):
 • LORP Reversion screen dropped — LORP list is now LORP Trend only (RSI 55–80, mkt cap ≥ $10B, MACD > signal,
