@@ -1,0 +1,29 @@
+{
+ "_comment": "STB (swingtradebot.com) sector / industry -> ETF for the brief's Industry vs SPY state and Sector 5D column (6 Dec 2026, David: STB definitions). Industry not listed -> its sector's SPDR ETF.",
+ "industries": {
+  "Biotechnology": "XBI",
+  "Drug Manufacturers - General": "XPH", "Drug Manufacturers - Specialty & Generic": "XPH",
+  "Medical Devices": "IHI", "Medical Instruments & Supplies": "IHI", "Diagnostics & Research": "IHI",
+  "Healthcare Plans": "IHF", "Medical Care Facilities": "IHF", "Medical Distribution": "IHF",
+  "Software - Application": "IGV", "Software - Infrastructure": "IGV",
+  "Semiconductors": "SMH", "Semiconductor Equipment & Materials": "SMH",
+  "Banks - Regional": "KRE", "Banks - Diversified": "KBE",
+  "Capital Markets": "IAI", "Financial Data & Stock Exchanges": "IAI",
+  "Insurance - Property & Casualty": "KIE", "Insurance - Life": "KIE", "Insurance - Diversified": "KIE",
+  "Insurance - Specialty": "KIE", "Insurance - Reinsurance": "KIE", "Insurance Brokers": "KIE",
+  "Aerospace & Defense": "ITA", "Airlines": "JETS",
+  "Trucking": "IYT", "Railroads": "IYT", "Integrated Freight & Logistics": "IYT", "Marine Shipping": "IYT",
+  "Residential Construction": "XHB", "Building Products & Equipment": "XHB",
+  "Specialty Retail": "XRT", "Apparel Retail": "XRT", "Home Improvement Retail": "XRT", "Department Stores": "XRT",
+  "Discount Stores": "XRT", "Internet Retail": "XRT",
+  "Gold": "GDX", "Silver": "GDX", "Steel": "SLX",
+  "Other Industrial Metals & Mining": "XME", "Copper": "XME", "Aluminum": "XME",
+  "Oil & Gas E&P": "XOP", "Oil & Gas Equipment & Services": "OIH", "Oil & Gas Drilling": "OIH",
+  "Oil & Gas Integrated": "XLE", "Oil & Gas Midstream": "XLE", "Oil & Gas Refining & Marketing": "XLE"
+ },
+ "sectors": {
+  "Technology": "XLK", "Healthcare": "XLV", "Financial Services": "XLF", "Consumer Cyclical": "XLY",
+  "Consumer Defensive": "XLP", "Industrials": "XLI", "Energy": "XLE", "Basic Materials": "XLB",
+  "Real Estate": "XLRE", "Communication Services": "XLC", "Utilities": "XLU"
+ }
+}

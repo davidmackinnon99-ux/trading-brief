@@ -256,6 +256,16 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   count. Context only (barrier tests: MAs no better than a random line). 5 Dec VRDN/CHTR now read "—" (SMA50 was beyond
   the mid). SMA10 not added — untested as a barrier; it sits between price and the mid on nearly every entry.
 
+- **STB sector / industry definitions + Sector 5D column (6 Dec 2026, David).** `scripts/stb-sectors.py` (run by
+  morning-brief.sh; public STB equity pages, cache `data/stb-sector-map.json`, refreshed after 120 days; STB rate-limits
+  hard, so ≤ 40 new tickers per run at 8 s each, the rest fall back to the TradingView classification). STB industry →
+  ETF via `stb-industry-etf-map.json` (e.g. VRDN Healthcare / Biotechnology → XBI; TradingView had Pharmaceuticals:
+  Major → XPH). Section 3 (SID and LORP): "Sector / Industry" (STB names) + new "Sector 5D" = the sector ETF's status
+  and 5-day RS from the latest sector rotation report — display only. STB industry pages need a login, so no STB rank yet.
+- **SMA10 is not a barrier (6 Dec 2026, trading-indicators `analysis/sid-sma10-barrier/RESULTS.md`).** Between price and
+  the mid on 63% of entries (~0.4 ATR away); broken more easily than a shifted placebo (longs −4.5 ±4.5, shorts −6.9 ±3.5
+  pts); price closes through it on 96–98% of trades. Stepping stone, not a hurdle — not added to "In the way".
+
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
 - "ATR% < 2% tight-SL trap; > 3% reduce size" — older engine; superseded by the ATR% test above.

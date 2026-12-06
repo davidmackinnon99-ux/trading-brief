@@ -1,0 +1,16 @@
+{
+ "CHTR": {
+  "sector": "Communication Services",
+  "sector_url": "https://swingtradebot.com/sectors/10-communication-services",
+  "industry": "Telecom Services",
+  "industry_url": "https://swingtradebot.com/industries/18-telecom-services",
+  "fetched": "2026-12-06"
+ },
+ "VRDN": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Biotechnology",
+  "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
+  "fetched": "2026-12-06"
+ }
+}

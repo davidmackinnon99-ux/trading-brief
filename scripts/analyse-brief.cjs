@@ -402,6 +402,41 @@ function sectorEtfCodeDisplay(bareSymbol) {
 // Lagging 58%, 38% vs ~25% stopped; shorts no reliable effect; the old 3-day Support was backwards for longs.
 let INDUSTRY_ETF_MAP = {};
 try { INDUSTRY_ETF_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'industry-etf-map.json'), 'utf8')); } catch (_) {}
+// 6 Dec 2026 (David): STB sector / industry definitions take priority (scripts/stb-sectors.py → data/stb-sector-map.json,
+// mapped to ETFs by stb-industry-etf-map.json). TradingView classification is the fallback when STB has no entry.
+let STB_SECTORS = {}, STB_ETF = { industries: {}, sectors: {} };
+try { STB_SECTORS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'stb-sector-map.json'), 'utf8')); } catch (_) {}
+try { STB_ETF = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'stb-industry-etf-map.json'), 'utf8')); } catch (_) {}
+function stbInfo(bareSymbol) {
+  const e = STB_SECTORS[bareSymbol];
+  if (!e || (!e.sector && !e.industry)) return null;
+  const secEtf = (e.sector && STB_ETF.sectors[e.sector]) || null;
+  const indEtf = (e.industry && STB_ETF.industries[e.industry]) || null;
+  return { sector: e.sector || 'n/a', industry: e.industry || 'n/a', secEtf, indEtf };
+}
+// Sector 5D column (6 Dec 2026, David): the sector ETF's status from the cloud sector rotation report
+// (sector_rotation_<date>.json in ~/Downloads/Briefs). Display only — 5-day rotation showed no reliable SID effect.
+let SECTOR_ROT = null;
+try {
+  const d = path.join(os.homedir(), 'Downloads', 'Briefs');
+  const f = fs.readdirSync(d).filter(x => /^sector_rotation_\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort().pop();
+  if (f) { const j = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')); SECTOR_ROT = { date: j.date, by: Object.fromEntries((j.groups || []).map(g => [g.ticker, g])) }; }
+} catch (_) {}
+const ROT_SHORT = { 'STRONG INFLOW': 'Strong inflow', 'NEW INFLOW': 'New inflow', 'FADING': 'Fading', 'PERSISTENT OUTFLOW': 'Outflow', 'NEUTRAL/MIXED': 'Mixed' };
+function sectorEtfOf(bareSymbol) {
+  const s = stbInfo(bareSymbol); if (s && s.secEtf) return s.secEtf;
+  const info = sectorMap[bareSymbol]; return info && info.etf && info.etf !== 'n/a' ? info.etf : null;
+}
+function sector5dCell(bareSymbol) {
+  if (!SECTOR_ROT) return 'n/a';
+  const etf = sectorEtfOf(bareSymbol); const g = etf && SECTOR_ROT.by[etf];
+  if (!g) return 'n/a';
+  const rs = typeof g.rs5 === 'number' ? ` (RS ${g.rs5 >= 0 ? '+' : ''}${g.rs5.toFixed(1)})` : '';
+  return `${etf} ${ROT_SHORT[g.status] || g.status}${rs}`;
+}
+function sectorIndustryText(bareSymbol) {
+  const s = stbInfo(bareSymbol); return s ? `${s.sector} / ${s.industry}` : null;
+}
 let INDUSTRY_RS = null;   // { asof, states: { ETF: { state, ... } } }
 function loadIndustryRS(dir) {
   try {
@@ -414,8 +449,14 @@ function loadIndustryRS(dir) {
   return null;
 }
 function industryStateOf(bareSymbol) {
+  if (!INDUSTRY_RS) return null;
+  const sb = stbInfo(bareSymbol);
+  if (sb && (sb.indEtf || sb.secEtf)) {
+    const etf = sb.indEtf || sb.secEtf, st = INDUSTRY_RS.states[etf];
+    if (st) return { etf, state: st.state, level: sb.indEtf ? 'industry' : 'sector' };
+  }
   const info = sectorMap[bareSymbol];
-  if (!INDUSTRY_RS || !info) return null;
+  if (!info) return null;
   const ind = info.industry && INDUSTRY_ETF_MAP[info.industry];
   const etf = ind || info.etf;
   const st = etf && INDUSTRY_RS.states[etf];
@@ -2613,7 +2654,7 @@ if (!VERBOSE) {
       // layout v2 (24 Nov 2026): Path/First hurdle/Room/CAP/SD and AVWAP dropped — CAP is on LORP Clean,
       // AVWAP hidden, SD removed by David. (pathStr/capStr/avwapStr/sdStr kept for the CSV/log paths.)
       path: [r.sym, macd0Str, diStr, adxStr, rvolStr, vdBrief, atrBrief, distStr],
-      context: [r.sym, `${sectorNameStr} / ${sectorEtfStr}`, sectorStr, macdXStr, r._srcLabel || normalizeSrc(r)],
+      context: [r.sym, sectorIndustryText(bareSym(r.sym)) || `${sectorNameStr} / ${sectorEtfStr}`, sector5dCell(bareSym(r.sym)), sectorStr, macdXStr, r._srcLabel || normalizeSrc(r)],
     };
   }
 
@@ -2636,7 +2677,7 @@ if (!VERBOSE) {
     console.log('• Matching history = this ticker’s prior adapter results for the current PB / TREND / OTHER structure, using the adapter’s selected test range and exits; fewer than 6 trades is always labelled small. It is a triage flag, not a gate.\n');
     render('2. Momentum', 'path', ['Ticker', 'MACD0', 'DI', 'ADX', 'RVOL', 'VD', 'ATR%', 'Kernel dist'], new Set([4, 5, 6, 7]));
     console.log('• Kernel dist = (close − LC Kernel Regression Estimate) ÷ ATR14\n');
-    render('3. Sector & MACD-cross context', 'context', ['Ticker', 'Sector / ETF', 'Industry vs SPY', 'MACD Cross', 'Src']);
+    render('3. Sector & MACD-cross context', 'context', ['Ticker', 'Sector / Industry', 'Sector 5D', 'Industry vs SPY', 'MACD Cross', 'Src']);
     }
     if (printKey) console.log('• RVOL, VD, ATR%, sector rotation and MACD Cross are context, not new entry gates.\n');
   }
@@ -3110,14 +3151,15 @@ if (!VERBOSE) {
         return rot === 'Rotation supportive' ? '🟢 Supported' : rot === 'Rotation opposed' ? '🔴 Unsupported'
              : rot === 'Rotation neutral' ? '⚪ Neutral' : 'n/a';
       };
-      mdTable(['Ticker', 'BB mid', 'SMA50 / SMA200 (ATR)', 'Sector / ETF', 'Industry vs SPY', 'Event', 'Src'],
+      mdTable(['Ticker', 'BB mid', 'SMA50 / SMA200 (ATR)', 'Sector / Industry', 'Sector 5D', 'Industry vs SPY', 'Event', 'Src'],
         primary.map(t => {
           const sector = (t.sector && t.sector.name && t.sector.name !== 'n/a' && t.sector.name !== 'Miscellaneous') ? t.sector.name : (t.isEtf ? 'ETF' : 'n/a');
           const etf = (t.sector && t.sector.etf && t.sector.etf !== 'n/a') ? t.sector.etf : 'n/a';
           return [T.bare(t.sym), t.cells.bb.replace(' ATR', ''), t.cells.ma.replace('50 ', '').replace(' · 200 ', ' / ').replace(' · gap ', ' · '),
-            `${sector} / ${etf}`, industryCell(T.bare(t.sym), t.dir), t.cells.event, srcTag(t)];
+            sectorIndustryText(T.bare(t.sym)) || `${sector} / ${etf}`, sector5dCell(T.bare(t.sym)), industryCell(T.bare(t.sym), t.dir), t.cells.event, srcTag(t)];
         }));
       console.log('\n**Section 3 Keys:**\n');
+      console.log(`• Sector / Industry = STB (swingtradebot) definitions; TradingView sector / SPDR ETF where STB has none · Sector 5D = the sector ETF's status in the sector rotation report${SECTOR_ROT ? ` (${SECTOR_ROT.date})` : ''} with its 5-day strength vs SPY (RS, % points) — display only, 5-day rotation showed no reliable SID effect`);
       console.log('• Industry vs SPY = the industry ETF ÷ SPY line (sector ETF if no industry match): Leading ↑ above its 50-day and rising · Weakening ↘ above, falling · Lagging ↓ below, falling · Improving ↗ below, rising. Longs: ✓ Leading/Weakening (68–69% WR), ⚠️ Lagging (58%, more stops) — caution, not a veto. Shorts: context only (no reliable effect). Replaces the 3-day Sector Support, which was backwards for longs · Src A = TV alert, S = scan\n');
 
       // Validated cautions (unchanged logic) — shown for the reviewed rows only.
