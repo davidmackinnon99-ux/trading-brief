@@ -54,7 +54,9 @@ def main():
             return True
     todo = [s for s in syms if s not in cache or stale(cache[s])][:MAX_FETCH]
     got = 0
+    blocked = False
     for n, s in enumerate(todo):
+        if blocked: break
         for attempt in (1, 2):
             try:
                 e = fetch(s)
@@ -62,6 +64,9 @@ def main():
                     e["fetched"] = today.isoformat(); cache[s] = e; got += 1
                 break
             except Exception as ex:
+                if "403" in str(ex):          # STB has blocked this IP — stop at once, don't make it worse
+                    print(f"[stb-sectors] STB returned 403 (blocked) at {s} — stopping this run", file=sys.stderr)
+                    blocked = True; break
                 if "429" in str(ex) and attempt == 1:
                     time.sleep(120); continue
                 print(f"[stb-sectors] {s}: {ex}", file=sys.stderr); break
