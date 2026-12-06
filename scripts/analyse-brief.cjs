@@ -3052,7 +3052,7 @@ if (!VERBOSE) {
       // reach % / median bars (sid-triage rsi50Reach, analysis/sid-rsi50-timing). ⚠️ beyond 2 ATR.
       const midCell = t => t.mid ? `${t.mid.roomAtr.toFixed(1)}${t.mid.warn ? ' ⚠️' : ''}` : 'n/a';
       const reachCell = t => t.mid ? `${t.mid.reach}% · ${t.mid.med}b` : 'n/a';
-      mdTable(['Ticker', 'Side', 'ADX', 'RSI', 'Status', 'To BB mid', 'RSI 50 reach', 'DI', 'Price', 'Path', 'First hurdle', 'Hurdle room'],
+      mdTable(['Ticker', 'Side', 'ADX', 'RSI', 'Status', 'To BB mid', 'RSI 50 reach', 'DI', 'Price', 'Path', 'In the way', 'Room to it'],
         primary.map(t => {
           const r = rowOf.get(t.sym);
           // 13 Nov 2026 (David): section 1 stays structural, but flag ⚠️ when section 2 carries a
@@ -3062,8 +3062,8 @@ if (!VERBOSE) {
           const rsi = r.triageRaw && r.triageRaw.rsi != null ? Number(r.triageRaw.rsi).toFixed(1) : '-';
           const adx = t.cells && t.cells.adx ? t.cells.adx.replace('rising', '↑').replace('falling', '↓').replace('flat', '→') : 'n/a';
           return [T.bare(t.sym), t.dir === 'long' ? 'Long' : 'Short', adx, rsi, t.status + (s2Warn ? ' ⚠️' : ''), midCell(t), reachCell(t), diCell(t), fmt(r.triageRaw.close ?? r.price), t.path,
-            t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '-',
-            t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '-'];
+            t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '—',
+            t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '—'];
         }), new Set([3, 5, 6, 8, 11]));
       console.log('\n**Section 1 Keys:**\n');
       console.log([
@@ -3071,7 +3071,7 @@ if (!VERBOSE) {
         '• Far below SMA50 P = how far below the SMA50 vs this stock’s own last 500 bars (SID Stretch v1.5 table; ≥ P90 flagged, longs only) — more stop-outs, average not worse',
         '• Unusual stretch P = how far below the BB mid vs this stock’s own last 500 bars (SID Stretch v1.0; ≥ P80 flagged, longs only; a caution only when SPY > 200-day or VIX < 20, otherwise ℹ️ info)',
         '• To BB mid = ATR from the close to the BB mid (the RSI-50 proxy) in the trade direction · ⚠️ beyond 2 ATR · RSI 50 reach = how often SID trades this far away reached RSI 50 within 20 bars, and the median bars (3,399 corrected-engine trades; pooled guide, not a forecast)',
-        '• Hurdle room = ATR to the first MA hurdle beyond the BB mid · MA distances are descriptive context, not a SID veto',
+        '• In the way = nearest SMA50 / SMA200 / CAP zone between price and the BB mid (the target); — = clear to the mid · levels beyond the mid are not hurdles · Room to it = ATR · context only, not a SID veto (barrier tests: MAs hold price no better than a random line)',
         '• Hist% = (MACD − signal) / price × 100; conv/exp and fast/slow describe MACD Histogram behaviour, not the validated MACD-line speed measure',
         '• DI = gap DI+ − DI− (− sellers lead, + buyers lead) · (%) = 3-bar change in the size of the gap: − narrowing (the leader losing ground), + widening · flip = leader changed in the last 3 bars · ℹ️ long gap ≤ −20 (rough ride) · ⚠️ short gap ≥ +20 (more stops) — matches the ADX/DI Table v3.4 on the chart',
       ].join('\n') + '\n');

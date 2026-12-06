@@ -32,8 +32,7 @@ test('long below supply: room measured to CAP supply; BB mid remains the target'
   const t = T.triageAlert(longBase());
   assert.equal(t.cap.opposing.state, 'ahead');
   assert.equal(t.cap.opposing.roomAtr, 2);           // (104-100)/2
-  assert.equal(t.hurdle.label, 'CAP supply');
-  assert.equal(t.hurdle.distAtr, 2);
+  assert.equal(t.hurdle, null);                       // supply 104 is beyond the BB mid 103 → not a hurdle (6 Dec 2026)
   assert.equal(t.bb.distAtr, 1.5);
   assert.equal(t.path, 'Open');
   assert.equal(t.status, T.STATUS.REVIEW);
@@ -59,8 +58,7 @@ test('short above demand: room = (close − demandTop)/ATR', () => {
   const t = T.triageAlert(shortBase());
   assert.equal(t.cap.opposing.state, 'ahead');
   assert.equal(t.cap.opposing.roomAtr, 2);           // (100-96)/2
-  assert.equal(t.hurdle.label, 'CAP demand');
-  assert.equal(t.hurdle.distAtr, 2);
+  assert.equal(t.hurdle, null);                       // demand 96 is beyond the BB mid 97 → not a hurdle
   assert.equal(t.bb.distAtr, -1.5);
   assert.equal(t.status, T.STATUS.REVIEW);
 });
@@ -326,4 +324,17 @@ test('rsi50Reach: bins, direction and 2-ATR warning', () => {
   assert.strictEqual(rsi50Reach('short', -0.3).reach, 80);   // already past the mid
   assert.strictEqual(rsi50Reach('long', 3.4).reach, 52);
   assert.strictEqual(rsi50Reach('long', null), null);
+});
+
+test('hurdles only count between price and the BB mid (6 Dec 2026)', () => {
+  // long: SMA50 102 sits before the mid 103 → in the way; supply 104 beyond the mid → ignored
+  const a = T.triageAlert(longBase({ sma50: 102 }));
+  assert.equal(a.hurdle.label, 'SMA50');
+  assert.equal(a.hurdle.distAtr, 1);
+  // short: SMA50 94 beyond the mid 97 → nothing in the way
+  const b = T.triageAlert(shortBase());
+  assert.equal(b.hurdle, null);
+  // price already through the mid → levels ahead still count
+  const c = T.triageAlert(longBase({ close: 103.5, bbMid: 103, cap: { supBot: 108, supTop: 109, demTop: 97, demBot: 96 } }));
+  assert.equal(c.hurdle.label, 'SMA50');
 });

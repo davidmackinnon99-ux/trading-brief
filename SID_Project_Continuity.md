@@ -250,6 +250,12 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   VIX < 20; drives the long unusual-stretch caution) instead of calm / stressed. **Stress** is kept only for the SID regime
   line (VIX ≥ 30 or SPY ≥ 10% below its 52-week high; regime = calm / middle / STRESS). Labels only — no logic change.
 
+- **Hurdles = only levels between price and the BB mid (6 Dec 2026, David; sid-triage 1.12).** A level beyond the mid is
+  not a hurdle — the mid is the target. Brief SID table 1 "First hurdle / Hurdle room" → "In the way / Room to it":
+  nearest SMA50 / SMA200 / CAP zone before the mid, "—" = clear. If price is already through the mid, levels ahead still
+  count. Context only (barrier tests: MAs no better than a random line). 5 Dec VRDN/CHTR now read "—" (SMA50 was beyond
+  the mid). SMA10 not added — untested as a barrier; it sits between price and the mid on nearly every entry.
+
 **Superseded / not re-tested — do not quote as rules:**
 - Old pre-entry danger flags (F1 Gap/ATR < 1.5, F2 ADX 20–25, F3 MACD0 norm, F4 RVOL < 0.75) — older engine.
 - "ATR% < 2% tight-SL trap; > 3% reduce size" — older engine; superseded by the ATR% test above.

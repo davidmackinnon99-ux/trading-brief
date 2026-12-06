@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CFG = {
-  VERSION: 'sid-triage-1.11 (5 Dec 2026)',
+  VERSION: 'sid-triage-1.12 (6 Dec 2026)',
   ROOM_OPEN_ATR: 1.0,        // room to first hurdle >= this → path "Open"/"Cleared"; below → "Hurdle near"
   ROOM_MIN_ATR: 0.25,        // room below this → limited initial room (priority context, not a gate)
   CLUSTER_ATR: 0.5,          // levels within this of the first hurdle form a cluster
@@ -97,6 +97,12 @@ function levelsAhead(dir, close, atr, lv) {
     if (!isNum(price) || !isNum(close)) return;
     const ahead = dir === 'long' ? price > close : price < close;
     if (!ahead) return;
+    // 6 Dec 2026 (David): a level beyond the BB mid is not a hurdle — the mid is the target. Only levels
+    // between price and the mid count. If price is already through the mid, every level ahead still counts.
+    if (isNum(lv.bbMid) && (dir === 'long' ? lv.bbMid > close : lv.bbMid < close)) {
+      const beforeMid = dir === 'long' ? price < lv.bbMid : price > lv.bbMid;
+      if (!beforeMid) return;
+    }
     out.push({ name, price, distAtr: isNum(atr) && atr > 0 ? Math.abs(price - close) / atr : null });
   };
   // The BB midpoint is SID's mean-reversion target, not an obstacle. Keep it
@@ -435,14 +441,14 @@ const REASON_TEXT = {
 };
 
 function whyLine(t) {
-  const h = t.hurdle ? `${t.hurdle.label} ${fmtP(t.hurdle.price)} (${fmtA(t.hurdle.distAtr)} ATR)` : 'no structural hurdle in scan data';
+  const h = t.hurdle ? `${t.hurdle.label} ${fmtP(t.hurdle.price)} (${fmtA(t.hurdle.distAtr)} ATR) in the way before the BB mid` : 'nothing in the way before the BB mid';
   const capTxt = t.cap.available
     ? (t.cap.opposing.state === 'cleared' ? `price has cleared the nearest CAP ${t.dir === 'long' ? 'supply' : 'demand'} zone`
       : t.cap.opposing.state === 'ahead' ? `nearest CAP ${t.dir === 'long' ? 'supply' : 'demand'} ${fmtA(t.cap.opposing.roomAtr)} ATR ahead`
       : 'CAP n/a')
     : '';
   const diTxt = [t.di.shift, t.di.control].filter(Boolean).join(', ') || 'DI n/a';
-  const base = `Path ${t.path.toLowerCase()} to ${h}${capTxt ? '; ' + capTxt : ''}. MACD ${t.cells.macd.toLowerCase()}; ${diTxt}; ${t.sector.industry || t.sector.rotation.toLowerCase()}.`;
+  const base = `Path ${t.path.toLowerCase()} — ${h}${capTxt ? '; ' + capTxt : ''}. MACD ${t.cells.macd.toLowerCase()}; ${diTxt}; ${t.sector.industry || t.sector.rotation.toLowerCase()}.`;
   if (t.status === STATUS.REVIEW) return `Why review now: ${base}`;
   const open = t.conditions.map((c) => REASON_TEXT[c] || c).join('; ');
   const gaps = (t.dataGaps || []).map((c) => REASON_TEXT[c] || c).join('; ');
