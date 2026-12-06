@@ -3,8 +3,8 @@
 
 Reads the public equity page (no login) and takes the sector and industry from its breadcrumb, e.g. VRDN →
 Healthcare / Biotechnology. Cache: data/stb-sector-map.json (ticker → {sector, industry, sector_url, industry_url,
-fetched}); entries older than 120 days are refreshed. Polite: one request every 8 s, 120 s back-off on HTTP 429 (STB rate-limits hard); at most STB_MAX_FETCH
-(default 40) per run so the brief isn't held up — uncached tickers fall back to the TradingView classification, at most MAX_FETCH per run.
+fetched}); entries older than 120 days are refreshed. Polite: one request every 12 s, 120 s back-off on HTTP 429 (STB rate-limits hard); at most STB_MAX_FETCH
+(default 15) per run so the brief isn't held up — uncached tickers fall back to the TradingView classification, at most MAX_FETCH per run.
 Usage: python3 stb-sectors.py SCAN.json [SCAN.json ...]   (symbols taken from the scan files' results)
        python3 stb-sectors.py --symbols AAPL,VRDN
 Never fails the brief: any error is logged and the run continues.
@@ -13,7 +13,7 @@ import json, os, re, sys, time, datetime, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "..", "data", "stb-sector-map.json")
-MAX_FETCH, STALE_DAYS = int(os.environ.get('STB_MAX_FETCH', '40')), 120
+MAX_FETCH, STALE_DAYS = int(os.environ.get('STB_MAX_FETCH', '15')), 120
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh) morning-brief"}
 
 def symbols_from(args):
@@ -72,7 +72,7 @@ def main():
                 print(f"[stb-sectors] {s}: {ex}", file=sys.stderr); break
         if got and got % 25 == 0:
             json.dump(dict(sorted(cache.items())), open(CACHE, "w"), indent=1)
-        time.sleep(8.0)
+        time.sleep(12.0)
     if got:
         json.dump(dict(sorted(cache.items())), open(CACHE, "w"), indent=1)
     print(f"[stb-sectors] {len(syms)} symbols, {len(todo)} fetched, {got} saved, cache {len(cache)}")

@@ -272,7 +272,7 @@ echo "[$(date)] Sector ETF rotation scan complete" >> "$LOGFILE"
 # Weakening / Lagging / Improving. Replaces the 3-day Sector Support in the brief. Non-fatal.
 OUTFILE_INDRS="$BRIEFS_DIR/brief-$DATE-industry-rs.json"
 /usr/bin/python3 "$TV_DIR/scripts/industry-rs.py" "$OUTFILE_INDRS" >> "$LOGFILE" 2>&1 || echo "[$(date)] Industry RS failed (non-fatal)" >> "$LOGFILE"
-# STB sector / industry for any ticker not yet cached (6 Dec 2026, David: STB definitions). Non-fatal, ~8 s per new ticker, max 40 a run.
+# STB sector / industry for any ticker not yet cached (6 Dec 2026, David: STB definitions). Non-fatal, ~12 s per new ticker, max 15 a run.
 /usr/bin/python3 "$TV_DIR/scripts/stb-sectors.py" "$OUTFILE_LORP" "$OUTFILE_SID" >> "$LOGFILE" 2>&1 || echo "[$(date)] STB sectors failed (non-fatal)" >> "$LOGFILE"
 
 # Import the rich cloud report attachment from Apple Mail before the morning
