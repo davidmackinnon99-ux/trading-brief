@@ -180,12 +180,17 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
 - Long "rough ride": sellers lead the DI by ≥ 20 → 55% vs 67% WR, more stops. Heads-up, not a skip.
 - Short buyer DI ≥ 20 → more stops / lower completion. Short ADX falling at entry → supportive tick.
 - Long unusual stretch below BB mid (own 500 bars, ≥ P80) → caution in calm markets (STRETCH_RESULTS.md).
+- After-hours move toward the target leaving < 0.5 ATR to the BB mid or stop ≥ 3× the room → caution (8 Dec 2026; arithmetic).
 - Long far below SMA50 (own 500 bars, ≥ P90) → 56% vs 68% WR, 41% vs 26% stopped, average not worse
   (analysis/sid-sma50-stockwr, 1 Dec 2026). Caution only.
 
+**Rules adopted by David:**
+- ATR% ≥ 5 → HALF position size (8 Dec 2026). Sizing only, status unchanged. Basis: corrected engine win rate unchanged but
+  average loss ~4× larger (−12.5% vs −2.7% longs; shorts PF 0.89); live trades Sep–Dec 1 of 6 won. Brief: "½ SIZE" flag + callout.
+
 **Tested on the corrected engine — NOT a warning:**
 - RVOL: SID longs with RVOL < 0.8 did *better* (PF 2.06 vs 1.27); shorts < 0.8 worse (context only). Not a SID filter.
-- ATR% (analysis/sid-atr-pct, 1 Dec 2026): win rate flat across bands (61–65% longs); ATR% ≥ 5 longs had higher average
+- ATR% (analysis/sid-atr-pct, 1 Dec 2026) — see adopted half-size rule above: win rate flat across bands (61–65% longs); ATR% ≥ 5 longs had higher average
   returns but ~4× larger average losses in % (−12.5% vs −2.7%). Position-sizing arithmetic only — size by stop distance.
 - Stock's own previous SID long win rate (analysis/sid-sma50-stockwr, 1 Dec 2026): does not predict the next trade
   (rank corr +0.04; < 60% vs rest CI spans zero). SID Stretch v1.5 shows it as descriptive history only.
@@ -1003,6 +1008,14 @@ trading-indicators `analysis/sid-bbmid-path/RESULTS.md`, corrected v10.5.25 long
 LIVE TRADES REVIEW — 5 December 2026: STB export reviewed (results kept private — trading-indicators
 analysis/live-trades/RESULTS_2026-12-05.md and project doc Trades/Live_Trades_Review_2026-12-05.md). Candidate rules
 for David to decide, not adopted: market filter for new longs, ATR% ≥ 5 sizing, LORP extension above EMA21.
+
+## 2z-d. After-hours room check — 8 December 2026 (ALH short)
+- ALH SID short (7 Dec bar, Review now): close 26.00, BB mid 24.98 (1.4 ATR room), stop 27.00. After hours 25.18 — from there
+  only ~0.3 ATR left to the mid vs ~2.4 ATR to the stop. Existing AH rule only excluded moves ≥ 1.0 ATR (brief saw −0.74).
+- sid-triage 1.13: AH_ROOM_USED caution when an after-hours move TOWARD the target leaves < 0.5 ATR to the BB mid, or the stop
+  is ≥ 3× the room left (both measured from the AH price; stop = setup extreme rounded to the whole number, as SID). Arithmetic,
+  not a tested statistic. Re-run on the 8 Dec audit: ALH → Conditional (0.6 ATR to mid vs 2.1 to stop); others unchanged.
+  Brief: table label + callout line. Test added (37 pass; the 2 older failures unchanged).
 
 ## 5. Open items (need input — not resolvable from files)
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.

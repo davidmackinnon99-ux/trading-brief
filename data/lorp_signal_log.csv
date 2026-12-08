@@ -111,3 +111,4 @@ brief_date,symbol,price,native_label,entry_type,structure,pattern,sd_ago,extende
 2026-12-05,KD,17.61,,Trend ↗,PB,Dbl Top 13b,,0,0.03,1.34,26.03,0.92,LORP
 2026-12-05,LNT,73.59,,—,PB,none,,0,-0.07,0.63,32.50,0.72,LORP
 2026-12-05,MGNI,28.86,,Trend ↗,TREND · HIST20,Dbl Top (forming) 1b,,0,0.05,1.09,20.81,1.30,LORP
+2026-12-08,RBLX,64.50,,Trend ↗,PB,none,,0,1.19,2.64,24.97,2.33,LORP

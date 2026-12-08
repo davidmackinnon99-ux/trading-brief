@@ -3037,6 +3037,7 @@ if (!VERBOSE) {
         SHORT_DI_RUNOVER: 'Buyer DI≥20 (more stops)',
         LONG_UNUSUAL_STRETCH: `Unusual stretch P${Math.round(t.stretchPctl ?? 0)}`,
         LONG_SMA50_STRETCH: `Far below SMA50 P${Math.round(t.sma50Pctl ?? 0)}`,
+        AH_ROOM_USED: `AH used room (${(t.events?.ahRoom?.roomLeft ?? 0).toFixed(1)} ATR left)`,
       }[w] || w)).concat(diFlags(t)).concat(extraFlags(t))
         .concat(t.stretchInfo ? [`ℹ️ Stretch P${Math.round(t.stretchPctl ?? 0)} (unsettled mkt)`] : []).join(', ') || '—';
       // 21 Nov 2026 (corrected engine): separate flags, never combined into a score.
@@ -3047,6 +3048,7 @@ if (!VERBOSE) {
         if (t.dir !== 'long' && g != null && g > 3.0) out.push('Gap/ATR >3.0 (short tail-loss risk)');
         if (t.dir !== 'long' && sidMarket && sidMarket.stress === false) out.push('Non-stress short');
         if (adxFallingShort(t)) out.push('✓ ADX falling');
+        if (t.halfSize) out.push(`½ SIZE (ATR% ${t.atrPct.toFixed(1)})`);  // 8 Dec 2026 rule
         return out;
       }
       // 30 Nov 2026 (David): shorts entered with ADX falling over ~3 bars (< −0.5) — corrected engine 63% vs 49% WR,
@@ -3180,6 +3182,12 @@ if (!VERBOSE) {
       if (ustr.length) console.log(`\n> ⚠️ LONG unusual stretch — further below the BB mid than this stock usually goes (top 20% of its own 500 bars; 63% vs 78% WR, flagged losers larger): ${ustr.map(t => `${T.bare(t.sym)} (P${Math.round(t.stretchPctl)})`).join(', ')}`);
       const farMid = primary.filter(t => t.mid && t.mid.warn);
       if (farMid.length) console.log(`\n> 📏 FAR FROM THE BB MID — more than 2 ATR to travel; RSI 50 reached less often and later (corrected engine: longs 73% → 52%, shorts 62% → 43% as room goes 2 → 3+ ATR; actual RSI-50 exits 56% → 33% / 38% → 33%): ${farMid.map(t => `${T.bare(t.sym)} (${t.mid.roomAtr.toFixed(1)} ATR, ${t.mid.reach}% in ~${t.mid.med} bars, RSI-50 exit ${t.mid.exit}%)`).join(', ')}`);
+      // 8 Dec 2026 (David, ADOPTED): ATR% >= 5 → half size. Corrected engine: win rate unchanged but average loss ~4× larger
+      // (−12.5% vs −2.7%); live trades Sep–Dec ATR% >= 5: 1 of 6 won. A sizing rule — does not change status.
+      const half = primary.filter(t => t.halfSize);
+      if (half.length) console.log(`\n> ½ SIZE — ATR% ≥ 5 (rule adopted 8 Dec 2026: losses ~4× larger in % terms): ${half.map(t => `${T.bare(t.sym)} ${t.dir === 'long' ? 'L' : 'S'} (${t.atrPct.toFixed(1)}%)`).join(', ')}`);
+      const ahu = primary.filter(t => (t.warnings || []).includes('AH_ROOM_USED'));
+      if (ahu.length) console.log(`\n> ⚠️ After-hours move has used up the room — measured from the after-hours price, little is left to the BB mid while the stop is unchanged (arithmetic, not a tested statistic; re-check at the open): ${ahu.map(t => { const r = t.events.ahRoom; return `${T.bare(t.sym)} ${t.dir === 'long' ? 'L' : 'S'} (${r.roomLeft.toFixed(1)} ATR to mid vs ${r.stopFrom != null ? r.stopFrom.toFixed(1) : 'n/a'} ATR to stop)`; }).join(', ')}`);
       const usma = primary.filter(t => (t.warnings || []).includes('LONG_SMA50_STRETCH'));
       if (usma.length) console.log(`\n> ⚠️ LONG far below SMA50 — top 10% of this stock's own 500 bars (corrected engine: 56% vs 68% win rate, 41% vs 26% stopped out; average return not worse — expect a rougher ride, not a veto): ${usma.map(t => `${T.bare(t.sym)} (P${Math.round(t.sma50Pctl)}, ${Math.abs(t.sma50Dist ?? 0).toFixed(1)} ATR)`).join(', ')}`);
       // Gap/ATR reminder (David, 6 Nov 2026; bands revised 23 Nov 2026 on the anchored SID definition —

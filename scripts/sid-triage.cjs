@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CFG = {
-  VERSION: 'sid-triage-1.12 (6 Dec 2026)',
+  VERSION: 'sid-triage-1.13 (8 Dec 2026)',
   ROOM_OPEN_ATR: 1.0,        // room to first hurdle >= this → path "Open"/"Cleared"; below → "Hurdle near"
   ROOM_MIN_ATR: 0.25,        // room below this → limited initial room (priority context, not a gate)
   CLUSTER_ATR: 0.5,          // levels within this of the first hurdle form a cluster
@@ -27,6 +27,9 @@ const CFG = {
   DI_SHIFT_PTS: 1.0,         // 3-bar change in DI gap beyond ±this = a shift
   EARNINGS_TRADING_DAYS: 14, // earnings within this many trading days → Exclude today
   OVERNIGHT_MOVE_ATR: 1.0,   // after-hours move >= this many ATR → Exclude today
+  HALF_SIZE_ATR_PCT: 5.0,    // 8 Dec 2026 (David, ADOPTED): ATR% >= this → half position size. Sizing only — status unchanged.
+  AH_ROOM_LEFT_ATR: 0.5,     // 8 Dec 2026: favourable after-hours move leaves < this many ATR to the BB mid → caution
+  AH_RISK_REWARD: 3.0,       // ... or stop distance ÷ room left to the BB mid (both from the after-hours price) >= this → caution
   ENTRY_MISSED_LOOKBACK: 3,  // same-direction SID alert within this many trading days earlier ...
   ENTRY_MISSED_ATR: 1.0,     // ... and price already moved this far in the trade direction since → missed
   SHORT_RVOL_LOW: 0.75,      // preliminary short context only; never changes status
@@ -314,6 +317,27 @@ function triageAlert(a) {
   }
   const ahAtr = isNum(a.ahMovePct) && isNum(a.atrPct) && a.atrPct > 0 ? a.ahMovePct / a.atrPct : null;
   if (isNum(ahAtr) && Math.abs(ahAtr) >= CFG.OVERNIGHT_MOVE_ATR) events.push('OVERNIGHT_MOVE_LARGE');
+  // 8 Dec 2026 (David, ALH short): an after-hours move IN the trade direction can use up most of the room to the BB mid
+  // before the open, while the stop stays where it was. Re-measure both from the after-hours price. Arithmetic, not a
+  // tested statistic — a caution on the entry price, not on the setup.
+  let ahRoom = null, ahRoomStop = null;
+  if (isNum(ahAtr) && isNum(bb.distAtr) && bb.inDirection) {
+    const fav = dir === 'long' ? ahAtr : -ahAtr;               // + = moved toward the target
+    if (fav > 0) {
+      const roomLeft = Math.abs(bb.distAtr) - fav;
+      // SID stop = setup extreme (close ± Setup Gap/ATR × ATR) taken to the next whole number (David's rule) — the
+      // rounded stop is the real risk, so measure it from the after-hours price.
+      let stopFrom = null;
+      if (isNum(a.gatr) && isNum(close) && isNum(atr) && atr > 0) {
+        const ahPrice = close * (1 + a.ahMovePct / 100);
+        const stop = dir === 'long' ? Math.floor(close - a.gatr * atr) : Math.ceil(close + a.gatr * atr);
+        stopFrom = Math.abs(ahPrice - stop) / atr;
+        ahRoomStop = stop;
+      }
+      ahRoom = { fav: r2(fav), roomLeft: r2(roomLeft), stopFrom: r2(stopFrom), stop: ahRoomStop, ratio: isNum(stopFrom) && roomLeft > 0 ? r2(stopFrom / roomLeft) : null };
+      if (roomLeft < CFG.AH_ROOM_LEFT_ATR || (isNum(ahRoom.ratio) && ahRoom.ratio >= CFG.AH_RISK_REWARD)) warnings.push('AH_ROOM_USED');
+    }
+  }
   let entryMissed = null;
   const prior = (a.priorSignals || []).filter((p) => p.tradingDaysAgo >= 1 && p.tradingDaysAgo <= CFG.ENTRY_MISSED_LOOKBACK);
   if (prior.length && isNum(close) && isNum(atr) && atr > 0) {
@@ -392,6 +416,7 @@ function triageAlert(a) {
 
   return {
     sym: a.sym, dir, status, reasons, conditions, warnings, dataGaps, notes,
+    atrPct: r2(a.atrPct), halfSize: isNum(a.atrPct) && a.atrPct >= CFG.HALF_SIZE_ATR_PCT,
     stretchPctl: stretch ? r2(stretch.pctl) : null, stretchInfo, sma50Pctl: r2(sma50Pctl), sma50Dist: a.stretch && isNum(a.stretch.sma50Dist) ? r2(a.stretch.sma50Dist) : null, isFund: !!(a.isFund || a.isBondEtf), isEtf: !!a.isEtf, source: a.source || 'Scan',
     path, roomAtr,
     hurdle: fh.hurdle ? { label: fh.hurdle.label, price: r2(fh.hurdle.price), distAtr: r2(fh.hurdle.distAtr) } : null,
@@ -405,7 +430,7 @@ function triageAlert(a) {
     participation: part,
     sector: { rotation, industry: a.industryText || null, structure: 'n/a', turn: 'n/a', etf: a.sectorEtf || null, name: a.sectorName || null },
     weeklyMacd: 'n/a',
-    events: { earnings: a.earnings || null, ahMovePct: r2(a.ahMovePct), ahMoveAtr: r2(ahAtr), gapPct: r2(a.gapPct), entryMissed },
+    events: { earnings: a.earnings || null, ahMovePct: r2(a.ahMovePct), ahMoveAtr: r2(ahAtr), gapPct: r2(a.gapPct), entryMissed, ahRoom },
     cells: {
       cap: capCell(dir, opp),
       bb: bb.side === 'n/a' ? 'n/a' : [`${bb.side[0].toUpperCase() + bb.side.slice(1)}`, isNum(bb.distAtr) ? `${Math.abs(bb.distAtr).toFixed(1)} ATR` : null, bb.slope !== 'n/a' ? bb.slope : null].filter(Boolean).join(' · '),
@@ -432,6 +457,7 @@ const REASON_TEXT = {
   MACD_STATE_NA: 'MACD closing/expanding state unavailable (no v1.5 export or prior scan)',
   EARNINGS_NEAR: 'earnings soon',
   OVERNIGHT_MOVE_LARGE: 'large after-hours move',
+  AH_ROOM_USED: 'after-hours move toward the target has used up most of the room to the BB mid — check the risk–reward at the open',
   ENTRY_MISSED: 'original entry was an earlier alert and price has already moved',
   SHORT_ADX_RUNOVER: 'short ADX 40–50 — material run-over risk in the expanded sample, not an automatic veto',
   SHORT_DI_RUNOVER: 'short buyer-DI gap at least 20 — more stops / lower completion (44% vs 53% WR), not an expectancy gate',

@@ -338,3 +338,18 @@ test('hurdles only count between price and the BB mid (6 Dec 2026)', () => {
   const c = T.triageAlert(longBase({ close: 103.5, bbMid: 103, cap: { supBot: 108, supTop: 109, demTop: 97, demBot: 96 } }));
   assert.equal(c.hurdle.label, 'SMA50');
 });
+
+// 8 Dec 2026 — after-hours move that uses up the room to the BB mid
+test('AH move toward the target leaving little room → caution; against the target or small → none', () => {
+  const sb = shortBase({ close: 26, atr: 0.75, atrPct: 2.9, bbMid: 24.98, gatr: 0.89, ahMovePct: -2.5 });
+  const t = T.triageAlert(sb);
+  assert.ok(t.warnings.includes('AH_ROOM_USED'), JSON.stringify(t.events.ahRoom));
+  assert.ok(!T.triageAlert(shortBase({ close: 26, atr: 0.75, atrPct: 2.9, bbMid: 24.98, gatr: 0.89, ahMovePct: 1.0 })).warnings.includes('AH_ROOM_USED'));
+  assert.ok(!T.triageAlert(shortBase({ close: 26, atr: 0.75, atrPct: 2.9, bbMid: 24.98, gatr: 0.89, ahMovePct: -0.3 })).warnings.includes('AH_ROOM_USED'));
+});
+
+// 8 Dec 2026 — ATR% >= 5 half-size rule (sizing only, status unchanged)
+test('ATR% >= 5 sets halfSize without changing status', () => {
+  const a = T.triageAlert(longBase({ atrPct: 5.8 })), b = T.triageAlert(longBase({ atrPct: 4.9 }));
+  assert.equal(a.halfSize, true); assert.equal(b.halfSize, false); assert.equal(a.status, b.status);
+});
