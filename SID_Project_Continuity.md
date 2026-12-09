@@ -189,6 +189,24 @@ rules or used in the brief. Anything older is listed as superseded / not re-test
   average loss ~4× larger (−12.5% vs −2.7% longs; shorts PF 0.89); live trades Sep–Dec 1 of 6 won. Brief: "½ SIZE" flag + callout.
 
 **Tested on the corrected engine — NOT a warning:**
+- MAE/MFE (9 Dec 2026): tighter stop and breakeven-after-+1-ATR both worse; RSI-50 exit captures ~85% of the best point.
+- Nadaraya-Watson Envelope (LuxAlgo, endpoint/non-repainting mode, h 8, mult 3) signals vs SID (9 Dec 2026, trading-indicators
+  `analysis/sid-nwe/RESULTS.md`; 2,819 trades with enough history). Longs with an NWE buy (close crosses under the lower band)
+  within 3 bars: 74% WR vs 65% (n 140; WR higher in all three periods) but PF mixed (2020+ 1.35 vs 1.66); at 5/10/20 bars no
+  difference. Shorts: nothing at any window. No NWE signal ever fires on the SID signal bar itself. Not a warning — context only.
+  The script's default repainting mode redraws past arrows, so only endpoint mode can be used live.
+  Entering at the NWE triangle itself (David asked): every triangle as an entry, RSI-50/20-bar exit, 2 ATR stop → longs
+  PF 1.34 (2020+ 1.08), shorts 0.96. The PF 7+ seen when SID follows within 3 bars is hindsight (you can't know SID will
+  fire at the triangle); triangles SID did not follow: longs PF 1.13, shorts 0.87. Not adopted.
+  David's NWE rule (after the triangle, first candle within 10 bars that closes back inside the band AND is engulfing;
+  enter at its close; RSI-50/20-bar exit, 2 ATR stop): longs 419 trades, 74% WR, PF 1.83, holds in all periods (2020+ 1.59);
+  engulfing alone 444 / 75% / PF 2.11; shorts PF 1.09 (no edge). SID longs with such an entry within ±5 bars: 146, 71% WR,
+  PF 2.04 vs 65% / 1.57 for the rest. Candidate only (awaiting David): possible SID long context flag / separate long setup.
+  Rerun with David's SID-style stop (below the lowest low between triangle and engulfing entry, on close): longs 419, 70% WR,
+  PF 1.90, median risk 3.7%, 24% stopped; 2013-19 PF 1.72, 2020+ 1.78. Shorts PF 1.16 (2013-19 0.97). Early warning for SID is
+  weak: a SID long follows only 33% of NWE entries (median 1 bar later, often the same bar) and only 11% of SID longs are
+  preceded (those: PF 2.06 vs 1.58). Best seen as a separate long setup candidate, not a SID early warning.
+  DECISION (David, 9 Dec 2026): keep the NWE on the chart and watch it forward; no brief change, no rule adopted.
 - RVOL: SID longs with RVOL < 0.8 did *better* (PF 2.06 vs 1.27); shorts < 0.8 worse (context only). Not a SID filter.
 - ATR% (analysis/sid-atr-pct, 1 Dec 2026) — see adopted half-size rule above: win rate flat across bands (61–65% longs); ATR% ≥ 5 longs had higher average
   returns but ~4× larger average losses in % (−12.5% vs −2.7%). Position-sizing arithmetic only — size by stop distance.
@@ -1016,6 +1034,16 @@ for David to decide, not adopted: market filter for new longs, ATR% ≥ 5 sizing
   is ≥ 3× the room left (both measured from the AH price; stop = setup extreme rounded to the whole number, as SID). Arithmetic,
   not a tested statistic. Re-run on the 8 Dec audit: ALH → Conditional (0.6 ATR to mid vs 2.1 to stop); others unchanged.
   Brief: table label + callout line. Test added (37 pass; the 2 older failures unchanged).
+
+## 2z-e. MAE / MFE on the corrected trades — 9 December 2026
+trading-indicators `analysis/sid-mae-mfe/RESULTS.md` (3,399 trades). Asked by David: how to use MAE/MFE.
+- Stop: winners' median MAE ≈ 30% of the way to the stop (90th pct ≈ 80%). Tighter stops cut more winners than they save:
+  longs PF 1.37 → 1.33 (75% stop) → 1.26 (50%); shorts 0.92 → 0.96 (still < 1, optimistic fills). Keep the SID stop.
+- Exit: RSI-50 exit captures ~85% of the best point; ~82% of winners peak on the exit bar itself. No trailing/partial needed.
+- Breakeven after +1 ATR hurts: longs PF 1.34, shorts 0.86 (closes many trades that would have won). Not adopted.
+- ~1 in 5 losers had been ≥ 1 ATR in profit; ~30% of losers never got 0.25 ATR into profit; losers' worst point is at the end.
+- Backtest Hard SL fills at the CLOSE (process_orders_on_close): losers' median MAE ≈ 115% of the stop — live stop orders
+  would usually lose less than the backtest shows.
 
 ## 5. Open items (need input — not resolvable from files)
 - [ ] DEFERRED (David, 21 Nov 2026): STB (swingtradebot.com) sector/industry grades (A–F, rank 0–100, public pages, no login) as an info column + daily log to test against SID/LORP outcomes. Not now — STB's sector/industry naming differs from TradingView's (needs a per-ticker STB lookup/cache); David also suspects the grade is longer-term than SID/LORP horizons.

@@ -14,6 +14,31 @@ the corrected watchlist-sections note in Section 8 below and SID_Project_Continu
 ║ beneath as history)                                                ║
 ╚═══════════════════════════════════════════════════════════════════════╝
 
+LORP STOPS + MAE/MFE — 9 December 2026 (trading-indicators analysis/lorp-stops/, 790 trades, 48 tickers, 2014–2026):
+• LC Buy edge → next open; MACD0 exit; kernel computed non-repainting (rational quadratic 8/8/25, LC defaults).
+• Stops: kernel at entry (median 1.8 ATR below) PF 1.44 ≈ no stop 1.40 ≈ 3 ATR 1.40 > 2.5 ATR 1.34 > close<kernel 1.33 >
+  2 ATR 1.28 > 1.5 ATR 1.16 > 1 ATR 1.09. Tighter than the kernel costs money; fixed ATR caps the worst loss (−24% vs −45%
+  on gaps). Kernel stop slightly better 2020+ (1.61 vs 1.54 none); pre-2020 everything ≈ 1.0.
+• MAE: winners went 0.5 ATR against (median; 90th pct 1.5) — a kernel stop rarely kills a winner.
+• (MACD0-exit results above are superseded for exits — David: LORP has no MACD0 exit rule; the exit is the LC default.)
+• LC DEFAULT EXIT = StopBuy marker, 4 bars after the Buy in 88% of cases (≈ 3 days in the trade). Rerun with it
+  (RESULTS_DEFAULT_EXIT.md, 471 trades): default exit, no stop PF 2.03 / WR 55%; kernel stop 1.62; 1.5 ATR 1.54; 3 ATR 1.82.
+  After the default exit price went a further +2.35 ATR (median) within 20 bars; 57% went ≥ 2 ATR more.
+  HOLD WINNERS: if ≥ 1 ATR in profit at the default exit, keep holding until a close below the kernel → PF 1.62 → 1.92,
+  avg +0.92% → +1.42% (124 of 471 trades affected); both eras (pre-2020 1.22 → 1.49; 2020+ 1.81 → 2.12). 3-ATR chandelier
+  1.81; half off + half trailed 1.69–1.75. CANDIDATE for David — not adopted.
+  DETAIL (HELD_DETAIL.md, David queried how often price closes below the kernel): at the default exit the kernel sits
+  2.4 ATR below the close (median). Without a breakeven floor, 96% of held trades do close below it within 40 bars
+  (median ~2 weeks) — result +12.0% vs +8.5% at the default exit, BUT worse than the default exit 54% of the time and 17%
+  end negative; median give-back from the peak 2.3 ATR. The average gain comes from a minority of long trends. The tested
+  variant had a breakeven floor (stop at entry while holding): 1/3 stopped at entry within ~2 bars (gave up ~+6%), 2/3 ran
+  to the kernel close (+16.4% vs +9.8%); better than the default exit only 40% of the time; 7% negative.
+  Kernel check: computed kernel = David's LC line exactly (AAL 9 Dec: 12.4831 = LC "Envelope Midline"; distance 1.7543 ATR
+  = LC "Distance from Kernel"). His LC changes vs defaults: Neighbors 15 (8), regime threshold −0.1 (0.1), Max Bars Back
+  3000 (2000), Enhance Kernel Smoothing ON — kernel line unaffected; exports were taken with his settings.
+• Caveats: exported LC Buy history differs from live signals (19 Oct finding); edge concentrated 2020+ (drift, see funnel
+  test). Indicative, not a rule.
+
 LIVE TRADES REVIEW — 5 December 2026: STB export reviewed (results kept private — trading-indicators
 analysis/live-trades/RESULTS_2026-12-05.md and project doc Trades/Live_Trades_Review_2026-12-05.md). Candidate rules
 for David to decide, not adopted: market filter for new longs, ATR% ≥ 5 sizing, LORP extension above EMA21.
@@ -880,3 +905,4 @@ dates remain the reliable anchor going forward.
 - **29 Nov 2026 — Scorecard stop now rebuilt from prices:** the SID stop in the candidate scorecard is now the true setup low/high (latest RSI entry into the zone → signal bar, floor/ceil) from daily prices, not the audit Gap/ATR estimate. Triaged groups barely changed (Review-now longs 9/12 stopped either way; Conditional 28 → 30), so the earlier estimate was close. Recent long candidates have been stopped out often (Review now 25% win, Conditional 49%); shorts holding up (Conditional 65% win, PF 2.19). Taken trades in the model use next-open entry and the rule stop, so they will differ from David's actual fills/stop adjustments.
 - **30 Nov 2026 — Drive folder renamed "Trading Inbox" → "Temp Trading Inbox"** (David, so it's clear it is a temporary drop box). Folder id unchanged (1UhrLrms6-DQiH8wBz4xmocsi6sVp6DzC), so the TVX nightly pull and sector rotation scheduled tasks keep uploading to it; `drive-inbox-pickup.sh` INBOX path updated to the new name.
 - **30 Nov 2026 — Brief: ADX column added to LORP section 1** (David), after Signals (no Side column — LORP is long-only). Same value/arrow/change as section 2's ADX. Display only, not a gate.
+- **9 Dec 2026 — AI Edge Optimizer per-stock LC settings: do NOT transfer to LC Premium / LORP (tested on GM):** the optimizer tunes the open-source LC v2 and scores long+short position flips at bar close. GM trials #200 (score PF 6.76, 49 trades, 75% WR) and follow-up #181 (PF 9.93, 39 trades, 80% WR) loaded into Premium in TradingView gave LORP long trades of: #200 7 trades, 2 wins, about −14% total; #181 12 trades, 4 wins, about −19% total. Current settings on GM (LORP Default exit + kernel stop): 15 trades, 40% WR, −20%. Most Premium entries were the same dates under all three settings, so the settings barely change Premium's Buys; the optimizer's gain comes from scoring its own script's flips (incl. shorts). Max Bars Back also limits signals to the last N bars (1649 ≈ from May 2020), so it partly chooses which years are scored. "Run This Follow-Up" narrowed further and scored higher but did worse in TV. AZTA (#156): 16 trades, 56% WR, +17% vs before 5 trades, 20% WR, −10% (earlier "13 trades / no signals since Dec 2023" was a script bug, corrected). Recommendation (awaiting David): keep current LORP settings; optimizer scores are not evidence for Premium unless it can score Premium long-only with the Default exit.

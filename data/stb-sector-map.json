@@ -27,6 +27,20 @@
   "industry_url": "https://swingtradebot.com/industries/89-insurance-life",
   "fetched": "2026-12-08"
  },
+ "ACGL": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Insurance - Diversified",
+  "industry_url": "https://swingtradebot.com/industries/24-insurance-diversified",
+  "fetched": "2026-12-09"
+ },
+ "ACHC": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Medical Care Facilities",
+  "industry_url": "https://swingtradebot.com/industries/199-medical-care-facilities",
+  "fetched": "2026-12-09"
+ },
  "ACIW": {
   "sector": "Technology",
   "sector_url": "https://swingtradebot.com/sectors/2-technology",
@@ -62,6 +76,13 @@
   "industry_url": "https://swingtradebot.com/industries/7-diagnostics-research",
   "fetched": "2026-12-08"
  },
+ "ADRX": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Biotechnology",
+  "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
+  "fetched": "2026-12-09"
+ },
  "AEE": {
   "sector": "Utilities",
   "sector_url": "https://swingtradebot.com/sectors/5-utilities",
@@ -83,6 +104,13 @@
   "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
   "fetched": "2026-12-08"
  },
+ "AHR": {
+  "sector": "Real Estate",
+  "sector_url": "https://swingtradebot.com/sectors/11-real-estate",
+  "industry": "REIT - Healthcare Facilities",
+  "industry_url": "https://swingtradebot.com/industries/123-reit-healthcare-facilities",
+  "fetched": "2026-12-09"
+ },
  "AKAM": {
   "sector": "Technology",
   "sector_url": "https://swingtradebot.com/sectors/2-technology",
@@ -96,6 +124,62 @@
   "industry": "Specialty Chemicals",
   "industry_url": "https://swingtradebot.com/industries/65-specialty-chemicals",
   "fetched": "2026-12-08"
+ },
+ "ALH": {
+  "sector": "Consumer Cyclical",
+  "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
+  "industry": "Furnishings, Fixtures \\u0026 Appliances",
+  "industry_url": "https://swingtradebot.com/industries/201-furnishings-fixtures-appliances",
+  "fetched": "2026-12-09"
+ },
+ "ALKS": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Drug Manufacturers - Specialty \\u0026 Generic",
+  "industry_url": "https://swingtradebot.com/industries/53-drug-manufacturers-specialty-generic",
+  "fetched": "2026-12-09"
+ },
+ "ALL": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Insurance - Property \\u0026 Casualty",
+  "industry_url": "https://swingtradebot.com/industries/20-insurance-property-casualty",
+  "fetched": "2026-12-09"
+ },
+ "ALLE": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Security \\u0026 Protection Services",
+  "industry_url": "https://swingtradebot.com/industries/32-security-protection-services",
+  "fetched": "2026-12-09"
+ },
+ "AMD": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Semiconductors",
+  "industry_url": "https://swingtradebot.com/industries/31-semiconductors",
+  "fetched": "2026-12-09"
+ },
+ "AMLX": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Drug Manufacturers - Specialty \\u0026 Generic",
+  "industry_url": "https://swingtradebot.com/industries/53-drug-manufacturers-specialty-generic",
+  "fetched": "2026-12-09"
+ },
+ "AMPH": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Drug Manufacturers - Specialty \\u0026 Generic",
+  "industry_url": "https://swingtradebot.com/industries/53-drug-manufacturers-specialty-generic",
+  "fetched": "2026-12-09"
+ },
+ "AMPL": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Software - Application",
+  "industry_url": "https://swingtradebot.com/industries/26-software-application",
+  "fetched": "2026-12-09"
  },
  "CHTR": {
   "sector": "Communication Services",
