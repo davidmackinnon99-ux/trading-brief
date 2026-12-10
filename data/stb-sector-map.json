@@ -1,4 +1,11 @@
 {
+ "A": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Diagnostics \\u0026 Research",
+  "industry_url": "https://swingtradebot.com/industries/7-diagnostics-research",
+  "fetched": "2026-12-10"
+ },
  "AAL": {
   "sector": "Industrials",
   "sector_url": "https://swingtradebot.com/sectors/4-industrials",
@@ -13,6 +20,13 @@
   "industry_url": "https://swingtradebot.com/industries/81-consumer-electronics",
   "fetched": "2026-12-08"
  },
+ "ABCB": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Banks - Regional",
+  "industry_url": "https://swingtradebot.com/industries/353-banks-regional",
+  "fetched": "2026-12-10"
+ },
  "ABSI": {
   "sector": "Healthcare",
   "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
@@ -26,6 +40,13 @@
   "industry": "Insurance - Life",
   "industry_url": "https://swingtradebot.com/industries/89-insurance-life",
   "fetched": "2026-12-08"
+ },
+ "ACCV": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Electrical Equipment \\u0026 Parts",
+  "industry_url": "https://swingtradebot.com/industries/202-electrical-equipment-parts",
+  "fetched": "2026-12-10"
  },
  "ACGL": {
   "sector": "Financial Services",
@@ -47,6 +68,13 @@
   "industry": "Software - Infrastructure",
   "industry_url": "https://swingtradebot.com/industries/66-software-infrastructure",
   "fetched": "2026-12-08"
+ },
+ "ACM": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Engineering \\u0026 Construction",
+  "industry_url": "https://swingtradebot.com/industries/49-engineering-construction",
+  "fetched": "2026-12-10"
  },
  "ACN": {
   "sector": "Technology",
@@ -83,6 +111,13 @@
   "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
   "fetched": "2026-12-09"
  },
+ "ADSK": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Software - Application",
+  "industry_url": "https://swingtradebot.com/industries/26-software-application",
+  "fetched": "2026-12-10"
+ },
  "AEE": {
   "sector": "Utilities",
   "sector_url": "https://swingtradebot.com/sectors/5-utilities",
@@ -110,6 +145,20 @@
   "industry": "REIT - Healthcare Facilities",
   "industry_url": "https://swingtradebot.com/industries/123-reit-healthcare-facilities",
   "fetched": "2026-12-09"
+ },
+ "AIG": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Insurance - Diversified",
+  "industry_url": "https://swingtradebot.com/industries/24-insurance-diversified",
+  "fetched": "2026-12-10"
+ },
+ "AJG": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Insurance Brokers",
+  "industry_url": "https://swingtradebot.com/industries/107-insurance-brokers",
+  "fetched": "2026-12-10"
  },
  "AKAM": {
   "sector": "Technology",
@@ -153,6 +202,13 @@
   "industry_url": "https://swingtradebot.com/industries/32-security-protection-services",
   "fetched": "2026-12-09"
  },
+ "AMBA": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Semiconductor Equipment \\u0026 Materials",
+  "industry_url": "https://swingtradebot.com/industries/43-semiconductor-equipment-materials",
+  "fetched": "2026-12-10"
+ },
  "AMD": {
   "sector": "Technology",
   "sector_url": "https://swingtradebot.com/sectors/2-technology",
@@ -180,6 +236,48 @@
   "industry": "Software - Application",
   "industry_url": "https://swingtradebot.com/industries/26-software-application",
   "fetched": "2026-12-09"
+ },
+ "AMPX": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Electrical Equipment \\u0026 Parts",
+  "industry_url": "https://swingtradebot.com/industries/202-electrical-equipment-parts",
+  "fetched": "2026-12-10"
+ },
+ "AMRX": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Drug Manufacturers - Specialty \\u0026 Generic",
+  "industry_url": "https://swingtradebot.com/industries/53-drug-manufacturers-specialty-generic",
+  "fetched": "2026-12-10"
+ },
+ "ANF": {
+  "sector": "Consumer Cyclical",
+  "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
+  "industry": "Apparel Retail",
+  "industry_url": "https://swingtradebot.com/industries/320-apparel-retail",
+  "fetched": "2026-12-10"
+ },
+ "APA": {
+  "sector": "Energy",
+  "sector_url": "https://swingtradebot.com/sectors/1-energy",
+  "industry": "Oil \\u0026 Gas E\\u0026P",
+  "industry_url": "https://swingtradebot.com/industries/5-oil-gas-e-p",
+  "fetched": "2026-12-10"
+ },
+ "APLE": {
+  "sector": "Real Estate",
+  "sector_url": "https://swingtradebot.com/sectors/11-real-estate",
+  "industry": "REIT - Hotel \\u0026 Motel",
+  "industry_url": "https://swingtradebot.com/industries/145-reit-hotel-motel",
+  "fetched": "2026-12-10"
+ },
+ "ARDT": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Medical Care Facilities",
+  "industry_url": "https://swingtradebot.com/industries/199-medical-care-facilities",
+  "fetched": "2026-12-10"
  },
  "CHTR": {
   "sector": "Communication Services",
