@@ -175,13 +175,15 @@ fi
 # data, not by section membership.
 # NOTE: the SID scan can hang indefinitely on some symbols — the root cause is
 # a per-symbol hang in the CDP scan (needs per-symbol timeout in the scan code).
+# 11 Dec 2026 (David): READY_OHLCV_BARS=75 on the SID scan → SMA50 20-bar slope for the display-only
+# "SMA50 falling" flag on SID longs (live longs against a falling SMA50: 1 win in 12, May–Dec 2026).
 echo "[$(date)] Scanning SID layout (XN1LuowU) — full watchlist..." >> "$LOGFILE"
 # 9 Oct 2026: restore a maximized pane (lower-pane studies stop calculating) and log any
 # brief-critical study that is hidden on the SID layout.
 SID_CHECK=$(TRADINGVIEW_LAYOUT_ID="XN1LuowU" "$NODE" "$TV_DIR/src/cli/index.js" ui eval --code "$(cat "$TV_DIR/scripts/sid-layout-check.js")" 2>/dev/null | tr -d '\n')
 echo "[$(date)] SID layout check: $SID_CHECK" >> "$LOGFILE"
 sleep 5
-TRADINGVIEW_LAYOUT_ID="XN1LuowU" READY_REQUIRE_STUDY="SID Trading Signals" READY_SOFT_STUDIES="CAP Tools Supplement,SID Stretch" \
+TRADINGVIEW_LAYOUT_ID="XN1LuowU" READY_REQUIRE_STUDY="SID Trading Signals" READY_SOFT_STUDIES="CAP Tools Supplement,SID Stretch" READY_OHLCV_BARS=75 \
   "$NODE" "$TV_DIR/src/cli/index.js" brief > "$OUTFILE_SID" 2>> "$LOGFILE"
 SID_SCAN_EXIT=$?
 # 24 Sep 2026: if the SID indicator wasn't computing (scan aborts with REQUIRED STUDY
@@ -190,7 +192,7 @@ if [ $SID_SCAN_EXIT -ne 0 ] && tail -5 "$LOGFILE" | grep -q "REQUIRED STUDY MISS
     echo "[$(date)] SID indicator not computing — reloading SID tab and retrying once" >> "$LOGFILE"
     TRADINGVIEW_LAYOUT_ID="XN1LuowU" READY_REQUIRE_STUDY="SID Trading Signals" "$NODE" "$TV_DIR/src/cli/index.js" ui eval --code 'location.reload(); 1' >/dev/null 2>> "$LOGFILE" || true
     sleep 90
-    TRADINGVIEW_LAYOUT_ID="XN1LuowU" READY_REQUIRE_STUDY="SID Trading Signals" READY_SOFT_STUDIES="CAP Tools Supplement,SID Stretch" \
+    TRADINGVIEW_LAYOUT_ID="XN1LuowU" READY_REQUIRE_STUDY="SID Trading Signals" READY_SOFT_STUDIES="CAP Tools Supplement,SID Stretch" READY_OHLCV_BARS=75 \
       "$NODE" "$TV_DIR/src/cli/index.js" brief > "$OUTFILE_SID" 2>> "$LOGFILE"
     SID_SCAN_EXIT=$?
 fi

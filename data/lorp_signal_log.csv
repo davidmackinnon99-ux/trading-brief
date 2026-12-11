@@ -114,3 +114,5 @@ brief_date,symbol,price,native_label,entry_type,structure,pattern,sd_ago,extende
 2026-12-08,RBLX,64.50,,Trend ↗,PB,none,,0,1.19,2.64,24.97,2.33,LORP
 2026-12-09,NDAQ,116.02,,Breakout 🚀,TREND,none,,0,0.43,2.32,31.55,2.01,LORP
 2026-12-10,HAS,120.20,,Trend ↗,TREND,none,,0,0.07,1.79,28.79,1.27,LORP
+2026-12-11,PHO,75.30,,Trend ↗,OTHER,none,,0,-0.28,1.50,24.95,2.74,LORP
+2026-12-11,VRSK,211.29,,Trend ↗,PB,Inverted Hammer,,0,0.16,0.95,22.72,1.74,LORP

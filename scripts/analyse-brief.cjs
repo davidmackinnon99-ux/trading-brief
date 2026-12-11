@@ -1078,6 +1078,17 @@ const sidResults = sidBrief ? sidBrief.symbols_scanned.filter(s => !EXCLUDED_TIC
       sma50Pctl: exactNum(stretchSt, 'SMA50 Pctl'), sma50Dist: exactNum(stretchSt, 'SMA50 Dist ATR'),  // 1 Dec 2026 (Stretch v1.1+ table)
     } : null,
     ma50: exactNum(ribbonSt, 'MA #2'), ma200: exactNum(ribbonSt, 'MA #4'),
+    // 11 Dec 2026 (David): SMA50 slope over 20 bars from the scan's daily bars (READY_OHLCV_BARS=75 on the SID scan).
+    // Fraction, e.g. -0.03 = SMA50 3% lower than 20 bars ago. null when fewer than 70 bars were captured.
+    sma50Slope20: (() => {
+      const B = Array.isArray(s.bars) ? s.bars : null;
+      if (!B || B.length < 70) return null;
+      const c = B.map(b => b[4]); const n = c.length;
+      if (c.slice(n - 70).some(v => typeof v !== 'number' || !isFinite(v))) return null;
+      const avg = (from, to) => { let t = 0; for (let i = from; i < to; i++) t += c[i]; return t / (to - from); };
+      const now = avg(n - 50, n), then = avg(n - 70, n - 20);
+      return then > 0 ? now / then - 1 : null;
+    })(),
     resolvedSymbol: s.state?.symbol || null,
     close: s.quote?.close ?? s.quote?.last ?? null,
     open:  s.quote?.open ?? null,
@@ -3048,6 +3059,11 @@ if (!VERBOSE) {
         if (t.dir !== 'long' && g != null && g > 3.0) out.push('Gap/ATR >3.0 (short tail-loss risk)');
         if (t.dir !== 'long' && sidMarket && sidMarket.stress === false) out.push('Non-stress short');
         if (adxFallingShort(t)) out.push('✓ ADX falling');
+        // 11 Dec 2026 (David): display only — never changes status. Live SID longs against a falling SMA50 (20-bar slope):
+        // 1 win in 12 (May–Dec 2026, mostly Oct–Nov); the corrected-engine backtest does NOT show this (longs against a
+        // falling SMA50 did better), so it is a watch flag, not a rule. analysis/live-trades/sid_live_trend_2026-12-11.csv.
+        { const sl = r && r.triageRaw ? r.triageRaw.sma50Slope20 : null;
+          if (t.dir === 'long' && sl != null && sl < 0) out.push(`SMA50 falling (${(sl * 100).toFixed(1)}%/20 bars)`); }
         if (t.halfSize) out.push(`½ SIZE (ATR% ${t.atrPct.toFixed(1)})`);  // 8 Dec 2026 rule
         return out;
       }
@@ -3188,6 +3204,9 @@ if (!VERBOSE) {
       if (half.length) console.log(`\n> ½ SIZE — ATR% ≥ 5 (rule adopted 8 Dec 2026: losses ~4× larger in % terms): ${half.map(t => `${T.bare(t.sym)} ${t.dir === 'long' ? 'L' : 'S'} (${t.atrPct.toFixed(1)}%)`).join(', ')}`);
       const ahu = primary.filter(t => (t.warnings || []).includes('AH_ROOM_USED'));
       if (ahu.length) console.log(`\n> ⚠️ After-hours move has used up the room — measured from the after-hours price, little is left to the BB mid while the stop is unchanged (arithmetic, not a tested statistic; re-check at the open): ${ahu.map(t => { const r = t.events.ahRoom; return `${T.bare(t.sym)} ${t.dir === 'long' ? 'L' : 'S'} (${r.roomLeft.toFixed(1)} ATR to mid vs ${r.stopFrom != null ? r.stopFrom.toFixed(1) : 'n/a'} ATR to stop)`; }).join(', ')}`);
+      // 11 Dec 2026 (David): display-only watch flag — live longs against a falling SMA50 won 1 of 12 (backtest disagrees).
+      const sfall = primary.filter(t => { const r = rowOf.get(t.sym); const sl = r && r.triageRaw ? r.triageRaw.sma50Slope20 : null; return t.dir === 'long' && sl != null && sl < 0; });
+      if (sfall.length) console.log(`\n> 👁️ LONG with a falling SMA50 (20-bar slope) — your live SID longs like this won 1 of 12 (May–Dec 2026, mostly the Oct–Nov pullback); the backtest does not confirm it. Watch flag only, status unchanged: ${sfall.map(t => { const r = rowOf.get(t.sym); return `${T.bare(t.sym)} (${(r.triageRaw.sma50Slope20 * 100).toFixed(1)}%)`; }).join(', ')}`);
       const usma = primary.filter(t => (t.warnings || []).includes('LONG_SMA50_STRETCH'));
       if (usma.length) console.log(`\n> ⚠️ LONG far below SMA50 — top 10% of this stock's own 500 bars (corrected engine: 56% vs 68% win rate, 41% vs 26% stopped out; average return not worse — expect a rougher ride, not a veto): ${usma.map(t => `${T.bare(t.sym)} (P${Math.round(t.sma50Pctl)}, ${Math.abs(t.sma50Dist ?? 0).toFixed(1)} ATR)`).join(', ')}`);
       // Gap/ATR reminder (David, 6 Nov 2026; bands revised 23 Nov 2026 on the anchored SID definition —
