@@ -118,6 +118,13 @@
   "industry_url": "https://swingtradebot.com/industries/26-software-application",
   "fetched": "2026-12-08"
  },
+ "ADMA": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Biotechnology",
+  "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
+  "fetched": "2026-12-12"
+ },
  "ADNT": {
   "sector": "Consumer Cyclical",
   "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
@@ -369,6 +376,41 @@
   "industry": "Insurance Brokers",
   "industry_url": "https://swingtradebot.com/industries/107-insurance-brokers",
   "fetched": "2026-12-11"
+ },
+ "ATEN": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Software - Infrastructure",
+  "industry_url": "https://swingtradebot.com/industries/66-software-infrastructure",
+  "fetched": "2026-12-12"
+ },
+ "AVAV": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Aerospace \\u0026 Defense",
+  "industry_url": "https://swingtradebot.com/industries/35-aerospace-defense",
+  "fetched": "2026-12-12"
+ },
+ "AVPT": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Software - Infrastructure",
+  "industry_url": "https://swingtradebot.com/industries/66-software-infrastructure",
+  "fetched": "2026-12-12"
+ },
+ "AWK": {
+  "sector": "Utilities",
+  "sector_url": "https://swingtradebot.com/sectors/5-utilities",
+  "industry": "Utilities - Regulated Water",
+  "industry_url": "https://swingtradebot.com/industries/57-utilities-regulated-water",
+  "fetched": "2026-12-12"
+ },
+ "AXGN": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Medical Devices",
+  "industry_url": "https://swingtradebot.com/industries/34-medical-devices",
+  "fetched": "2026-12-12"
  },
  "CHTR": {
   "sector": "Communication Services",
