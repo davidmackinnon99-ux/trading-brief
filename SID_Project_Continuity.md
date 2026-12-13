@@ -1,7 +1,7 @@
 # SID Strategy — Project Continuity
 
 **Living doc — git is the version history (no more numbered copies).**
-**Last updated:** 1 December 2026
+**Last updated:** 13 December 2026
 **Supersedes:** SID_Project_Continuity_9 (29 Mar 2026) + the iCloud `v10` draft — both archive only.
 **Strategy:** SID Strategy v10.5.21 (backtest) · **Indicator:** SID Trading Signals Pro v8.5.22 (entry+confluence) — code in `~/Trading Indicators` repo, `current/` folder; what is on each chart is in that repo's `CHART_INVENTORY.md`
 
@@ -1127,3 +1127,73 @@ trading-indicators `analysis/sid-mae-mfe/RESULTS.md` (3,399 trades). Asked by Da
 - 12 Dec (later): David reported v1.0 showed different signals and no pattern names vs his original. Same-input test on AAPL showed identical signals, so the extra signals came from the doji default (0.10 vs his 0.05). Replaced with v1.1 = his original file verbatim, Trend default 3, Doji left 0.05, three patterns appended at the end. v1.0 archived. Text-label issue not reproducible server-side; awaiting David's check of v1.1.
 - 12 Dec (later): Real cause found on David's chart (read via CDP): v1.0/v1.1 hit TradingView runtime error RE10140 "too many plots" (72 > 64). Each plotshape = 3 plots, each alertcondition = 1; original is 15×3+15 = 60. v1.2: 18 shapes + 9 alerts (Any bullish, Any bearish, Bull/Bear Kicker, Bull/Bear Engulfing, Dark Cloud, Doji, Hammer/IH) = 63. Defaults back to original 5 / 0.05 (David reset both to 5). v1.1 archived. Note: Pine pattern-adding must respect the 64-plot budget.
 - **12 Dec 2026 — Brief "Body" column re-tested (analysis/sid-candlesticks-2020/body_test.py, BODY_TEST_2020.md).** Body = |close−open|/ATR14 on the signal candle; 2020+, RSI 45–55 removed, net 0.26%, controlled for entry-candle kicker (repo32 trend 5), ATR%≥5, Gap/ATR band, ADX≥25, adverse DI gap, calm; month-clustered 90% CIs. SHORTS top quartile (≥0.85 ATR): PF 1.10 vs 0.90, stop 38% vs 51%, but controlled effect not clear (return +0.61, CI −0.07..+1.19; stops −4.8 pts, CI −11.6..+2.3) — the 21 Nov "favourable short context" does not hold up. Entry-candle kicker stays clear for shorts (+1.38%, CI +0.26..+2.52) and is mostly a different candle (only 6% of big bodies are kickers). LONGS top quartile: stop rate −12.8 pts controlled (CI −19.9..−5.3, clear; 20% vs 39% raw, both periods) — a safety factor the brief does not currently show for longs. Awaiting David: drop short ▲ / add long Body ▲ (safety) / add entry-kicker flag.
+- **13 Dec 2026 — Live SID trades: Gap/ATR + RVOL on entry (analysis/live-trades/SID_trades_GapATR_RVOL_2026-12-13.csv).** 55 STB SID trades (22 May–9 Dec). Values from a slim copy of SID Trading Signals Pro v8.5.27 logic saved in TradingView as "SID Trade Lookup v1.0" (USER;a615ee39edc940fa87a2d99b4a83e6c0; inputs: date yyyymmdd, direction); RVOL = vol / SMA30(prior vol) as RVOL-Z v2.1. STB opened_on = US signal date. Result: 38 entered on the v8.5.27 signal day; 6 entered 3–6 days after a signal (XOM, MSFT, GLD, TGT, TARS, TJX); 7 had a setup open but no signal yet (PFE, AEP, BA, OZK, BPOP, FLQM, PAGS); 4 had no signal or open setup (TTI, EMBJ, HAE, ANF). Caveat: "signal" is today's v8.5.27 rules (weekly RSI this-week rule from 11 Nov); earlier indicator versions may have signalled differently. David reviewing trades one by one — awaiting his findings.
+- **13 Dec 2026 — BB(20) mid as a target / stop trigger (David, MOMO 24 Nov: reached the BB mid 27 Nov, RSI never reached 50, Hard SL 3 Dec). analysis/sid-bbmid-target/ (test.py, be_test.py, RESULTS.md).** 2020+, RSI 45–55 removed, net 0.26%, month-clustered CIs. Longs (457): mid touched before exit 75%; 44 of 155 stop-outs touched the mid first (−5.5% → +1.4% if exited there). Full exit at mid: WR 63→69% but avg +1.21→+0.71% (CI −0.95..−0.04, clearly worse — gives up on the 300 runners). Half at mid: −0.25% (clearly worse, small). Stop to breakeven after mid touch: avg −0.22% (CI −0.54..+0.10, not clear), PF 1.68→1.78, losses > 3% cut from 25% to 17% of trades. Shorts: full/half no difference; breakeven-after-mid +0.07% (not clear), losses > 3% 23%→16%. Note: tested standard BB(20) mid, not the Fib BB basis on David's chart. Candidate safety rule (breakeven after mid) — awaiting David.
+- **13 Dec 2026 — David's observation from his trade review (to test after he finishes):** SID longs entered while the NWE centreline is red (falling) tend to fail unless it turns green; likewise if the SMA10 turns from white (rising) to purple (falling) after entry. Mirror for shorts. Planned test: (1) slope at entry; (2) after entry, did the line turn within 1–3 bars, and is an early exit better than waiting for the stop. Use the exact NWE indicator/settings on David's chart (read via CDP). MOMO 24 Nov example: SMA10 white 24–27 Nov, purple from 30 Nov, NWE red throughout, Hard SL 3 Dec.
+
+## 7. 13 December 2026 — Candle confirmation, moving targets and manual exits
+
+**David's execution rule.** The normal SID exit is the RSI 50 cross (up for longs, down for shorts). Evaluate a completed daily candle and act on the **next candle**. Use its open as the replay fill. A wick, a colour change or a close cannot earn a retrospective fill at the line. NWE, BB, ADX and SMA10 observations are research warnings. No entry veto, new exit mandate or change to STRATEGIES.md. Keep separate from LORP.
+
+### MOMO daily — missed opportunity review, not a journal trade
+
+The chart shows a simulated 235-share long and a $4 stop. The 24 Nov 2026 signal closed at $4.22. Using a hypothetical 25 Nov open of $4.17, the NASDAQ daily bars give these alternatives. Percentages are gross, with no costs.
+
+| Completed session | Observation | Next open | Gross return |
+|---|---|---|---:|
+| 25 Nov | High $4.365 and close $4.36 cleared NWE $4.31881 | 27 Nov $4.45 | +6.71% |
+| 27 Nov | High $4.455 reached BB20 $4.37775, close $4.32 missed it | 30 Nov $4.30 | +3.12% |
+| 30 Nov | Close $4.23 slipped below SMA10 $4.23050 | 1 Dec $4.22 | +1.20% |
+| 3 Dec | Low $3.9401 breached $4 before RSI 50 | 4 Dec $4.01 if manual | −3.84% |
+
+A standing $4 stop instead implies −4.08%. These returns use the next-open assumption. The chart's actual simulated fill may differ. A close-only BB rule missed the exit. The NWE stayed red through the stop. The BB calculation here is SMA20 of close. Do not assume a separate Fib BB uses that basis.
+
+**Correction to the preceding colour note.** The white-to-purple warning is real as a visual observation. SMA10 declined from 4.28050 on 24 Nov to 4.25750 on 25 Nov and 4.24950 on 27 Nov, even during white segments. Price moved above the average on 25 Nov, below on 30 Nov, above on 1 Dec and below on 2 Dec. The 30 Nov cross is only $0.00050 below, so compare unrounded values. Price relative to SMA10 fits these changes better than a slope reversal. Exact live colour formula and overrides remain unverified. Treat the earlier colour dates as visual estimates. The separate 11 Dec Bullish Kicker is outside this example.
+
+### Matched exits and SMA10 warning test
+
+Historical 42-symbol SID sample, Jan 2020–Jun 2026, weekly gate and earlier RSI 45–55 exclusion retained. Freeze the original signal set. Enter next open with original rounded stop. Exclude BLV long, MCD and TGT shorts opening through the stop. 456 longs and 675 shorts remain. No 20-bar time exit. Each discretionary override exits earlier only, otherwise RSI 50 or the protective stop applies. Primary replay delays even stop breaches to next open. A separate standing-stop run fills intraday or at the worse gap open. Costs assumed 0.26% round trip. Average net % per trade, not portfolio returns. Holding periods can overlap after removing the old time limit.
+
+| First qualifying event | Long avg | Short avg |
+|---|---:|---:|
+| RSI 50 or stop | +1.159% | −0.314% |
+| NWE touch | +0.157% | −0.410% |
+| BB20 midpoint touch | +0.457% | −0.289% |
+| Equal halves at the two lines | +0.307% | −0.350% |
+| Opposing directional candle strictly after NWE touch | +0.523% | −0.387% |
+| Adverse price cross of SMA10 | +0.149% | −0.242% |
+| Adverse flip of SMA10 slope | +0.780% | −0.365% |
+
+Touch compares the completed wick with that day's final moving line. Requiring a close through NWE or BB yielded +0.40% or +0.86% long and −0.48% or −0.35% short. Standing stops reversed the small short BB advantage (−0.322% vs −0.301% baseline). Earlier target-fill and breakeven studies answer different questions. Do not transfer their returns to discretionary next-open exits.
+
+SMA10 price proxy uses close >= SMA as white, below as purple, reversed for short protection. The first adverse cross before baseline improved 92 longs and hurt 145. For shorts it improved 161 and hurt 137, but the average change went from +0.303 percentage points in 2020–22 to −0.114 in 2023–26. The separate slope proxy also failed to improve either side overall. **Watch for failure after a recovery. An automatic exit on every flip lacks support.** At first early NWE touch only 7 longs and 31 shorts had opposite BB and NWE slopes. The 7 longs averaged +1.29% exiting at NWE versus −0.11% baseline. Too few to adopt.
+
+### Candlestick, NWE and rate evidence
+
+- David's working setup is repo32 SID, Trend 3, Doji 0.05. Pasted v1.2 defaults to 5/0.05, v1.1 to 3/0.05, v1.0 to 3/0.10. Trend does not change Doji. No universal 3-bar advantage on retest. Keep prior and signal candles distinct. Doji, Hammer and Inverted Hammer alone are neutral for directional grouping. Multiple labels can overlap. The first NWE and short rate files used 5 bars for patterns. Use the 3 vs 5 comparison for corrected pattern counts.
+- 55 closed journal trades on 53 symbols, May–Dec 2026. 38 same-day SID, 6 delayed, 7 developing, 4 without active setup. 8/21 long and 21/34 short winners. Prior bearish confirmation won 10/11 (+4.61%), prior bullish 2/4 (−1.40%). EMBJ split distorts mixed-scale price comparisons. INDI Saturday exit needs confirmation. These journal trades differ from the historical cohort.
+- All 34 journal shorts finished entry day with rising NWE. 9/10 won when it first turned red before the exit date, 6/6 on the exit date, 6/18 with no red through exit. Same-day order unknown. Of 676 green historical shorts, 230 turned red before exit (75.7% wins vs 35.7% otherwise). Waiting for red then using original exits left only +0.03% on average in that subset. This is hindsight and subject to survival bias. 456/457 historical longs started red. 98/457 saw green within three bars.
+- Three-bar patterns on the original historical exits gave prior bearish confirmation 128 shorts, 53.1% wins, +0.46% vs entry candle 157, 41.4%, −0.57%. Prior Kicker, Harami and Engulfing warrant review. Prior Doji body <=5% of range averaged −1.31% on 49 shorts vs +1.23% on 18 longs. At <=10% the figures were −0.81% on 98 shorts and +1.88% on 47 longs. Body/ATR is a separate measure.
+- Long signal-candle confirmation under the earlier next-open sensitivity test with standing stops and retained historical exit dates averaged +2.58% (80/114 winners) vs +0.64% without (208/342). Kicker +4.01% (34), Morning Star +3.41% (39), Engulfing +2.62% (43). Original 457-trade prior-candle confirmation +1.05% vs entry-candle +2.68% using original close fills. Do not combine these figures with the new matched exit baseline.
+- Rate tests compared adjacent 2- or 3-session slopes, NWE rational quadratic 8/8/25, ADX 14/14, BB 20/2 and separate 10-bar prior-only regression tramlines. Historical ADX exported, journal ADX reconstructed. Among 676 green shorts, falling 3-bar ADX gave +0.48% on 90 and 41.1% red within three bars. Decreasing lower BB slope gave +0.81% on 177. Under the earlier 5-bar pattern run, prior bearish plus lower slope decreasing gave +2.10% on 58 vs −0.72% on 73, weaker since 2023. On bullish signal longs, NWE falling as fast or faster gave +4.52% on 35 vs +1.72% on 79 in the sensitivity run. The two-bar comparison reversed. No rate filter validated.
+- Median BB midpoint distance beyond NWE at entry was 2.17% long and 1.45% short historically, 2.09% and 2.26% in the journal. Opposite slopes at some point between entry and exit occurred in 199/430 historical longs and 231/619 shorts with intervening closes. Different question from divergence at first touch.
+
+### Evidence and next review
+
+In the Trading Indicators workspace, see [the MOMO chart](../analysis/live-trades/MOMO_2026-12-13_12-55-47_b4d47.png), [daily levels](../analysis/live-trades/MOMO_daily.csv), [matched exits](../analysis/live-trades/SID_exit_summary.csv), [fills](../analysis/live-trades/SID_exit_fills.csv), [SMA10 comparison](../analysis/live-trades/SID_SMA10_warning.csv), [pattern comparison](../analysis/live-trades/SID_trend_3_vs_5.csv), [journal](../analysis/live-trades/SID55_candles_NWE.csv), [long rates](../analysis/live-trades/SID_long_rate_summary.csv) and [short rates](../analysis/live-trades/SID_short_rate_summary.csv). Links resolve from the continuity mirror. From the canonical repo use ~/Trading Indicators/analysis/live-trades/. Scripts include exit_replay.py, sma10_warning.py, recheck_patterns.py, long_rates.py and short_rates.py. Journal reruns require the cached daily bars.
+
+Next check the chart's actual SMA10 colour expression and BB source. Test the narrower MOMO sequence of recovery to a line, adverse SMA10 recross while NWE remains unfavourable, then next-open action. Compare winners sacrificed as well as losses avoided. That combined condition has not been validated.
+
+
+### 13 Dec follow-up — MOMO combination tested
+
+The replay reproduced both lines reached by 27 Nov, adverse price/SMA10 recross on 30 Nov and 1 Dec open for the hypothetical MOMO long. MOMO is outside the historical sample. The colour mapping remains a proxy. For the strict test both lines must have been reached by completed wicks since entry before the recross session, in either order. NWE stays red from entry through the flip for longs, green for shorts. Exit at the following open only if RSI 50 or stop has not already triggered. Same matched trades and 0.26% costs as above.
+
+| Side | Early exits | Better / worse | Losses rescued / winners lost | Affected mean, baseline → early | All trades, baseline → early |
+|---|---:|---:|---:|---:|---:|
+| Long | 44 | 14 / 30 | 3 / 19 | +0.71% → −1.38% | +1.16% → +0.96% |
+| Short | 79 | 33 / 46 | 1 / 26 | −0.98% → −1.24% | −0.31% → −0.34% |
+
+The full-sample paired differences have wide 95% entry-month bootstrap intervals (long −0.50 to +0.04 percentage points, short −0.21 to +0.18). Standing stops also failed to improve the averages. Allowing either line cut long expectancy to +0.43% and changed shorts by only +0.015 points. Just eight of the 44 long triggers were still profitable at the warning close after assumed costs, like MOMO. Next-open exits improved two of those eight, averaging +0.89% versus +3.38% held. This subset is too small for a rule. Keep RSI 50 and protective stops. No mechanical override supported.
+
+See [paired results](../analysis/live-trades/SID_recovery_summary.csv), [triggered trades](../analysis/live-trades/SID_recovery_triggers.csv) and [replay](../analysis/live-trades/recovery_test.py). Filter stop=next_open, line=both and nwe=continuous for the strict test. Multiple scenarios reuse trades.
