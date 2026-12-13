@@ -1139,12 +1139,12 @@ trading-indicators `analysis/sid-mae-mfe/RESULTS.md` (3,399 trades). Asked by Da
 
 The chart shows a simulated 235-share long and a $4 stop. The 24 Nov 2026 signal closed at $4.22. Using a hypothetical 25 Nov open of $4.17, the NASDAQ daily bars give these alternatives. Percentages are gross, with no costs.
 
-| Completed session | Observation | Next open | Gross return |
-|---|---|---|---:|
-| 25 Nov | High $4.365 and close $4.36 cleared NWE $4.31881 | 27 Nov $4.45 | +6.71% |
-| 27 Nov | High $4.455 reached BB20 $4.37775, close $4.32 missed it | 30 Nov $4.30 | +3.12% |
-| 30 Nov | Close $4.23 slipped below SMA10 $4.23050 | 1 Dec $4.22 | +1.20% |
-| 3 Dec | Low $3.9401 breached $4 before RSI 50 | 4 Dec $4.01 if manual | −3.84% |
+| Completed session | Observation                                              | Next open             | Gross return |
+| ----------------- | -------------------------------------------------------- | --------------------- | -----------: |
+| 25 Nov            | High $4.365 and close $4.36 cleared NWE $4.31881         | 27 Nov $4.45          |       +6.71% |
+| 27 Nov            | High $4.455 reached BB20 $4.37775, close $4.32 missed it | 30 Nov $4.30          |       +3.12% |
+| 30 Nov            | Close $4.23 slipped below SMA10 $4.23050                 | 1 Dec $4.22           |       +1.20% |
+| 3 Dec             | Low $3.9401 breached $4 before RSI 50                    | 4 Dec $4.01 if manual |       −3.84% |
 
 A standing $4 stop instead implies −4.08%. These returns use the next-open assumption. The chart's actual simulated fill may differ. A close-only BB rule missed the exit. The NWE stayed red through the stop. The BB calculation here is SMA20 of close. Do not assume a separate Fib BB uses that basis.
 
@@ -1154,15 +1154,15 @@ A standing $4 stop instead implies −4.08%. These returns use the next-open ass
 
 Historical 42-symbol SID sample, Jan 2020–Jun 2026, weekly gate and earlier RSI 45–55 exclusion retained. Freeze the original signal set. Enter next open with original rounded stop. Exclude BLV long, MCD and TGT shorts opening through the stop. 456 longs and 675 shorts remain. No 20-bar time exit. Each discretionary override exits earlier only, otherwise RSI 50 or the protective stop applies. Primary replay delays even stop breaches to next open. A separate standing-stop run fills intraday or at the worse gap open. Costs assumed 0.26% round trip. Average net % per trade, not portfolio returns. Holding periods can overlap after removing the old time limit.
 
-| First qualifying event | Long avg | Short avg |
-|---|---:|---:|
-| RSI 50 or stop | +1.159% | −0.314% |
-| NWE touch | +0.157% | −0.410% |
-| BB20 midpoint touch | +0.457% | −0.289% |
-| Equal halves at the two lines | +0.307% | −0.350% |
-| Opposing directional candle strictly after NWE touch | +0.523% | −0.387% |
-| Adverse price cross of SMA10 | +0.149% | −0.242% |
-| Adverse flip of SMA10 slope | +0.780% | −0.365% |
+| First qualifying event                               | Long avg | Short avg |
+| ---------------------------------------------------- | -------: | --------: |
+| RSI 50 or stop                                       |  +1.159% |   −0.314% |
+| NWE touch                                            |  +0.157% |   −0.410% |
+| BB20 midpoint touch                                  |  +0.457% |   −0.289% |
+| Equal halves at the two lines                        |  +0.307% |   −0.350% |
+| Opposing directional candle strictly after NWE touch |  +0.523% |   −0.387% |
+| Adverse price cross of SMA10                         |  +0.149% |   −0.242% |
+| Adverse flip of SMA10 slope                          |  +0.780% |   −0.365% |
 
 Touch compares the completed wick with that day's final moving line. Requiring a close through NWE or BB yielded +0.40% or +0.86% long and −0.48% or −0.35% short. Standing stops reversed the small short BB advantage (−0.322% vs −0.301% baseline). Earlier target-fill and breakeven studies answer different questions. Do not transfer their returns to discretionary next-open exits.
 
@@ -1189,11 +1189,43 @@ Next check the chart's actual SMA10 colour expression and BB source. Test the na
 
 The replay reproduced both lines reached by 27 Nov, adverse price/SMA10 recross on 30 Nov and 1 Dec open for the hypothetical MOMO long. MOMO is outside the historical sample. The colour mapping remains a proxy. For the strict test both lines must have been reached by completed wicks since entry before the recross session, in either order. NWE stays red from entry through the flip for longs, green for shorts. Exit at the following open only if RSI 50 or stop has not already triggered. Same matched trades and 0.26% costs as above.
 
-| Side | Early exits | Better / worse | Losses rescued / winners lost | Affected mean, baseline → early | All trades, baseline → early |
-|---|---:|---:|---:|---:|---:|
-| Long | 44 | 14 / 30 | 3 / 19 | +0.71% → −1.38% | +1.16% → +0.96% |
-| Short | 79 | 33 / 46 | 1 / 26 | −0.98% → −1.24% | −0.31% → −0.34% |
+| Side  | Early exits | Better / worse | Losses rescued / winners lost | Affected mean, baseline → early | All trades, baseline → early |
+| ----- | ----------: | -------------: | ----------------------------: | ------------------------------: | ---------------------------: |
+| Long  |          44 |        14 / 30 |                        3 / 19 |                 +0.71% → −1.38% |              +1.16% → +0.96% |
+| Short |          79 |        33 / 46 |                        1 / 26 |                 −0.98% → −1.24% |              −0.31% → −0.34% |
 
 The full-sample paired differences have wide 95% entry-month bootstrap intervals (long −0.50 to +0.04 percentage points, short −0.21 to +0.18). Standing stops also failed to improve the averages. Allowing either line cut long expectancy to +0.43% and changed shorts by only +0.015 points. Just eight of the 44 long triggers were still profitable at the warning close after assumed costs, like MOMO. Next-open exits improved two of those eight, averaging +0.89% versus +3.38% held. This subset is too small for a rule. Keep RSI 50 and protective stops. No mechanical override supported.
 
 See [paired results](../analysis/live-trades/SID_recovery_summary.csv), [triggered trades](../analysis/live-trades/SID_recovery_triggers.csv) and [replay](../analysis/live-trades/recovery_test.py). Filter stop=next_open, line=both and nwe=continuous for the strict test. Multiple scenarios reuse trades.
+- **13 Dec 2026 — DI+/DI−/ADX at entry for all 58 STB trades (analysis/live-trades/SID_trades_DMI_at_entry_2026-12-13.csv).** TradingView script "DMI Lookup v1.0" (USER;9734e3d3cbc84b9a89fb145f868c0d90) reproduces ADX and DI for v4 Wilder Table v3.4 exactly (len 14, Wilder sums); verified against David's own notes (AMGN ADX 15.81, RGEN ~42, NTES ADX 22 / DI −16). Columns: DI+, DI−, gap, 3-bar gap change, DI control label in David's tag wording, ADX, ADX rising/falling, ADX band, and his existing tags. Disagreements with his STB tags: ADX band 18 of 55, DI control 3 of 29 (ANF, OZK Oct, ASST).
+
+
+### TradesViz numerical pilot — 13 December 2026
+
+David wants to minimise duplicate STB entry and export primarily for Claude or Codex. Tested on 10 existing closed Paper Trading trades matched by symbol, opening date and P&L. Nondefault template "SID numerical pilot" has three Number fields. SID prior DI gap and SID prior ADX are reconstructed from the completed daily session BEFORE STB opened_on, not live readings from the brief. SID STB ID is the join key. No automatic assignment. The pilot is an export test, not an outcome sample.
+
+Verified route: Trading Plans → Open Plan Analysis → Plan trades → Table Actions → Export to CSV. The dedicated table exposes answer columns where the general pivot search showed only plan names. The 109-column file matched all 30 values including signed decimals. DI gap <= −20 returned four rows, adding ADX >=30 yielded FDL and OZK. Clear filters before full export. Convert UTC timestamps to Brisbane for journal-date matching, not to infer execution times. IHF exit differs (6 Dec vs STB 5 Dec, both weekend). IHF, ETON, FSLY and TJX lacked TradesViz stop and R. No corrections made. See analysis/live-trades/TradesViz_SID_pilot_checked.csv and check_tradesviz_pilot.py. Keep notes private when sharing full CSV. API population, broker sync and bulk history migration untested.
+
+### 13 December 2026 — TradesViz export and scan matching
+
+Plan trades calculated squared DI gap correctly on all ten rows to four decimals. Pivot Mode exposed the numeric answers. Its 16 overlapping tag groups cannot be summed as unique trades. Use the flat export.
+
+In Trading Indicators/analysis/live-trades, run `python3 tradesviz_enrich.py SID_only.csv new_output.csv` on an SID-only TradesViz export using the pilot's Brisbane journal date convention. The script preserves available outcomes and pilot answers, skips duplicate keys and reads local SID scans from the following calendar day's brief after checking the daily quote date and symbol. No account writes. TradesViz_SID_enriched.csv reproduced all scan columns using only Symbol, Position and Open Timestamp. Nine matched the recorded entry session and direction. AAL lacked a unique bar. Duplicate test passed.
+
+TradesViz_brief_comparison.csv confirmed ten STB IDs independently by symbol, date and side. Prior-session scans covered five, four within 0.10 of reconstructed DI gap and ADX. Investigate IHF on 25 November (scan −11.12 / 19.09 versus rebuilt −15.832 / 28.3721). ASST and NTES crossed above −20 between prior and entry dates. Keep both dates separate. Entry-session closing readings may be unavailable at execution.
+
+SID55_scan_coverage.csv from tradesviz_brief_check.py covered 44/55 entry sessions (43 same-side signals, 39 within 0.10 on both measures) and 32/55 prior sessions (27 within tolerance). Coverage is specific to this archive search. No SID rule changes. No connected app or API key found or created. Any live integration should first verify read access limited to Paper Trading and reconcile IDs before considering writes.
+
+### 13 December 2026 — TradesViz read test completed
+
+Approved seven-day SID Paper Trading read test key created with core and extended reads only. TradesViz playground GET /accounts returned only Paper Trading. GET /trades returned 100 extended records. All ten pilot trades matched the plan CSV on symbol, side, opening and closing timestamps and net P&L (−33.51 total). AAL and OZK each appeared twice, so match by date and side too. IHF, ETON, FSLY and TJX had null R. No SID plan answers in extended trade fields. Keep the Plan trades CSV until separate plan retrieval is verified. Playground cleared, no local key saved or ongoing sync established. No journal edits.
+
+13 December 2026 follow-up. Three active keys share the pilot name. One is read-only through 20 December. Two include tag editing, image and tag reads and general journal access, expiring 20 December and 13 March respectively. Verify saved credential before relying on its scope. No permissions changed during this review.
+
+### 13 December 2026 — TradesViz access boundary
+
+David raised concerns about password manager access. Do not use 1Password or run tradesviz_read.py, which invokes its CLI. The earlier local account test returned only Paper Trading. The linked plan read returned HTTP 403, cause unresolved. Use the Plan trades CSV for verified SID answers. TradesViz documents hosted OAuth MCP at https://mcp.tradesviz.com/mcp with read_trade_plans. Proposed test is Paper Trading only with trades.read, no changes, general journal or offline refresh. No MCP connection established in this review. Existing API keys remain separate.
+
+### 13 December 2026 — Hosted TradesViz MCP verified
+
+Codex OAuth login requested trades.read only, without offline refresh. Enabled list_accounts, list_trades and read_trade_plans only. Account list returned Paper Trading alone. The hosted read_trade_plans call returned 10 linked SID numerical pilot records. All 30 named values (SID STB ID, SID prior DI gap and SID prior ADX) matched TradesViz_SID_enriched.csv exactly. See analysis/live-trades/tradesviz_mcp_check.py for the fixed pilot check (first 50 plans only). No journal writes, password manager or API keys used. Reauthorise through TradesViz if expired. No automatic sync. Separate API key revocation remains unverified.
