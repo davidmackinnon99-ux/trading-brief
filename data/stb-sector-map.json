@@ -202,6 +202,12 @@
   "industry_url": "https://swingtradebot.com/industries/24-insurance-diversified",
   "fetched": "2026-12-10"
  },
+ "AIZ": {
+  "sector": "Financial Services",
+  "industry": "Insurance - Property & Casualty",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
  "AJG": {
   "sector": "Financial Services",
   "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
@@ -264,6 +270,12 @@
   "industry": "Semiconductors",
   "industry_url": "https://swingtradebot.com/industries/31-semiconductors",
   "fetched": "2026-12-09"
+ },
+ "AMGN": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - General",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
  },
  "AMKR": {
   "sector": "Technology",
@@ -377,6 +389,12 @@
   "industry_url": "https://swingtradebot.com/industries/107-insurance-brokers",
   "fetched": "2026-12-11"
  },
+ "ASST": {
+  "sector": "Financial Services",
+  "industry": "Asset Management",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
  "ATEN": {
   "sector": "Technology",
   "sector_url": "https://swingtradebot.com/sectors/2-technology",
@@ -412,6 +430,18 @@
   "industry_url": "https://swingtradebot.com/industries/34-medical-devices",
   "fetched": "2026-12-12"
  },
+ "BA": {
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "BPOP": {
+  "sector": "Financial Services",
+  "industry": "Banks - Regional",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
  "CHTR": {
   "sector": "Communication Services",
   "sector_url": "https://swingtradebot.com/sectors/10-communication-services",
@@ -419,11 +449,221 @@
   "industry_url": "https://swingtradebot.com/industries/18-telecom-services",
   "fetched": "2026-12-06"
  },
+ "CNOB": {
+  "sector": "Financial Services",
+  "industry": "Banks - Regional",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "CYTK": {
+  "sector": "Healthcare",
+  "industry": "Biotechnology",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "DKNG": {
+  "sector": "Consumer Cyclical",
+  "industry": "Gambling",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "EMBJ": {
+  "sector": "Industrials",
+  "industry": "Aerospace & Defense",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "ETON": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - Specialty & Generic",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "F": {
+  "sector": "Consumer Cyclical",
+  "industry": "Auto Manufacturers",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "FSLY": {
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "HAE": {
+  "sector": "Healthcare",
+  "industry": "Medical Instruments & Supplies",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "HPE": {
+  "sector": "Technology",
+  "industry": "Communication Equipment",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "HPQ": {
+  "sector": "Technology",
+  "industry": "Computer Hardware",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "HROW": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - Specialty & Generic",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "INDI": {
+  "sector": "Technology",
+  "industry": "Semiconductor Equipment & Materials",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "INTU": {
+  "sector": "Technology",
+  "industry": "Software - Application",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "JKHY": {
+  "sector": "Technology",
+  "industry": "Information Technology Services",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "LH": {
+  "sector": "Healthcare",
+  "industry": "Diagnostics & Research",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "MIDD": {
+  "sector": "Industrials",
+  "industry": "Specialty Industrial Machinery",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "MMM": {
+  "sector": "Industrials",
+  "industry": "Conglomerates",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "MS": {
+  "sector": "Financial Services",
+  "industry": "Capital Markets",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "MSFT": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "NTES": {
+  "sector": "Communication Services",
+  "industry": "Electronic Gaming & Multimedia",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "OZK": {
+  "sector": "Financial Services",
+  "industry": "Banks - Regional",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "PAGS": {
+  "sector": "Technology",
+  "industry": "Software - Infrastructure",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "PCG": {
+  "sector": "Utilities",
+  "industry": "Utilities - Regulated Electric",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "PFE": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - General",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "RGEN": {
+  "sector": "Healthcare",
+  "industry": "Biotechnology",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "SBUX": {
+  "sector": "Consumer Cyclical",
+  "industry": "Restaurants",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "SIRI": {
+  "sector": "Communication Services",
+  "industry": "Entertainment",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "SUPN": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - Specialty & Generic",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "TARS": {
+  "sector": "Healthcare",
+  "industry": "Biotechnology",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "TGT": {
+  "sector": "Consumer Defensive",
+  "industry": "Discount Stores",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "TJX": {
+  "sector": "Consumer Cyclical",
+  "industry": "Apparel Retail",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "TTI": {
+  "sector": "Energy",
+  "industry": "Oil & Gas Equipment & Services",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
  "VRDN": {
   "sector": "Healthcare",
   "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
   "industry": "Biotechnology",
   "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
   "fetched": "2026-12-06"
+ },
+ "VTRS": {
+  "sector": "Healthcare",
+  "industry": "Drug Manufacturers - Specialty & Generic",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "XOM": {
+  "sector": "Energy",
+  "industry": "Oil & Gas Integrated",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
+ },
+ "YUM": {
+  "sector": "Consumer Cyclical",
+  "industry": "Restaurants",
+  "fetched": "2026-12-14",
+  "source": "STB trades export"
  }
 }

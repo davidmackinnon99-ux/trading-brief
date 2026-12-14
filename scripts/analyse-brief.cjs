@@ -369,10 +369,12 @@ function spyAlignedTag(etf, direction) {
   if (spy === -want && sec === -want) return 'Unsupported';
   return 'Neutral';
 }
+// 14 Dec 2026 (David): Sector Support / name / ETF now follow the STB sector first (as sectorEtfOf does);
+// the TradingView classification mis-filed e.g. BA as XLK, TTI as XLB, TGT as XLY. TV stays the fallback.
 function sectorSupportTag(bareSymbol, direction) {
-  const info = sectorMap[bareSymbol];
-  if (!info || !info.etf) return null;
-  return spyAlignedTag(info.etf, direction);
+  const etf = sectorEtfOf(bareSymbol);
+  if (!etf) return null;
+  return spyAlignedTag(etf, direction);
 }
 function sectorTagDisplay(bareSymbol, direction) {
   const tag = sectorSupportTag(bareSymbol, direction);
@@ -384,12 +386,14 @@ function sectorTagDisplay(bareSymbol, direction) {
 // name TradingView returned (already cached in sector-map.json for the ETF
 // lookup, just never surfaced in the table before).
 function sectorNameDisplay(bareSymbol) {
+  const s = stbInfo(bareSymbol); if (s && s.sector && s.sector !== 'n/a') return s.sector;
   const info = sectorMap[bareSymbol];
   return (info && info.sector) ? info.sector : 'n/a';
 }
 // David (22 Sep 2026): show which SPDR ETF the Sector Support verdict is actually
 // being derived from (e.g. Health Technology -> XLV), next to the sector name.
 function sectorEtfCodeDisplay(bareSymbol) {
+  const e = sectorEtfOf(bareSymbol); if (e) return e;
   const info = sectorMap[bareSymbol];
   return (info && info.etf) ? info.etf : 'n/a';
 }
