@@ -40,13 +40,13 @@ Bar Prediction Values, ATR%, RVOL, VD, Aroon, ADX, DI+/DI-, WRB, Range%, vs Open
 ## SID — OB/OS Bounce (Long + Short, Daily)
 
 **Layout:** XN1LuowU · Hint: `SID Trading Signals Pro`  
-**Indicator:** SID Trading Signals Pro v8.5.20 (entry + confluence; MACD-turn entry; weekly RSI gate on completed weeks), NOT v10.5.20 strategy
+**Indicator:** SID Trading Signals Pro v8.5.27 (entry + confluence; MACD-turn entry; weekly RSI hard filter), NOT v10.5.27 strategy · version history: `SID_VERSION_REGISTER.md`
 
 ### Hard filters (brief code)
 
 | Factor               | Rule                                                                                                                                                                                                        |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Entry signal         | `Long Entry Signal = 1` or `Short Entry Signal = 1` from v8.5.20 must be true                                                                                                                               |
+| Entry signal         | `Long Entry Signal = 1` or `Short Entry Signal = 1` from v8.5.27 must be true                                                                                                                               |
 | Weekly RSI direction | Built into indicator: longs need weekly RSI rising, shorts falling — THIS WEEK SO FAR vs the last completed week, computed from daily bars (v8.5.23 / v10.5.22, 11 Nov 2026; same value live and on reload) |
 | 10-bar rule          | Built into indicator — entry can only fire within 10 bars of initial OB/OS cross                                                                                                                            |
 | RSI 45–55 no-go      | David's execution rule: RSI 45–55 at the signal → Exclude today (`sid-triage.cjs` RSI_NO_GO, since 21 Nov 2026). Reason: too little left to RSI 50 to take a profit — not a weaker-result filter.           |

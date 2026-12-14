@@ -127,3 +127,8 @@ Claude Code ←→ MCP Server (stdio) ←→ CDP (localhost:9222) ←→ Trading
 ```
 
 Pine graphics path: `study._graphics._primitivesCollection.dwglines.get('lines').get(false)._primitivesDataById`
+
+## SID history — version-of-record rule (David, 14 Dec 2026)
+When analysing or backfilling past SID trades, signal status and indicator values come from the archived brief for that
+night (version of record), grouped by the rule set in `SID_VERSION_REGISTER.md`. Never present a re-run of the current
+indicator as what happened; label any re-run "current-rules re-run". Any SID rule change adds a register row the same day.

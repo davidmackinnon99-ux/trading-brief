@@ -1,9 +1,9 @@
 # SID Strategy — Project Continuity
 
 **Living doc — git is the version history (no more numbered copies).**
-**Last updated:** 13 December 2026
+**Last updated:** 14 December 2026
 **Supersedes:** SID_Project_Continuity_9 (29 Mar 2026) + the iCloud `v10` draft — both archive only.
-**Strategy:** SID Strategy v10.5.21 (backtest) · **Indicator:** SID Trading Signals Pro v8.5.22 (entry+confluence) — code in `~/Trading Indicators` repo, `current/` folder; what is on each chart is in that repo's `CHART_INVENTORY.md`
+**Strategy:** SID Strategy v10.5.27 (backtest) · **Indicator:** SID Trading Signals Pro v8.5.27 (entry+confluence) — live rules: section 0a; history: `SID_VERSION_REGISTER.md` — code in `~/Trading Indicators` repo, `current/` folder; what is on each chart is in that repo's `CHART_INVENTORY.md`
 
 ---
 
@@ -14,6 +14,31 @@
   controlled, autocommitted, never drifts from the code. Do not keep a separate canonical
   copy in iCloud / Google Docs (that is what caused the March→June drift).
 - LORP criteria: STRATEGIES.md + `confluence_check.py` + `LORP_optimization_log.md`.
+
+---
+
+## 0a. LIVE RULE SET — what generates SID signals today (keep current)
+**Rule:** this table is changed in the SAME commit as any change to SID entry, exit, filter, stop or Gap/ATR logic,
+and a row is added to `SID_VERSION_REGISTER.md` (history: which rules produced which past signals). Past trades are
+judged by the register + archived brief for that night, never by re-running today's code (David, 14 Dec 2026).
+**Live versions:** SID Trading Signals Pro **v8.5.27** · SID Strategy **v10.5.27** · in the brief since 24 Nov 2026.
+Criteria wording: `STRATEGIES.md`. Section 3 below is the v8.5.18 description, kept for history only.
+
+| Rule              | Live setting (v8.5.27 / v10.5.27)                                                                                                                                           | Since                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Setup             | RSI(14) crosses into OS ≤ 30 (long) / OB ≥ 70 (short) while flat                                                                                                            | original                                |
+| Window            | Entry must fire within 10 bars of that OS/OB entry                                                                                                                          | original                                |
+| Entry trigger     | RSI still below 50 (long) / above 50 (short)        , RSI turning with the trade, MACD line turning with the trade (1-bar slope). MACD crossover available as an input, OFF | 29 Sep 2026 (v8.5.18)                   |
+| Weekly RSI filter | Hard filter: weekly RSI this week so far vs last completed week must point with the trade                                                                                   | 12 Oct 2026; corrected 11 Nov (v8.5.23) |
+| Cooldown          | More than 2 bars since the last exit                                                                                                                                        | original                                |
+| Stop              | floor(setup lowest low) long / ceil(setup highest high) short, whole dollar; David may adjust                                                                               | original                                |
+| Exit              | RSI crosses 50 (long crossover / short crossunder)                                                                                                                          | original                                |
+| Time stop         | Exit after 20 trading days                                                                                                                                                  | date not recorded (pre-v8.5.27)         |
+| OS/OB re-entry    | Fresh cross back into OS (long) / OB (short) after entry = exit marker + alert; also resets the indicator's own setup tracking                                              | v8.5.27 (stutter exits removed v8.5.25) |
+| Gap/ATR           | Context only, never a gate: (signal close − raw setup low) ÷ ATR14 long, (raw setup high − close) ÷ ATR14 short; window = OS/OB entry candle to signal candle               | 22 Nov 2026 (v8.5.27)                   |
+| RSI 45–55 no-go   | David's execution rule: skip if RSI 45–55 at the signal (brief RSI_NO_GO)                                                                                                   | 21 Nov 2026                             |
+| Price floor       | Below $10 at the signal → dropped from the brief                                                                                                                            | 28 Nov 2026                             |
+| Sector support    | STB sector → SPDR ETF; brief verdict from SPY + sector ETF 3-session moves                                                                                                  | 14 Dec 2026 (STB first)                 |
 
 ---
 
@@ -147,7 +172,7 @@ histogram keeps converging post-entry.
 
 ---
 
-## 3. SID entry/exit logic — from indicator source v8.5.18 (authoritative; MACD-turn entry re-confirmed 29 Sep 2026, see 1g)
+## 3. SID entry/exit logic — HISTORICAL, v8.5.18 (current rules: section 0a; MACD-turn entry re-confirmed 29 Sep 2026, see 1g)
 - **Long entry:** OS touch (RSI ≤ 30) within last **10 bars** · RSI < 50 · RSI rising ·
   **MACD line rising** (`macd_slope_bars`=1; note: SID uses MACD-line *slope*, NOT MACD-vs-
   Signal like LORP) · valid SL · flat · >5 bars since last exit.
@@ -1323,3 +1348,5 @@ Paper Trading. Added SIRI, AEP, AMGN, HAE, ANF and TARS. Updated existing Octobe
 OZK 5305 review, 14 Dec 2026. Archived SID55_scan_coverage.csv confirms a 1 Oct US long signal on indicator v8.5.18 (no weekly gate). Cached daily OHLC shows 1 Oct high 46.425, 2 Oct high 47.205, 6 Oct low 44.19. Recorded 47.20 fits 2 Oct, 45 stop reachable 6 Oct. Execution date and exit reason remain unconfirmed. Current strategy 10.5.28 Pine v6 and indicator 8.5.27 default weekly gate blocks 1 Oct on this series, 6 Oct daily RSI falling rules out fresh long signal. Check exact chart marker/version before changing any records.
 
 OZK 5305 photo clarification (14 Dec). Blue up arrow 1 Oct 2026 reads 22 @ 46.89. Red down arrow 6 Oct reads 22 @ 45.00. The photo does not establish a new SID long signal on 6 Oct or the source of the arrows. Entry differs from STB and TradesViz 47.20 and is above cached 1 Oct high 46.425. Check original paper fill timestamp, price and chart session before editing. Keep October OZK provisional.
+- **14 Dec 2026 — Version-of-record safeguard (David: "make sure this NEVER happens again").** Cause: the backfill's signal status came from a v8.5.27 re-run, but trades were taken under different rules (MACD cross 25 Aug–28 Sep; no weekly filter before 12 Oct; stutter exits before v8.5.25). Fixes: (1) new `SID_VERSION_REGISTER.md` (repo root) — version, brief dates, entry trigger, weekly filter per period, built from the archived briefs; (2) rule added to repo `CLAUDE.md`: past SID trades are judged from the archived brief for that night, any current-code re-run must be labelled "current-rules re-run"; register row added the same day as any rule change; briefs never pruned (checked: no script deletes them); (3) backfill v3 (`SID_Claude_backfill_2026-12-14_v3.csv`, supersedes v2, values identical) adds "Rule set at entry" to every trade's notes. Crossover-rule trades are 8, not 6 as first stated: EMBJ (v8.5.16), GLD, TGT, HAE, XOP, MIDD, ANF, TARS (v8.5.17). Suggest a TradesViz "Rule set" field for new trades (ChatGPT to add if David agrees).
+- **14 Dec 2026 — Future (David):** once TradesViz trading rules are established, add a recommended GO / NO-GO per SID candidate to the brief. Prerequisites: rules validated on version-of-record data (register + archived briefs), Claude read access to TradesViz (custom connector https://mcp.tradesviz.com/mcp, read-only — David setting up).
