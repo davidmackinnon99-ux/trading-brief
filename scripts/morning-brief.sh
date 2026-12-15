@@ -310,6 +310,9 @@ if [ $BRIEF_EXIT -eq 0 ] && [ -s "$OUTFILE_LORP" ]; then
 
     # Auto-analyse: pass both JSON files to produce combined tables
     CSV_OUT="$BRIEFS_DIR/brief-$DATE-data.csv"
+    # 15 Dec 2026 (David): SID HHH research status per SID long signal (Yahoo daily bars) for the brief's HHH column.
+    OUTFILE_HHH="$BRIEFS_DIR/brief-$DATE-hhh.json"
+    /usr/bin/python3 "$TV_DIR/scripts/sid-hhh.py" compute "$OUTFILE_SID" "$OUTFILE_HHH" >> "$LOGFILE" 2>&1 || echo "[$(date)] SID HHH compute failed (non-fatal; column shows ?)" >> "$LOGFILE"
     echo "[$(date)] Generating tables..." >> "$LOGFILE"
     "$NODE" "$TV_DIR/scripts/analyse-brief.cjs" "$OUTFILE_LORP" "$OUTFILE_SID" "$OUTFILE_REGIME" "" "" "$OUTFILE_SECTORS" > "$TABLES_OUT" 2>> "$LOGFILE"
     # Rotation header — prepend the rich imported cloud report when available; otherwise use
@@ -323,6 +326,9 @@ if [ $BRIEF_EXIT -eq 0 ] && [ -s "$OUTFILE_LORP" ]; then
     # 7 Oct 2026: SID triage audit — fill outcome fields (RSI50 / BB mid / MFE / MAE) in past
     # brief-*-sid-audit.json files from the SID scans already saved. No extra TV scans.
     "$NODE" "$TV_DIR/scripts/sid-outcomes.cjs" "$BRIEFS_DIR" 2>> "$LOGFILE" || true
+    # 15 Dec 2026: HHH forward log (all eligible SID long signals, append-only) + derived outcomes. Research only.
+    /usr/bin/python3 "$TV_DIR/scripts/sid-hhh.py" log "$OUTFILE_SID" "$OUTFILE_HHH" "$BRIEFS_DIR/brief-$DATE-sid-audit.json" >> "$LOGFILE" 2>&1 || echo "[$(date)] SID HHH log failed (non-fatal)" >> "$LOGFILE"
+    /usr/bin/python3 "$TV_DIR/scripts/sid-hhh.py" outcomes >> "$LOGFILE" 2>&1 || echo "[$(date)] SID HHH outcomes failed (non-fatal)" >> "$LOGFILE"
     # ── LORP open-trade monitor removed 27 Aug 2026 (David) — open_trades.csv was a
     # manually-maintained file nobody was updating (AJG entry dated 6/7/2026, ~3 months
     # stale; YUM/AMGN dated 10/7/2026, a future date). David monitors positions directly

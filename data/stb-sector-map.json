@@ -430,11 +430,46 @@
   "industry_url": "https://swingtradebot.com/industries/34-medical-devices",
   "fetched": "2026-12-12"
  },
+ "AZN": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Drug Manufacturers - General",
+  "industry_url": "https://swingtradebot.com/industries/364-drug-manufacturers-general",
+  "fetched": "2026-12-15"
+ },
+ "B": {
+  "sector": "Basic Materials",
+  "sector_url": "https://swingtradebot.com/sectors/8-basic-materials",
+  "industry": "Gold",
+  "industry_url": "https://swingtradebot.com/industries/134-gold",
+  "fetched": "2026-12-15"
+ },
  "BA": {
   "sector": "Industrials",
   "industry": "Aerospace & Defense",
   "fetched": "2026-12-14",
   "source": "STB trades export"
+ },
+ "BAC": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Banks - Diversified",
+  "industry_url": "https://swingtradebot.com/industries/367-banks-diversified",
+  "fetched": "2026-12-15"
+ },
+ "BAH": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Consulting Services",
+  "industry_url": "https://swingtradebot.com/industries/312-consulting-services",
+  "fetched": "2026-12-15"
+ },
+ "BATRK": {
+  "sector": "Communication Services",
+  "sector_url": "https://swingtradebot.com/sectors/10-communication-services",
+  "industry": "Entertainment",
+  "industry_url": "https://swingtradebot.com/industries/163-entertainment",
+  "fetched": "2026-12-15"
  },
  "BPOP": {
   "sector": "Financial Services",

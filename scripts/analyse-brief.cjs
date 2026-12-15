@@ -3136,12 +3136,16 @@ if (!VERBOSE) {
         const b = Math.abs(c - tr.open) / atr;
         return b.toFixed(2) + (tThr.short_body_atr_q75 != null && b >= tThr.short_body_atr_q75 ? ' ▲' : '');
       };
-      mdTable(['Ticker', 'MACD', 'ADX', 'RVOL', 'Gap/ATR', 'Body', 'History', 'Caution'],
+      // 15 Dec 2026 (David, spec analysis/SID_HHH_2026-12-15/Claude_HHH_requirement.md): HHH RESEARCH column, longs only.
+      // Reads brief-DATE-hhh.json written by scripts/sid-hhh.py. Display only — never changes status, order or sizing.
+      const hhhRes = (() => { try { return JSON.parse(fs.readFileSync(String(sidBriefFile).replace(/-sid\.json$/, '-hhh.json'), 'utf8')).results || {}; } catch (_) { return null; } })();
+      const hhhCell = t => t.dir !== 'long' ? '' : (() => { const h = hhhRes && hhhRes[T.bare(t.sym)]; return !h || h.status === 'unknown' ? '?' : h.status === 'pass' ? '✓' : '–'; })();
+      mdTable(['Ticker', 'MACD', 'ADX', 'RVOL', 'Gap/ATR', 'Body', 'History', 'HHH', 'Caution'],
         primary.map(t => {
           const r = rowOf.get(t.sym);
           return [T.bare(t.sym), short(t.cells.macd),
             t.cells.adx.replace('rising', '↑').replace('falling', '↓').replace('flat', '→'), t.cells.rvol.replace(/\*/g, '⭐'),
-            gatrCell(t, r.gatrRatio), bodyCell(t), historyCell(tHist, T.bare(t.sym), t.dir), warningCell(t)];
+            gatrCell(t, r.gatrRatio), bodyCell(t), historyCell(tHist, T.bare(t.sym), t.dir), hhhCell(t), warningCell(t)];
         }), new Set([3, 4, 5]));
       console.log('\n**Section 2 Keys:**\n');
       console.log([
@@ -3150,6 +3154,7 @@ if (!VERBOSE) {
         '• Body = short signal-candle body in ATR, ▲ = top quartile (favourable short context; no threshold rule)',
         '• History = this ticker’s corrected-engine SID record in this direction (wins/trades, win rate, PF); Unrated below 10 trades; n/a = not in the research archive; descriptive only, never a gate',
         '• Cautions are separate flags, not a score. ✓ ADX falling = short entered with ADX down > 0.5 over ~3 bars (supportive, not a gate).',
+        '• HHH (longs, RESEARCH ONLY — forward test, not a rule): ✓ = ADX ≥ 25 and sellers lead by ≥ 15 DI and NWE centre falling ≥ 0.50%/bar · – = measured, not all three · ? = inputs incomplete. Independent check was not significant; does not change status or size.',
       ].join('\n'));
       printSidCallouts();   // layout v2: validated-caution call-outs sit with section 2
       console.log('\n**3. Price, sector & event context**\n');

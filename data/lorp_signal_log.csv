@@ -116,3 +116,4 @@ brief_date,symbol,price,native_label,entry_type,structure,pattern,sd_ago,extende
 2026-12-10,HAS,120.20,,Trend ↗,TREND,none,,0,0.07,1.79,28.79,1.27,LORP
 2026-12-11,PHO,75.30,,Trend ↗,OTHER,none,,0,-0.28,1.50,24.95,2.74,LORP
 2026-12-11,VRSK,211.29,,Trend ↗,PB,Inverted Hammer,,0,0.16,0.95,22.72,1.74,LORP
+2026-12-15,MCD,287.52,,Trend ↗,PB,🟢 Bullish Kicker; Hammer,,0,-0.29,1.12,28.94,1.14,BTW
