@@ -54,7 +54,7 @@ function logShorts(triaged, briefFile, opts = {}) {
     const ok = isNum(a.diPlus) && isNum(a.diMinus);
     const lead = ok ? a.diPlus - a.diMinus : null;
     out.push([session, symbol, listing, 'short', version, ok ? a.diPlus : '', ok ? a.diMinus : '',
-      ok ? lead : '', label(lead), ok ? 'ok' : 'missing_di', briefFile ? path.basename(briefFile) : '', now]);
+      ok ? +lead.toFixed(6) : '', label(lead), ok ? 'ok' : 'missing_di', briefFile ? path.basename(briefFile) : '', now]);
   }
   if (!out.length) return 0;
   fs.mkdirSync(path.dirname(file), { recursive: true });

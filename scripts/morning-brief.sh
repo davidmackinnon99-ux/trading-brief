@@ -317,6 +317,8 @@ if [ $BRIEF_EXIT -eq 0 ] && [ -s "$OUTFILE_LORP" ]; then
     /usr/bin/python3 "$TV_DIR/scripts/macro-events.py" "$BRIEFS_DIR/brief-$DATE-macro.json" "$DATE" >> "$LOGFILE" 2>&1 || true
     OUTFILE_HHH="$BRIEFS_DIR/brief-$DATE-hhh.json"
     /usr/bin/python3 "$TV_DIR/scripts/sid-hhh.py" compute "$OUTFILE_SID" "$OUTFILE_HHH" >> "$LOGFILE" 2>&1 || echo "[$(date)] SID HHH compute failed (non-fatal; column shows ?)" >> "$LOGFILE"
+    # 17 Dec 2026 A18 B2: BB mid / NWE centre reference levels for every SID signal (display only).
+    /usr/bin/python3 "$TV_DIR/scripts/sid-levels.py" "$OUTFILE_SID" "$BRIEFS_DIR/brief-$DATE-levels.json" >> "$LOGFILE" 2>&1 || echo "[$(date)] SID levels failed (non-fatal; section 4 shows n/a)" >> "$LOGFILE"
     echo "[$(date)] Generating tables..." >> "$LOGFILE"
     "$NODE" "$TV_DIR/scripts/analyse-brief.cjs" "$OUTFILE_LORP" "$OUTFILE_SID" "$OUTFILE_REGIME" "" "" "$OUTFILE_SECTORS" > "$TABLES_OUT" 2>> "$LOGFILE"
     # Rotation header — prepend the rich imported cloud report when available; otherwise use

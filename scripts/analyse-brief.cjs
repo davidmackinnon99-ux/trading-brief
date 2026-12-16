@@ -3053,7 +3053,10 @@ if (!VERBOSE) {
         }
       }
       console.log(`\n**Review now + Conditional (${primary.length}) — open these charts first:**\n`);
-      console.log('**1. Structural priority**\n');
+      // 17 Dec 2026 A18 B1 (David approved): execution facts first — listing, currency, completed signal session, price,
+      // RSI, status, ADX/DI (existing presentation kept, B3 not approved) and cautions. Path, room and RSI-50 reach
+      // moved to section 4 as untested detail. Row order and statuses unchanged.
+      console.log('**1. Execution facts**\n');
       const warningCell = t => (t.warnings || []).map(w => ({
         SHORT_DI_RUNOVER: 'Buyer DI≥20 (more stops)',
         LONG_UNUSUAL_STRETCH: `Unusual stretch P${Math.round(t.stretchPctl ?? 0)}`,
@@ -3072,7 +3075,7 @@ if (!VERBOSE) {
         if (t.halfSize) out.push(`½ SIZE (ATR% ${t.atrPct.toFixed(1)})`);  // 8 Dec 2026 rule
         // 16 Dec 2026 (CAE): primary listing abroad — trade the US listing in USD (stop and size are USD).
         try { const dl = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'dual-listing.json'), 'utf8'))[T.bare(t.sym)];
-              if (dl && dl.status === 'dual') out.push(`Dual-listed: primary ${dl.primary} (${dl.currency}) — trade the US listing in USD`); } catch (_) {}
+              if (dl && dl.status === 'dual') out.push(`Dual-listed: primary ${dl.primary} (${dl.currency}) — figures here are the US listing in USD`); } catch (_) {}
         return out;
       }
       // 30 Nov 2026 (David): shorts entered with ADX falling over ~3 bars (< −0.5) — corrected engine 63% vs 49% WR,
@@ -3119,26 +3122,26 @@ if (!VERBOSE) {
       // reach % / median bars (sid-triage rsi50Reach, analysis/sid-rsi50-timing). ⚠️ beyond 2 ATR.
       const midCell = t => t.mid ? `${t.mid.roomAtr.toFixed(1)}${t.mid.warn ? ' ⚠️' : ''}` : 'n/a';
       const reachCell = t => t.mid ? `${t.mid.reach}% · ${t.mid.med}b` : 'n/a';
-      mdTable(['Ticker', 'Side', 'ADX', 'RSI', 'Status', 'To BB mid', 'RSI 50 reach', 'DI', 'Price', 'Path', 'In the way', 'Room to it'],
+      const dualOf = sym => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'dual-listing.json'), 'utf8'))[T.bare(sym)] || null; } catch (_) { return null; } };
+      const listingCell = t => { const ex = String(t.sym).includes(':') ? String(t.sym).split(':')[0] : 'US'; const dl = dualOf(t.sym);
+        return `${ex} · USD${dl && dl.status === 'dual' ? ` (also ${dl.primary} ${dl.currency})` : ''}`; };
+      mdTable(['Ticker', 'Listing', 'Session', 'Side', 'Price', 'RSI', 'Status', 'ADX', 'DI', 'Cautions'],
         primary.map(t => {
           const r = rowOf.get(t.sym);
-          // 13 Nov 2026 (David): section 1 stays structural, but flag ⚠️ when section 2 carries a
-          // caution (short buyer DI ≥ 20, Gap/ATR long ≥ 3.0 / short > 3.0, long unusual stretch) so it's visible on the first pass.
           const gW = r.gatrRatio != null && (t.dir === 'long' ? r.gatrRatio >= 3.0 : r.gatrRatio > 3.0);
           const s2Warn = (t.warnings || []).length > 0 || gW;
           const rsi = r.triageRaw && r.triageRaw.rsi != null ? Number(r.triageRaw.rsi).toFixed(1) : '-';
           const adx = t.cells && t.cells.adx ? t.cells.adx.replace('rising', '↑').replace('falling', '↓').replace('flat', '→') : 'n/a';
-          return [T.bare(t.sym), t.dir === 'long' ? 'Long' : 'Short', adx, rsi, t.status + (s2Warn ? ' ⚠️' : ''), midCell(t), reachCell(t), diCell(t), fmt(r.triageRaw.close ?? r.price), t.path,
-            t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '—',
-            t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '—'];
-        }), new Set([3, 5, 6, 8, 11]));
+          return [T.bare(t.sym), listingCell(t), t._barDate || 'n/a', t.dir === 'long' ? 'Long' : 'Short', fmt(r.triageRaw.close ?? r.price), rsi,
+            t.status + (s2Warn ? ' ⚠️' : ''), adx, diCell(t), warningCell(t)];
+        }), new Set([4, 5]));
       console.log('\n**Section 1 Keys:**\n');
       console.log([
-        '• ⚠️ on Status = structure OK but section 2 has a caution (Gap/ATR long ≥ 3.0 / short > 3.0, short buyer DI ≥ 20 or long unusual stretch)',
+        '• Listing = exchange · currency of the data used (US listings, USD); "also" = the company has a primary listing abroad — check which listing you trade · Session = completed US signal session; execution is next candle',
+        '• ⚠️ on Status = section 2 has a caution (Gap/ATR long ≥ 3.0 / short > 3.0, short buyer DI ≥ 20 or long unusual stretch) · Cautions = separate flags, not a score',
         '• Far below SMA50 P = how far below the SMA50 vs this stock’s own last 500 bars (SID Stretch v1.5 table; ≥ P90 flagged, longs only) — more stop-outs, average not worse',
         '• Unusual stretch P = how far below the BB mid vs this stock’s own last 500 bars (SID Stretch v1.0; ≥ P80 flagged, longs only; a caution only when SPY > 200-day or VIX < 20, otherwise ℹ️ info)',
-        '• To BB mid = ATR from the close to the BB mid (the RSI-50 proxy) in the trade direction · ⚠️ beyond 2 ATR · RSI 50 reach = how often SID trades this far away reached RSI 50 within 20 bars, and the median bars (3,399 corrected-engine trades; pooled guide, not a forecast)',
-        '• In the way = nearest SMA50 / SMA200 / CAP zone between price and the BB mid (the target); — = clear to the mid · levels beyond the mid are not hurdles · Room to it = ATR · context only, not a SID veto (barrier tests: MAs hold price no better than a random line)',
+        '• Path, room and RSI 50 reach are in section 4 (untested detail)',
         '• Hist% = (MACD − signal) / price × 100; conv/exp and fast/slow describe MACD Histogram behaviour, not the validated MACD-line speed measure',
         '• DI = gap DI+ − DI− (− sellers lead, + buyers lead) · (%) = 3-bar change in the size of the gap: − narrowing (the leader losing ground), + widening · flip = leader changed in the last 3 bars · ℹ️ long gap ≤ −20 (rough ride) · ⚠️ short gap ≥ +20 (more stops) — matches the ADX/DI Table v3.4 on the chart',
       ].join('\n') + '\n');
@@ -3159,12 +3162,14 @@ if (!VERBOSE) {
       // Reads brief-DATE-hhh.json written by scripts/sid-hhh.py. Display only — never changes status, order or sizing.
       const hhhRes = (() => { try { return JSON.parse(fs.readFileSync(String(sidBriefFile).replace(/-sid\.json$/, '-hhh.json'), 'utf8')).results || {}; } catch (_) { return null; } })();
       const hhhCell = t => t.dir !== 'long' ? '' : (() => { const h = hhhRes && hhhRes[T.bare(t.sym)]; return !h || h.status === 'unknown' ? '?' : h.status === 'pass' ? '✓' : '–'; })();
-      mdTable(['Ticker', 'MACD', 'ADX', 'RVOL', 'Gap/ATR', 'Body', 'History', 'HHH', 'Caution'],
+      // 17 Dec 2026 A18 B4 (David approved): HHH column hidden — HHH and short-DI research logging continue in the background.
+      void hhhCell;
+      mdTable(['Ticker', 'MACD', 'ADX', 'RVOL', 'Gap/ATR', 'Body', 'History', 'Caution'],
         primary.map(t => {
           const r = rowOf.get(t.sym);
           return [T.bare(t.sym), short(t.cells.macd),
             t.cells.adx.replace('rising', '↑').replace('falling', '↓').replace('flat', '→'), t.cells.rvol.replace(/\*/g, '⭐'),
-            gatrCell(t, r.gatrRatio), bodyCell(t), historyCell(tHist, T.bare(t.sym), t.dir), hhhCell(t), warningCell(t)];
+            gatrCell(t, r.gatrRatio), bodyCell(t), historyCell(tHist, T.bare(t.sym), t.dir), warningCell(t)];
         }), new Set([3, 4, 5]));
       console.log('\n**Section 2 Keys:**\n');
       console.log([
@@ -3173,7 +3178,7 @@ if (!VERBOSE) {
         '• Body = short signal-candle body in ATR, ▲ = top quartile (favourable short context; no threshold rule)',
         '• History = this ticker’s corrected-engine SID record in this direction (wins/trades, win rate, PF); Unrated below 10 trades; n/a = not in the research archive; descriptive only, never a gate',
         '• Cautions are separate flags, not a score. ✓ ADX falling = short entered with ADX down > 0.5 over ~3 bars (supportive, not a gate).',
-        '• HHH (longs, RESEARCH ONLY — forward test, not a rule): ✓ = ADX ≥ 25 and sellers lead by ≥ 15 DI and NWE centre falling ≥ 0.50%/bar · – = measured, not all three · ? = inputs incomplete. Independent check was not significant; does not change status or size.',
+        '• Research logged in the background, not shown: HHH (longs) and short DI buyer-lead bands — no effect on status, order or size.',
       ].join('\n'));
       printSidCallouts();   // layout v2: validated-caution call-outs sit with section 2
       console.log('\n**3. Price, sector & event context**\n');
@@ -3192,6 +3197,27 @@ if (!VERBOSE) {
       console.log('\n**Section 3 Keys:**\n');
       console.log(`• Sector / Industry = STB (swingtradebot) definitions; TradingView sector / SPDR ETF where STB has none · Sector 5D = the sector ETF's status in the sector rotation report${SECTOR_ROT ? ` (${SECTOR_ROT.date})` : ''} with its 5-day strength vs SPY (RS, % points) — display only, 5-day rotation showed no reliable SID effect`);
       console.log('• Industry vs SPY = the industry ETF ÷ SPY line (sector ETF if no industry match): Leading ↑ above its 50-day and rising · Weakening ↘ above, falling · Lagging ↓ below, falling · Improving ↗ below, rising. Longs: ✓ Leading/Weakening (68–69% WR), ⚠️ Lagging (58%, more stops) — caution, not a veto. Shorts: context only (no reliable effect). Replaces the 3-day Sector Support, which was backwards for longs · Src A = TV alert, S = scan\n');
+
+      // 17 Dec 2026 A18 B1/B2 (David approved): path and room as secondary, untested detail. BB midpoint is the principal
+      // reference; NWE centreline alongside (sid-levels.py → brief-DATE-levels.json). Exits stay RSI 50 / stop.
+      console.log('**4. Path & reference levels (untested detail)**\n');
+      const lv = (() => { try { return JSON.parse(fs.readFileSync(String(sidBriefFile).replace(/-sid\.json$/, '-levels.json'), 'utf8')).results || {}; } catch (_) { return {}; } })();
+      const lvCell = (price, atr) => price == null ? 'n/a' : `${price.toFixed(2)} · ${atr == null ? 'n/a' : (atr <= 0 ? 'already beyond' : atr.toFixed(1) + ' ATR')}`;
+      mdTable(['Ticker', 'BB mid (principal)', 'NWE centre', 'RSI 50 reach', 'Path', 'In the way', 'Room to it'],
+        primary.map(t => {
+          const L = lv[T.bare(t.sym)] || {};
+          const bbTxt = L.bb_mid != null ? lvCell(L.bb_mid, L.bb_mid_atr) : (t.mid ? `${t.mid.roomAtr.toFixed(1)} ATR` : 'n/a');
+          const nweTxt = L.nwe_centre != null ? `${lvCell(L.nwe_centre, L.nwe_atr)} · ${L.nwe_dir}` : (L.reason ? `n/a (${L.reason})` : 'n/a');
+          return [T.bare(t.sym), bbTxt + (t.mid && t.mid.warn ? ' ⚠️' : ''), nweTxt, reachCell(t), t.path,
+            t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '—', t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '—'];
+        }), new Set([3, 6]));
+      console.log('\n**Section 4 Keys:**\n');
+      console.log([
+        '• Untested detail — not a forecast, not a ranking input. BB mid (SMA20) is the principal price reference; NWE centre shown alongside. Each: price at the signal close · ATR distance in the trade direction (already beyond = level is behind price) · ⚠️ BB mid beyond 2 ATR',
+        '• Testing (R03): exiting at the first BB/NWE touch cost longs 0.17 / 0.26 ATR versus RSI 50 and showed no clear gain for shorts — reference only; exits stay RSI 50 / stop',
+        '• RSI 50 reach = how often SID trades this far from the BB mid reached RSI 50 within 20 bars, and the median bars (3,399 corrected-engine trades; pooled guide)',
+        '• In the way = nearest SMA50 / SMA200 / CAP zone between price and the BB mid; — = clear · Room to it = ATR · context only (barrier tests: MAs hold price no better than a random line)',
+      ].join('\n') + '\n');
 
       // Validated cautions (unchanged logic) — shown for the reviewed rows only.
       function printSidCallouts() {

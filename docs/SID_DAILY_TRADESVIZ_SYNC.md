@@ -11,8 +11,14 @@ Preserve all SID entry, sizing and exit rules. Everything produced is observatio
    (US signal date = session before the first fill; David records AU dates, allow ±1 day).
    Strategy: SID if `read_trade_plans` (trade_ref) shows the "SID Trade Plan", else LORP/other per David's tags.
 3. Write `~/Trading Indicators/data/open_trades.csv` with header
-   `symbol,entry_date,exchange,strategy,direction,entry,stop,shares,currency,target,tz_trade_ref`
-   (entry in the trade's native currency; currency ≠ USD is flagged by the brief — see the CAE note).
+   `symbol,entry_date,exchange,strategy,direction,entry,stop,shares,currency,target,tz_trade_ref,stop_source,target_source,account`
+   - `exchange` and `currency` = the TRADED listing and its currency (e.g. CAE → `TSX`, `CAD`), from the executions'
+     `native_currency` and the journal symbol — never the US listing for a foreign fill (A01/A02, 17 Dec 2026).
+   - `stop_source` / `target_source` = `journal` (read from TradesViz) or `model` (sid-stop.py estimate); blank if unknown.
+   - **Confirmed values win (A01):** first read `~/Trading Indicators/data/open_trades_confirmed.csv`. For any trade listed
+     there (match `tz_trade_ref`, else symbol + direction), copy its exchange, currency, entry, shares, stop, target and
+     their sources unchanged. Never replace a confirmed value with a model estimate. If the journal disagrees, keep the
+     confirmed value and report the difference to David. The brief also applies this file, so a stale sync cannot override it.
    Keep a dated copy under `~/Trading Indicators/data/trades/open_trades_YYYY-MM-DD.csv`.
 
 ## B. SID Trade Plan values for new SID trades (item 5)
