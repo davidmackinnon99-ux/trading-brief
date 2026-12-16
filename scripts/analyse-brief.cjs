@@ -1135,6 +1135,7 @@ const sidResults = sidBrief ? sidBrief.symbols_scanned.filter(s => !EXCLUDED_TIC
 //     (same endpoint the sector lookup already uses; not a chart scan)
 // Writes brief-YYYY-MM-DD-sid-audit.json next to the SID scan (spec §8).
 const sidTriageLib = require('./sid-triage.cjs');
+const sidDiForwardLog = require('./sid-di-forward-log.cjs'); // A16 research-only DI log (16 Dec 2026)
 
 function etDateOf(epochSec) {
   if (epochSec == null) return null;
@@ -1390,6 +1391,8 @@ function buildSidTriage(fired) {
     return t;
   });
   const sorted = T.sortTriaged(triaged);
+  // A16 (David, 16 Dec 2026): log every SID short's DI buyer lead for forward research. Logging only — never affects the brief.
+  try { const n = sidDiForwardLog.logShorts(triaged, sidBriefFile); if (n) process.stderr.write(`[A16] logged ${n} SID short(s) to data/sid_di_forward_log.csv\n`); } catch (e) { process.stderr.write(`[A16] log failed: ${e.message}\n`); }
 
   // ── Audit record (spec §8) ──
   try {
