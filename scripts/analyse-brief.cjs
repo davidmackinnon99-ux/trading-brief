@@ -3027,6 +3027,19 @@ if (!VERBOSE) {
         const ddTxt = m.spyDd != null ? `SPY ${(m.spyDd * 100).toFixed(1)}% below 52-wk high` : 'SPY drawdown n/a';
         const reg = m.stress ? 'STRESS' : m.calmRegime ? 'calm' : 'middle';
         console.log(`**SID regime:** ${reg} (${ddTxt}; stress = VIX ≥ 30 or ≥ 10% drawdown)${m.stress ? ' — long losses run about twice as large in stress; size for it, and treat several open longs as one market bet' : ''}`);
+        // 16 Dec 2026 (David): macro events in the next 3 US sessions (scripts/macro-events.py). CONTEXT ONLY — tested 16 Dec:
+        // SID trades with FOMC / CPI / Jobs in the first 3 sessions did worse in 2 of 3 samples (shorts over FOMC worse in both).
+        try {
+          const mac = JSON.parse(fs.readFileSync(String(sidBriefFile).replace(/-sid\.json$/, '-macro.json'), 'utf8'));
+          if (mac.error) console.log('**Macro events (next 3 sessions):** n/a (calendar unavailable)');
+          else {
+            const list = (mac.events || []).map(e => `${e.weekday} ${e.title}${e.tested ? ' ⚑' : ''}`).join(' · ') || 'none high-impact';
+            const tested = (mac.tested_in_window || []).length
+              ? ` — ⚑ ${mac.tested_in_window.join('/')} ahead: SID entries before these did worse in testing; consider half size or waiting a day${mac.tested_in_window.includes('FOMC') ? ' (shorts especially)' : ''}`
+              : '';
+            console.log(`**Macro events (next 3 sessions, US):** ${list}${tested}`);
+          }
+        } catch (_) { /* no macro file — print nothing */ }
         if (m.stress) {
           const ex = stressLongExposure();
           if (!ex.configured) console.log('**Open long risk (stress monitor):** not available — add direction, entry, stop, shares columns to trading-indicators data/open_trades.csv');
@@ -3054,6 +3067,9 @@ if (!VERBOSE) {
         if (t.dir !== 'long' && sidMarket && sidMarket.stress === false) out.push('Non-stress short');
         if (adxFallingShort(t)) out.push('✓ ADX falling');
         if (t.halfSize) out.push(`½ SIZE (ATR% ${t.atrPct.toFixed(1)})`);  // 8 Dec 2026 rule
+        // 16 Dec 2026 (CAE): primary listing abroad — trade the US listing in USD (stop and size are USD).
+        try { const dl = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'dual-listing.json'), 'utf8'))[T.bare(t.sym)];
+              if (dl && dl.status === 'dual') out.push(`Dual-listed: primary ${dl.primary} (${dl.currency}) — trade the US listing in USD`); } catch (_) {}
         return out;
       }
       // 30 Nov 2026 (David): shorts entered with ADX falling over ~3 bars (< −0.5) — corrected engine 63% vs 49% WR,

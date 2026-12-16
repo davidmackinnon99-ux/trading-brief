@@ -113,9 +113,15 @@ def yahoo_bars(ticker, rng='2y'):
             v = subprocess.run(['curl', '--max-time', '25', '-fsS', '-A', 'Mozilla/5.0', url], capture_output=True, check=True)
             r = json.loads(v.stdout)['chart']['result'][0]
             if r['meta'].get('currency') != 'USD': break
-            q = r['indicators']['quote'][0]; bars = []
+            q = r['indicators']['quote'][0]; bars = []; m = r['meta']; n = len(r['timestamp'])
             for i, t in enumerate(r['timestamp']):
                 o, h, l, c = q['open'][i], q['high'][i], q['low'][i], q['close'][i]
+                # 16 Dec 2026: Yahoo often leaves the just-closed session's bar empty for hours after the close.
+                # Fill it from meta (regular-session price / day high / day low) when meta is for that same session.
+                if i == n - 1 and c is None and m.get('regularMarketTime') and \
+                        us_date(m['regularMarketTime']) == (datetime.datetime.utcfromtimestamp(t) + datetime.timedelta(hours=-5)).date().isoformat():
+                    c, h, l = m.get('regularMarketPrice'), m.get('regularMarketDayHigh'), m.get('regularMarketDayLow')
+                    o = o if o is not None else c
                 if None in (o, h, l, c): continue
                 d = (datetime.datetime.utcfromtimestamp(t) + datetime.timedelta(hours=-5)).date().isoformat()
                 bars.append((d, o, h, l, c))
@@ -189,7 +195,17 @@ def cmd_log(sid_path, hhh_path, audit_path):
         for rec in audit.get('records', []):
             if rec.get('direction') != 'long' or (rec.get('signal') or {}).get('long_entry') != 1: continue
             tk = rec['symbol'].split(':')[-1]; h = hhh.get(tk)
-            if not h: continue
+            if not h:
+                # 16 Dec 2026: long signal present in the brief but not in the SID scan (e.g. alert-only) — evaluate it here
+                # so the forward log keeps every eligible long. Stop derived from Gap/ATR x ATR (flagged).
+                raw = rec.get('raw') or {}
+                close, atr, g = raw.get('close'), raw.get('atr'), raw.get('gatr')
+                sig = dict(ticker=tk, session=rec.get('bar_date'), tv_close=close)
+                h = evaluate(sig)
+                h.update(listing=rec['symbol'], version='not in SID scan (%s)' % (raw.get('source') or 'alert'), session=rec.get('bar_date'),
+                         tv_adx=raw.get('adx'), tv_di_plus=raw.get('diPlus'), tv_di_minus=raw.get('diMinus'),
+                         setup_stop=(math.floor(close - g * atr) if None not in (close, atr, g) else None))
+                h['reason'] = ((h.get('reason') or '') + '; stop derived from Gap/ATR').strip('; ')
             key = (h['listing'], h['session'], 'long', h['version'])
             if key in have: continue
             raw = rec.get('raw') or {}

@@ -1,0 +1,185 @@
+{
+ "ATEN": {
+  "status": "us",
+  "isin": "US0021211018",
+  "others": [],
+  "checked": "2026-12-16"
+ },
+ "BAH": {
+  "status": "us",
+  "isin": "US0995021062",
+  "others": [
+   "BIVA:BAH (MXN)",
+   "BMV:BAH (MXN)",
+   "BX:BAH (CHF)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "CAE": {
+  "status": "dual",
+  "isin": "CA1247651088",
+  "primary": "TSX:CAE",
+  "currency": "CAD",
+  "others": [
+   "BIVA:CAE/N (MXN)",
+   "BMV:CAE/N (MXN)",
+   "GETTEX:CE9 (EUR)",
+   "LS:854167 (EUR)",
+   "LSX:854167 (EUR)",
+   "NEO:CAE (CAD)",
+   "TSX:CAE (CAD)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "CAPR": {
+  "status": "us",
+  "isin": "US14070B3096",
+  "others": [
+   "FWB:4LN2 (EUR)",
+   "GETTEX:4LN2 (EUR)",
+   "LS:A2PLU4 (EUR)",
+   "LSX:A2PLU4 (EUR)",
+   "XETR:4LN2 (EUR)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "CMG": {
+  "status": "us",
+  "isin": "US1696561059",
+  "others": [
+   "BIVA:CMG (MXN)",
+   "BMV:CMG (MXN)",
+   "BVL:CMGUS (USD)",
+   "SIX:CMG (CHF)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "FTNT": {
+  "status": "us",
+  "isin": "US34959E1091",
+  "others": [
+   "BIVA:FTNT (MXN)",
+   "BMV:FTNT (MXN)",
+   "BVL:FTNTUS (USD)",
+   "SIX:FTNT (CHF)",
+   "SIX:FTNT.USD (USD)",
+   "VIE:FTNT (EUR)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "FWONA": {
+  "status": "us",
+  "isin": "US5312297717",
+  "others": [
+   "BIVA:FWONA (MXN)",
+   "BMV:FWONA (MXN)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "FWONK": {
+  "status": "us",
+  "isin": "US5312297550",
+  "others": [
+   "BIVA:FWONK1 (MXN)",
+   "BMV:FWONK1 (MXN)",
+   "BX:FWONK (CHF)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "IBM": {
+  "status": "us",
+  "isin": "US4592001014",
+  "others": [
+   "BCS:IBM (USD)",
+   "BCS:IBM0 (USD)",
+   "BCS:IBM1 (USD)",
+   "BIVA:IBM (MXN)",
+   "BMV:IBM (MXN)",
+   "BSESOF:IBM (EUR)",
+   "BX:IBM (CHF)",
+   "DUS:IBM (EUR)",
+   "FWB:IBM (EUR)",
+   "GETTEX:IBM (EUR)",
+   "HAM:IBM (EUR)",
+   "HAN:IBM (EUR)",
+   "MUN:IBM (EUR)",
+   "SIX:IBM (CHF)",
+   "SWB:IBM (EUR)",
+   "TRADEGATE:IBM (EUR)",
+   "VIE:IBM (EUR)",
+   "XETR:IBM (EUR)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "LYV": {
+  "status": "us",
+  "isin": "US5380341090",
+  "others": [
+   "BIVA:LYV (MXN)",
+   "BMV:LYV (MXN)",
+   "VIE:LYVN (EUR)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "MGNI": {
+  "status": "us",
+  "isin": "US55955D1000",
+  "others": [
+   "BIVA:MGNI (MXN)",
+   "BMV:MGNI (MXN)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "NDAQ": {
+  "status": "us",
+  "isin": "US6311031081",
+  "others": [
+   "BIVA:NDAQ (MXN)",
+   "BMV:NDAQ (MXN)",
+   "NASDAQDUBAI:NDAQ (USD)",
+   "SIX:NDAQ (CHF)",
+   "SIX:NDAQ.USD (USD)",
+   "VIE:NDAQ (EUR)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "SPHR": {
+  "status": "us",
+  "isin": "US55826T1025",
+  "others": [
+   "BIVA:SPHR (MXN)",
+   "BMV:SPHR (MXN)",
+   "BX:SPHR (CHF)",
+   "BX:SPHRUSD (USD)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "UPBD": {
+  "status": "us",
+  "isin": "US76009N1000",
+  "others": [
+   "BIVA:UPBD (MXN)",
+   "BMV:UPBD (MXN)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "VSXY": {
+  "status": "us",
+  "isin": "US9264001028",
+  "others": [
+   "BMV:VSXY (MXN)",
+   "BX:VSXY (CHF)"
+  ],
+  "checked": "2026-12-16"
+ },
+ "WMG": {
+  "status": "us",
+  "isin": "US9345502036",
+  "others": [
+   "BIVA:WMG (MXN)",
+   "BMV:WMG (MXN)",
+   "VIE:WMG (EUR)"
+  ],
+  "checked": "2026-12-16"
+ }
+}

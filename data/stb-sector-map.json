@@ -471,6 +471,27 @@
   "industry_url": "https://swingtradebot.com/industries/163-entertainment",
   "fetched": "2026-12-15"
  },
+ "BBIO": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Biotechnology",
+  "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
+  "fetched": "2026-12-16"
+ },
+ "BDX": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Medical Instruments \\u0026 Supplies",
+  "industry_url": "https://swingtradebot.com/industries/91-medical-instruments-supplies",
+  "fetched": "2026-12-16"
+ },
+ "BG": {
+  "sector": "Consumer Defensive",
+  "sector_url": "https://swingtradebot.com/sectors/9-consumer-defensive",
+  "industry": "Farm Products",
+  "industry_url": "https://swingtradebot.com/industries/23-farm-products",
+  "fetched": "2026-12-16"
+ },
  "BPOP": {
   "sector": "Financial Services",
   "industry": "Banks - Regional",

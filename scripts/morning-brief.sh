@@ -311,6 +311,10 @@ if [ $BRIEF_EXIT -eq 0 ] && [ -s "$OUTFILE_LORP" ]; then
     # Auto-analyse: pass both JSON files to produce combined tables
     CSV_OUT="$BRIEFS_DIR/brief-$DATE-data.csv"
     # 15 Dec 2026 (David): SID HHH research status per SID long signal (Yahoo daily bars) for the brief's HHH column.
+    # 16 Dec 2026: dual-listing check for SID signal tickers (CAE lesson) — flag shown in the Caution column.
+    /usr/bin/python3 "$TV_DIR/scripts/dual-listing.py" "$OUTFILE_SID" >> "$LOGFILE" 2>&1 || true
+    # 16 Dec 2026: macro events in the next 3 US sessions (context line in the SID market header).
+    /usr/bin/python3 "$TV_DIR/scripts/macro-events.py" "$BRIEFS_DIR/brief-$DATE-macro.json" "$DATE" >> "$LOGFILE" 2>&1 || true
     OUTFILE_HHH="$BRIEFS_DIR/brief-$DATE-hhh.json"
     /usr/bin/python3 "$TV_DIR/scripts/sid-hhh.py" compute "$OUTFILE_SID" "$OUTFILE_HHH" >> "$LOGFILE" 2>&1 || echo "[$(date)] SID HHH compute failed (non-fatal; column shows ?)" >> "$LOGFILE"
     echo "[$(date)] Generating tables..." >> "$LOGFILE"
@@ -322,6 +326,10 @@ if [ $BRIEF_EXIT -eq 0 ] && [ -s "$OUTFILE_LORP" ]; then
         { "$NODE" "$TV_DIR/scripts/rotation-header.cjs" "$HOME/Downloads/Briefs" 2>> "$LOGFILE" || echo "ROTATION: header unavailable (script error — see log)"; echo; cat "$TABLES_OUT"; } > "$ROT_TMP" \
           && mv "$ROT_TMP" "$TABLES_OUT" || rm -f "$ROT_TMP"
         echo "[$(date)] Rotation header added" >> "$LOGFILE"
+    fi
+    # 16 Dec 2026: Open SID positions review (observational) from data/open_trades.csv (refreshed from TradesViz).
+    if [ -s "$TABLES_OUT" ]; then
+        /usr/bin/python3 "$TV_DIR/scripts/open-positions.py" >> "$TABLES_OUT" 2>> "$LOGFILE" || echo "[$(date)] Open positions review failed (non-fatal)" >> "$LOGFILE"
     fi
     # 7 Oct 2026: SID triage audit — fill outcome fields (RSI50 / BB mid / MFE / MAE) in past
     # brief-*-sid-audit.json files from the SID scans already saved. No extra TV scans.
