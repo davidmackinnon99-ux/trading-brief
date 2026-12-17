@@ -41,6 +41,13 @@
   "industry_url": "https://swingtradebot.com/industries/353-banks-regional",
   "fetched": "2026-12-10"
  },
+ "ABNB": {
+  "sector": "Consumer Cyclical",
+  "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
+  "industry": "Travel Services",
+  "industry_url": "https://swingtradebot.com/industries/362-travel-services",
+  "fetched": "2026-12-17"
+ },
  "ABSI": {
   "sector": "Healthcare",
   "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
@@ -160,6 +167,13 @@
   "industry_url": "https://swingtradebot.com/industries/73-utilities-regulated-electric",
   "fetched": "2026-12-08"
  },
+ "AEHR": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Semiconductor Equipment \\u0026 Materials",
+  "industry_url": "https://swingtradebot.com/industries/43-semiconductor-equipment-materials",
+  "fetched": "2026-12-17"
+ },
  "AEO": {
   "sector": "Consumer Cyclical",
   "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
@@ -187,6 +201,13 @@
   "industry": "Biotechnology",
   "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
   "fetched": "2026-12-08"
+ },
+ "AGLT": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Computer Hardware",
+  "industry_url": "https://swingtradebot.com/industries/161-computer-hardware",
+  "fetched": "2026-12-17"
  },
  "AHR": {
   "sector": "Real Estate",
@@ -221,6 +242,13 @@
   "industry": "Software - Infrastructure",
   "industry_url": "https://swingtradebot.com/industries/66-software-infrastructure",
   "fetched": "2026-12-08"
+ },
+ "ALAB": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Semiconductors",
+  "industry_url": "https://swingtradebot.com/industries/31-semiconductors",
+  "fetched": "2026-12-17"
  },
  "ALB": {
   "sector": "Basic Materials",
@@ -368,6 +396,20 @@
   "industry_url": "https://swingtradebot.com/industries/199-medical-care-facilities",
   "fetched": "2026-12-10"
  },
+ "ARE": {
+  "sector": "Real Estate",
+  "sector_url": "https://swingtradebot.com/sectors/11-real-estate",
+  "industry": "REIT - Office",
+  "industry_url": "https://swingtradebot.com/industries/117-reit-office",
+  "fetched": "2026-12-17"
+ },
+ "ARES": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Asset Management",
+  "industry_url": "https://swingtradebot.com/industries/28-asset-management",
+  "fetched": "2026-12-17"
+ },
  "ARHS": {
   "sector": "Consumer Cyclical",
   "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
@@ -382,6 +424,13 @@
   "industry_url": "https://swingtradebot.com/industries/378-thermal-coal",
   "fetched": "2026-12-11"
  },
+ "ARM": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Semiconductors",
+  "industry_url": "https://swingtradebot.com/industries/31-semiconductors",
+  "fetched": "2026-12-17"
+ },
  "ARX": {
   "sector": "Financial Services",
   "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
@@ -394,6 +443,13 @@
   "industry": "Asset Management",
   "fetched": "2026-12-14",
   "source": "STB trades export"
+ },
+ "ATAT": {
+  "sector": "Consumer Cyclical",
+  "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
+  "industry": "Lodging",
+  "industry_url": "https://swingtradebot.com/industries/105-lodging",
+  "fetched": "2026-12-17"
  },
  "ATEN": {
   "sector": "Technology",
@@ -408,6 +464,13 @@
   "industry": "Aerospace \\u0026 Defense",
   "industry_url": "https://swingtradebot.com/industries/35-aerospace-defense",
   "fetched": "2026-12-12"
+ },
+ "AVEX": {
+  "sector": "Industrials",
+  "sector_url": "https://swingtradebot.com/sectors/4-industrials",
+  "industry": "Aerospace \\u0026 Defense",
+  "industry_url": "https://swingtradebot.com/industries/35-aerospace-defense",
+  "fetched": "2026-12-17"
  },
  "AVPT": {
   "sector": "Technology",

@@ -1,4 +1,10 @@
 {
+ "ARX": {
+  "status": "us",
+  "isin": "KYG008941083",
+  "others": [],
+  "checked": "2026-12-17"
+ },
  "ATEN": {
   "status": "us",
   "isin": "US0021211018",
