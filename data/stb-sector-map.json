@@ -13,6 +13,13 @@
   "industry_url": "https://swingtradebot.com/industries/124-airlines",
   "fetched": "2026-12-08"
  },
+ "AAOI": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Communication Equipment",
+  "industry_url": "https://swingtradebot.com/industries/25-communication-equipment",
+  "fetched": "2026-12-18"
+ },
  "AAP": {
   "sector": "Consumer Cyclical",
   "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
@@ -257,6 +264,13 @@
   "industry_url": "https://swingtradebot.com/industries/65-specialty-chemicals",
   "fetched": "2026-12-08"
  },
+ "ALGN": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Medical Instruments \\u0026 Supplies",
+  "industry_url": "https://swingtradebot.com/industries/91-medical-instruments-supplies",
+  "fetched": "2026-12-18"
+ },
  "ALH": {
   "sector": "Consumer Cyclical",
   "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
@@ -319,6 +333,13 @@
   "industry_url": "https://swingtradebot.com/industries/53-drug-manufacturers-specialty-generic",
   "fetched": "2026-12-09"
  },
+ "AMN": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Medical Care Facilities",
+  "industry_url": "https://swingtradebot.com/industries/199-medical-care-facilities",
+  "fetched": "2026-12-18"
+ },
  "AMPH": {
   "sector": "Healthcare",
   "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
@@ -361,6 +382,13 @@
   "industry_url": "https://swingtradebot.com/industries/5-oil-gas-e-p",
   "fetched": "2026-12-10"
  },
+ "APAM": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Asset Management",
+  "industry_url": "https://swingtradebot.com/industries/28-asset-management",
+  "fetched": "2026-12-18"
+ },
  "APLD": {
   "sector": "Technology",
   "sector_url": "https://swingtradebot.com/sectors/2-technology",
@@ -374,6 +402,13 @@
   "industry": "REIT - Hotel \\u0026 Motel",
   "industry_url": "https://swingtradebot.com/industries/145-reit-hotel-motel",
   "fetched": "2026-12-10"
+ },
+ "APO": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Asset Management",
+  "industry_url": "https://swingtradebot.com/industries/28-asset-management",
+  "fetched": "2026-12-18"
  },
  "APPN": {
   "sector": "Technology",
@@ -431,6 +466,20 @@
   "industry_url": "https://swingtradebot.com/industries/31-semiconductors",
   "fetched": "2026-12-17"
  },
+ "AROC": {
+  "sector": "Energy",
+  "sector_url": "https://swingtradebot.com/sectors/1-energy",
+  "industry": "Oil \\u0026 Gas Equipment \\u0026 Services",
+  "industry_url": "https://swingtradebot.com/industries/3-oil-gas-equipment-services",
+  "fetched": "2026-12-18"
+ },
+ "ARWR": {
+  "sector": "Healthcare",
+  "sector_url": "https://swingtradebot.com/sectors/3-healthcare",
+  "industry": "Biotechnology",
+  "industry_url": "https://swingtradebot.com/industries/10-biotechnology",
+  "fetched": "2026-12-18"
+ },
  "ARX": {
   "sector": "Financial Services",
   "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
@@ -438,11 +487,32 @@
   "industry_url": "https://swingtradebot.com/industries/107-insurance-brokers",
   "fetched": "2026-12-11"
  },
+ "ASB": {
+  "sector": "Financial Services",
+  "sector_url": "https://swingtradebot.com/sectors/6-financial-services",
+  "industry": "Banks - Regional",
+  "industry_url": "https://swingtradebot.com/industries/353-banks-regional",
+  "fetched": "2026-12-18"
+ },
+ "ASO": {
+  "sector": "Consumer Cyclical",
+  "sector_url": "https://swingtradebot.com/sectors/7-consumer-cyclical",
+  "industry": "Specialty Retail",
+  "industry_url": "https://swingtradebot.com/industries/4-specialty-retail",
+  "fetched": "2026-12-18"
+ },
  "ASST": {
   "sector": "Financial Services",
   "industry": "Asset Management",
   "fetched": "2026-12-14",
   "source": "STB trades export"
+ },
+ "ASTS": {
+  "sector": "Technology",
+  "sector_url": "https://swingtradebot.com/sectors/2-technology",
+  "industry": "Communication Equipment",
+  "industry_url": "https://swingtradebot.com/industries/25-communication-equipment",
+  "fetched": "2026-12-18"
  },
  "ATAT": {
   "sector": "Consumer Cyclical",
