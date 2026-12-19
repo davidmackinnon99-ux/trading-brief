@@ -229,11 +229,21 @@ SECTOR_LOOKBACK_BARS=4
 SECTOR_TICKERS="SPY XLC XLE XLK XLF XLV XLY XLP XLI XLB XLU XLRE"
 echo "[$(date)] Scanning sector ETF rotation vs SPY..." >> "$LOGFILE"
 SECTOR_TMP_DIR=$(mktemp -d)
+# 19 Dec 2026 (David): pinned to the scan-only SID layout (XN1LuowU) so the ETF loop never lands on the
+# linked SID1/SID2/SID3 review tabs, and the chart's symbol is put back afterwards (it used to stay on XLRE).
+SECTOR_LAYOUT="XN1LuowU"
+SECTOR_ORIG_SYMBOL=$(TRADINGVIEW_LAYOUT_ID="$SECTOR_LAYOUT" "$NODE" "$TV_DIR/src/cli/index.js" state 2>/dev/null | /usr/bin/python3 -c 'import sys,json
+try: print(json.load(sys.stdin).get("symbol",""))
+except Exception: print("")')
 for TICKER in $SECTOR_TICKERS; do
-    "$NODE" "$TV_DIR/src/cli/index.js" symbol "AMEX:$TICKER" > /dev/null 2>> "$LOGFILE"
+    TRADINGVIEW_LAYOUT_ID="$SECTOR_LAYOUT" "$NODE" "$TV_DIR/src/cli/index.js" symbol "AMEX:$TICKER" > /dev/null 2>> "$LOGFILE"
     sleep 2
-    "$NODE" "$TV_DIR/src/cli/index.js" ohlcv -n "$SECTOR_LOOKBACK_BARS" -s > "$SECTOR_TMP_DIR/$TICKER.json" 2>> "$LOGFILE"
+    TRADINGVIEW_LAYOUT_ID="$SECTOR_LAYOUT" "$NODE" "$TV_DIR/src/cli/index.js" ohlcv -n "$SECTOR_LOOKBACK_BARS" -s > "$SECTOR_TMP_DIR/$TICKER.json" 2>> "$LOGFILE"
 done
+if [ -n "$SECTOR_ORIG_SYMBOL" ]; then
+    TRADINGVIEW_LAYOUT_ID="$SECTOR_LAYOUT" "$NODE" "$TV_DIR/src/cli/index.js" symbol "$SECTOR_ORIG_SYMBOL" > /dev/null 2>> "$LOGFILE" \
+      && echo "[$(date)] Sector scan: SID chart restored to $SECTOR_ORIG_SYMBOL" >> "$LOGFILE"
+fi
 python3 - "$SECTOR_TMP_DIR" "$OUTFILE_SECTORS" "$SECTOR_LOOKBACK_BARS" <<'PYEOF2' >> "$LOGFILE" 2>&1
 import json, os, sys, datetime
 tmp_dir, out_file, lookback = sys.argv[1], sys.argv[2], int(sys.argv[3])
@@ -332,6 +342,11 @@ if [ $BRIEF_EXIT -eq 0 ] && [ -s "$OUTFILE_LORP" ]; then
     # 16 Dec 2026: Open SID positions review (observational) from data/open_trades.csv (refreshed from TradesViz).
     if [ -s "$TABLES_OUT" ]; then
         /usr/bin/python3 "$TV_DIR/scripts/open-positions.py" >> "$TABLES_OUT" 2>> "$LOGFILE" || echo "[$(date)] Open positions review failed (non-fatal)" >> "$LOGFILE"
+        # 19 Dec 2026 (David): TradingView paper orders — pending + fills not yet in TradesViz (from the 07:05 sync). Display only.
+        /usr/bin/python3 "$TV_DIR/scripts/tv-paper-status.py" >> "$TABLES_OUT" 2>> "$LOGFILE" || echo "[$(date)] TV paper status failed (non-fatal)" >> "$LOGFILE"
+        # 19 Dec 2026 (David): loss review for trades closed at a loss since the last brief (closed_trades.csv + stop_history.csv
+        # from the 07:05 sync). Shown once per trade; copies kept in Trading Indicators/analysis/loss-reviews/. Review only.
+        /usr/bin/python3 "$TV_DIR/scripts/loss-review.py" >> "$TABLES_OUT" 2>> "$LOGFILE" || echo "[$(date)] Loss review failed (non-fatal)" >> "$LOGFILE"
     fi
     # 7 Oct 2026: SID triage audit — fill outcome fields (RSI50 / BB mid / MFE / MAE) in past
     # brief-*-sid-audit.json files from the SID scans already saved. No extra TV scans.
@@ -471,4 +486,7 @@ fi
 # ── Candidate follow-up tracker (16 Nov 2026): 1/3/5/10-session outcomes for every brief candidate.
 #    Non-blocking: a failure here never affects the brief.
 echo "[$(date)] Updating candidate follow-up tracker..." >> "$LOGFILE"
+# 19 Dec 2026 (David): save the SID Pine Screener review open in TradingView (read-only, dated copy) so the tracker can
+# follow screener candidates David did not take. Skips if the screen and rows are unchanged since the last save. Non-fatal.
+"$NODE" "$TV_DIR/scripts/read-pine-screener.mjs" --expect "SID Review" --skip-if-same >> "$LOGFILE" 2>&1 || echo "[$(date)] Pine Screener read skipped (non-fatal)" >> "$LOGFILE"
 /usr/bin/python3 "$TV_DIR/scripts/candidate-tracker.py" >> "$LOGFILE" 2>&1 || echo "[$(date)] Candidate tracker failed (non-fatal)" >> "$LOGFILE"

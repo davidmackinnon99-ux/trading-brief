@@ -39,7 +39,48 @@ def candidates():
             d, s = r['brief_date'], r['symbol']
             c[(d, s, 'LORP')] = dict(date=d, symbol=s, strategy='LORP', direction='Long',
                 brief_price=r.get('price', ''), detail=(r.get('entry_type') or '').strip())
+    screener_candidates(c)
     return list(c.values())
+
+MONTHS = {m: i for i, m in enumerate(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], 1)}
+SCREEN_CLASSES = ('First', 'Caution', 'Defer', 'Verify', 'Skip')
+def screener_candidates(c):
+    """19 Dec 2026 (David): SID Pine Screener reviews saved by read-pine-screener.mjs. The screen name carries the
+    US session date ("SID Review 29 - 18 Dec 2026 US"); brief date = next AU day, so entry = first US session after it,
+    exactly as for brief candidates. A ticker already in that brief is tagged with its screen class; one that is not
+    (e.g. BTW) is added, its side taken from that night's brief data. Unknown side -> left out and reported."""
+    seen = set()
+    for f in sorted(glob.glob(os.path.join(BRIEFS, 'pine-screener-*.json'))):
+        try: d = json.load(open(f))
+        except Exception: continue
+        name = d.get('screen') or ''
+        if name in seen: continue          # same screen saved twice: the first copy counts
+        seen.add(name)
+        m = re.search(r'(\d{1,2})\s+([A-Z][a-z]{2})[a-z]*\s+(\d{4})', name)
+        if not m or m.group(2) not in MONTHS:
+            print(f'[screener] {os.path.basename(f)}: no US date in screen name "{name}" - skipped'); continue
+        us = dt.date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))
+        bd = (us + dt.timedelta(days=1)).isoformat()
+        hdr = d.get('header') or []
+        sides = {}
+        bf = os.path.join(BRIEFS, f'brief-{bd}-data.csv')
+        if os.path.exists(bf):
+            for r in csv.DictReader(open(bf, encoding='utf-8-sig')):
+                if r.get('Type') in ('Long', 'Short'): sides.setdefault(r['Ticker'].upper(), r['Type'])
+        for row in d.get('rows') or []:
+            rec = dict(zip(hdr, row))
+            tk = (rec.get('Ticker') or '').upper()
+            if not tk: continue
+            cls = next((k for k in SCREEN_CLASSES if rec.get(k)), '')
+            key = (bd, tk, 'SID')
+            if key in c:
+                c[key]['screen'] = cls or 'listed'
+                continue
+            side = sides.get(tk)
+            if not side:
+                print(f'[screener] {bd} {tk}: side unknown (not in that brief) - not tracked'); continue
+            c[key] = dict(date=bd, symbol=tk, strategy='SID', direction=side,
+                          brief_price=rec.get(cls, ''), detail='screener only', screen=cls or 'listed')
 
 _cache = {}
 def bars(sym):
@@ -204,7 +245,7 @@ def main():
         c['taken'] = 'Y' if is_taken(c) else ''
         rows.append(c)
     rows.sort(key=lambda r: (r['date'], r['strategy'], r['symbol']))
-    cols = ['date', 'strategy', 'direction', 'symbol', 'detail', 'brief_price', 'taken', 'entry_date', 'entry', 'sessions'] + \
+    cols = ['date', 'strategy', 'direction', 'symbol', 'detail', 'screen', 'brief_price', 'taken', 'entry_date', 'entry', 'sessions'] + \
            [f'ret_d{n}' for n in CHECKS] + ['mfe_d5', 'mae_d5', 'mfe_d10', 'mae_d10',
            'rsi50', 'bars_to_rsi50', 'sid_ret', 'sid_ret_stop', 'stopped', 'finished', 'sid_stop', 'stop_src', 'status', 'reasons', 'gatr', 'rvol', 'rsi_alert']
     with open(OUT, 'w', newline='') as f:
@@ -280,6 +321,22 @@ def main():
                 L.append(f"| {dr} | {label} | {len(g)} | {(sum(x > 0 for x in v) / len(v) * 100 if v else 0):.0f}% | "
                          f"{(mean(v) if v else 0):+.2f} | {pf(v)} | {sum(r.get('stopped') == 'Y' for r in g)} | {(mean(v0) if v0 else 0):+.2f} |")
         L += ['', 'Small, single-period sample (from Oct 2026) — a progress check, not proof.']
+
+    # ── 19 Dec 2026 (David): screener candidates NOT taken — were the pass decisions right? Shown for their first
+    # 10 sessions only, then they drop off this list (history stays in data/candidate_tracker.csv for later review).
+    nt = [r for r in rows if r.get('screen') and r['taken'] != 'Y' and (r.get('sessions_total') or 0) <= HORIZON]
+    if nt:
+        L += ['', '## Screener picks you did not take — decision check (first 10 sessions)', '',
+              'From the saved SID Pine Screener review. Shown until day 10, then dropped from this list (kept in the CSV). '
+              'Day N = % move from the next open, direction-adjusted. SID result = RSI 50 exit or SID stop.', '',
+              '| Brief | Symbol | Side | Screen | Sessions | Day 1 | Day 5 | Day 10 | Best 5d | Worst 5d | RSI 50 (bars) | SID result |',
+              '|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---:|']
+        for r in sorted(nt, key=lambda r: (r['date'], SCREEN_CLASSES.index(r['screen']) if r['screen'] in SCREEN_CLASSES else 9, r['symbol']), reverse=False):
+            L.append(f"| {r['date']} | {r['symbol']} | {r['direction']} | {r['screen']} | {r.get('sessions', 0)} | "
+                     f"{f_(r.get('ret_d1'))} | {f_(r.get('ret_d5'))} | {f_(r.get('ret_d10'))} | {f_(r.get('mfe_d5'))} | "
+                     f"{f_(r.get('mae_d5'))} | {yn(r)} | {f_(r.get('sid_ret_stop'))} |")
+        if any(r.get('taken') == 'Y' for r in rows if r.get('screen')) is False:
+            L += ['', '_No screener pick is marked as taken yet: taken trades come from data/taken.csv._']
 
     newest = sorted([r for r in rows if r.get('ret_d5') is None and (r.get('sessions') or 0) >= 1], key=lambda r: (r['date'], r['strategy'], r['symbol']), reverse=True)[:40]
     if newest:

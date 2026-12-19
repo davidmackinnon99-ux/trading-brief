@@ -9,6 +9,8 @@ Usage: sid-levels.py <brief-DATE-sid.json> <brief-DATE-levels.json>
 import sys, os, json, importlib.util, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('hhh', os.path.join(HERE, 'sid-hhh.py')); H = importlib.util.module_from_spec(spec); spec.loader.exec_module(H)
+sys.path.insert(0, HERE); import sid_context as X   # 19 Dec 2026: BB-mid drift + earnings VWAP (David)
+EARN_WINDOW = 15   # sessions after earnings during which the earnings VWAP is shown
 
 def signals(scan):
     out = []
@@ -39,10 +41,27 @@ def levels(s):
     dist = lambda lv: d * (lv - C[-1]) / atr if atr else None   # + = level lies ahead in the trade direction
     r.update(close=C[-1], atr14=atr, bb_mid=mid, bb_mid_atr=dist(mid), nwe_centre=c0, nwe_atr=dist(c0),
              nwe_dir='rising' if rate and rate > 0 else 'falling' if rate and rate < 0 else 'flat')
+    # 19 Dec 2026 (David, INTU review): which way the BB mid is moving, and where price sits against the earnings-anchored
+    # VWAP in the sessions after earnings. Context only, untested as a filter.
+    try:
+        bv = [x for x in (X.bars_v(s['ticker']) or []) if x[0] <= s['session']]
+        if len(bv) >= 25 and bv[-1][0] == s['session']:
+            dr = X.mid_drift(bv)
+            if dr is not None and atr: r['mid_5d_atr'] = dr / atr          # price units -> ATR, + = mid rising
+            ed = s.get('earnings')
+            if ed:
+                vw, since = X.earnings_vwap(bv, ed)
+                if vw is not None and since is not None and since <= EARN_WINDOW:
+                    r.update(earn_date=ed, earn_sessions=since, earn_vwap=vw, earn_vwap_atr=(C[-1] - vw) / atr if atr else None)
+    except Exception as e:
+        r['context_error'] = str(e)[:80]
     return r
 
 def main(src, dst):
-    res = {s['ticker']: levels(s) for s in signals(json.load(open(src)))}
+    sig = signals(json.load(open(src)))
+    ern = X.last_earnings([x['listing'] for x in sig])
+    for x in sig: x['earnings'] = ern.get(x['listing'])
+    res = {s['ticker']: levels(s) for s in sig}
     json.dump(dict(generated_at=datetime.datetime.utcnow().isoformat() + 'Z', source=os.path.basename(src), results=res), open(dst, 'w'), indent=1)
     print('[sid-levels] %d SID signals: %s' % (len(res), ', '.join('%s=%s' % (k, 'ok' if not v['reason'] else v['reason']) for k, v in res.items())))
 

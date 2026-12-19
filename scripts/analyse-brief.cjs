@@ -2296,6 +2296,27 @@ function alsoTag(sym, excludeStrategy) {
 // of bug has bitten this file — see the SID Market Breadth retirement note too.)
 function baseTicker(sym) { return sym.includes(':') ? sym.split(':')[1] : sym; }
 
+// 19 Dec 2026 (David): where a ticker came from in the Nightly Merge — STB (SwingTradeBot), TS (TrendSpider), TVX
+// (cloud pull). Read from data/ticker_sources.json (written by tools/sbt-nightly-merge/run.sh); the most recent merge day
+// in the last 10 that lists the ticker wins. Blank = not from a merge (added by hand, BTW, or older than 10 days).
+let _tickerSources = null;
+function originTag(sym, strat) {
+  if (_tickerSources === null) {
+    try { _tickerSources = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'ticker_sources.json'), 'utf8')); }
+    catch (_) { _tickerSources = {}; }
+  }
+  const cutoff = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10);
+  const bare = baseTicker(String(sym || '')).toUpperCase();
+  for (const day of Object.keys(_tickerSources).sort().reverse()) {
+    if (day < cutoff) break;
+    const m = (_tickerSources[day] || {})[strat] || {};
+    const hit = Object.keys(m).find(k => k.toUpperCase() === String(sym).toUpperCase() || baseTicker(k).toUpperCase() === bare);
+    if (hit) return m[hit].map(x => x === 'SBT' ? 'STB' : x).join('+');
+  }
+  return '';
+}
+const withOrigin = (label, sym, strat) => { const o = originTag(sym, strat); return o ? `${label} · ${o}` : label; };
+
 function normalizeSrc(r) {
   if (r.inBTW) return 'BTW';
   if (r.inSIDScreener || r.inSIDBrief) return 'SID';
@@ -2662,7 +2683,7 @@ if (!VERBOSE) {
       // layout v2 (24 Nov 2026): Path/First hurdle/Room/CAP/SD and AVWAP dropped — CAP is on LORP Clean,
       // AVWAP hidden, SD removed by David. (pathStr/capStr/avwapStr/sdStr kept for the CSV/log paths.)
       path: [r.sym, macd0Str, diStr, adxStr, rvolStr, vdBrief, atrBrief, distStr],
-      context: [r.sym, sectorIndustryText(bareSym(r.sym)) || `${sectorNameStr} / ${sectorEtfStr}`, sector5dCell(bareSym(r.sym)), sectorStr, macdXStr, r._srcLabel || normalizeSrc(r)],
+      context: [r.sym, sectorIndustryText(bareSym(r.sym)) || `${sectorNameStr} / ${sectorEtfStr}`, sector5dCell(bareSym(r.sym)), sectorStr, macdXStr, withOrigin(r._srcLabel || normalizeSrc(r), r.sym, 'LORP')],
     };
   }
 
@@ -3098,7 +3119,7 @@ if (!VERBOSE) {
       }
       // 19 Nov 2026 (David): RSI column after Side (SID indicator's RSI 0-100 on the signal bar).
       // layout v2 (24 Nov 2026, David): DI (shift + control) moved here from section 2 — part of the first
-      // pass with price position and tramlines. CAP column dropped (CAP lives on SID Clean, checked by eye).
+      // pass with price position and tramlines. CAP column dropped (CAP checked by eye; on SID1/SID2 since 19 Dec 2026).
       // 27 Nov 2026 (David): Sh/Ct words replaced by numbers. Ct read "against the trade" on ~97% of SID
       // entries, so it told nothing (trading-indicators analysis/sid-di-zones). Shows the signed DI gap
       // (DI+ − DI−) and the 3-bar % change in the SIZE of the gap (− narrowing, + widening; "flip" = the
@@ -3192,31 +3213,36 @@ if (!VERBOSE) {
           const sector = (t.sector && t.sector.name && t.sector.name !== 'n/a' && t.sector.name !== 'Miscellaneous') ? t.sector.name : (t.isEtf ? 'ETF' : 'n/a');
           const etf = (t.sector && t.sector.etf && t.sector.etf !== 'n/a') ? t.sector.etf : 'n/a';
           return [T.bare(t.sym), t.cells.bb.replace(' ATR', ''), t.cells.ma.replace('50 ', '').replace(' · 200 ', ' / ').replace(' · gap ', ' · '),
-            sectorIndustryText(T.bare(t.sym)) || `${sector} / ${etf}`, sector5dCell(T.bare(t.sym)), industryCell(T.bare(t.sym), t.dir), t.cells.event, srcTag(t)];
+            sectorIndustryText(T.bare(t.sym)) || `${sector} / ${etf}`, sector5dCell(T.bare(t.sym)), industryCell(T.bare(t.sym), t.dir), t.cells.event, withOrigin(srcTag(t), t.sym, 'SID')];
         }));
       console.log('\n**Section 3 Keys:**\n');
       console.log(`• Sector / Industry = STB (swingtradebot) definitions; TradingView sector / SPDR ETF where STB has none · Sector 5D = the sector ETF's status in the sector rotation report${SECTOR_ROT ? ` (${SECTOR_ROT.date})` : ''} with its 5-day strength vs SPY (RS, % points) — display only, 5-day rotation showed no reliable SID effect`);
-      console.log('• Industry vs SPY = the industry ETF ÷ SPY line (sector ETF if no industry match): Leading ↑ above its 50-day and rising · Weakening ↘ above, falling · Lagging ↓ below, falling · Improving ↗ below, rising. Longs: ✓ Leading/Weakening (68–69% WR), ⚠️ Lagging (58%, more stops) — caution, not a veto. Shorts: context only (no reliable effect). Replaces the 3-day Sector Support, which was backwards for longs · Src A = TV alert, S = scan\n');
+      console.log('• Industry vs SPY = the industry ETF ÷ SPY line (sector ETF if no industry match): Leading ↑ above its 50-day and rising · Weakening ↘ above, falling · Lagging ↓ below, falling · Improving ↗ below, rising. Longs: ✓ Leading/Weakening (68–69% WR), ⚠️ Lagging (58%, more stops) — caution, not a veto. Shorts: context only (no reliable effect). Replaces the 3-day Sector Support, which was backwards for longs · Src A = TV alert, S = scan · STB / TS / TVX = where the Nightly Merge got the ticker (blank = not from a merge)\n');
 
       // 17 Dec 2026 A18 B1/B2 (David approved): path and room as secondary, untested detail. BB midpoint is the principal
       // reference; NWE centreline alongside (sid-levels.py → brief-DATE-levels.json). Exits stay RSI 50 / stop.
       console.log('**4. Path & reference levels (untested detail)**\n');
       const lv = (() => { try { return JSON.parse(fs.readFileSync(String(sidBriefFile).replace(/-sid\.json$/, '-levels.json'), 'utf8')).results || {}; } catch (_) { return {}; } })();
       const lvCell = (price, atr) => price == null ? 'n/a' : `${price.toFixed(2)} · ${atr == null ? 'n/a' : (atr <= 0 ? 'already beyond' : atr.toFixed(1) + ' ATR')}`;
-      mdTable(['Ticker', 'BB mid (principal)', 'NWE centre', 'RSI 50 reach', 'Path', 'In the way', 'Room to it'],
+      // 19 Dec 2026 (David, INTU review): BB mid 5-day drift and the earnings-anchored VWAP (≤ 15 sessions after earnings).
+      const driftCell = L => L.mid_5d_atr == null ? 'n/a' : `${L.mid_5d_atr >= 0 ? '+' : ''}${L.mid_5d_atr.toFixed(1)} ATR ${L.mid_5d_atr > 0.25 ? '↑' : L.mid_5d_atr < -0.25 ? '↓' : '→'}`;
+      const earnCell = (L, t) => L.earn_vwap == null ? '—' : `${L.earn_vwap.toFixed(2)} · ${L.earn_vwap_atr >= 0 ? 'above' : 'below'} ${Math.abs(L.earn_vwap_atr).toFixed(1)} ATR · ${L.earn_sessions}d${(t.dir === 'long' && L.earn_vwap_atr < 0) || (t.dir === 'short' && L.earn_vwap_atr > 0) ? ' ⚠️' : ''}`;
+      mdTable(['Ticker', 'BB mid (principal)', 'Mid 5d', 'Earnings VWAP', 'NWE centre', 'RSI 50 reach', 'Path', 'In the way', 'Room to it'],
         primary.map(t => {
           const L = lv[T.bare(t.sym)] || {};
           const bbTxt = L.bb_mid != null ? lvCell(L.bb_mid, L.bb_mid_atr) : (t.mid ? `${t.mid.roomAtr.toFixed(1)} ATR` : 'n/a');
           const nweTxt = L.nwe_centre != null ? `${lvCell(L.nwe_centre, L.nwe_atr)} · ${L.nwe_dir}` : (L.reason ? `n/a (${L.reason})` : 'n/a');
-          return [T.bare(t.sym), bbTxt + (t.mid && t.mid.warn ? ' ⚠️' : ''), nweTxt, reachCell(t), t.path,
+          return [T.bare(t.sym), bbTxt + (t.mid && t.mid.warn ? ' ⚠️' : ''), driftCell(L), earnCell(L, t), nweTxt, reachCell(t), t.path,
             t.hurdle ? `${t.hurdle.label} ${t.hurdle.price.toFixed(2)}` : '—', t.hurdle && t.hurdle.distAtr != null ? t.hurdle.distAtr.toFixed(1) : '—'];
-        }), new Set([3, 6]));
+        }), new Set([5, 8]));
       console.log('\n**Section 4 Keys:**\n');
       console.log([
         '• Untested detail — not a forecast, not a ranking input. BB mid (SMA20) is the principal price reference; NWE centre shown alongside. Each: price at the signal close · ATR distance in the trade direction (already beyond = level is behind price) · ⚠️ BB mid beyond 2 ATR',
         '• Testing (R03): exiting at the first BB/NWE touch cost longs 0.17 / 0.26 ATR versus RSI 50 and showed no clear gain for shorts — reference only; exits stay RSI 50 / stop',
         '• RSI 50 reach = how often SID trades this far from the BB mid reached RSI 50 within 20 bars, and the median bars (3,399 corrected-engine trades; pooled guide)',
         '• In the way = nearest SMA50 / SMA200 / CAP zone between price and the BB mid; — = clear · Room to it = ATR · context only (barrier tests: MAs hold price no better than a random line)',
+        '• Mid 5d = how far the BB mid (SMA20) moved over the last 5 sessions, in ATR (↓ falling, ↑ rising). A target that keeps moving toward or away from price changes the room — a falling mid on a long means less to gain at RSI 50 (INTU, Dec 2026) · untested detail',
+        '• Earnings VWAP = VWAP anchored at the last earnings session (as David\'s Anchored VWAP Levels), shown for 15 sessions after earnings: price above/below it in ATR · sessions since. ⚠️ = long below it / short above it — price not yet back through the post-earnings average · untested detail, caution only',
       ].join('\n') + '\n');
 
       // Validated cautions (unchanged logic) — shown for the reviewed rows only.
@@ -3272,7 +3298,7 @@ if (!VERBOSE) {
     const capN = triaged.filter(t => t.cap.available).length;
     const sma50N = triaged.filter(t => t.ma.d50 != null).length;
     const C = T.CFG;
-    console.log(`*Data: CAP is checked by eye on SID Clean (not scanned) · SMA50/200 (MA Ribbon MA #2/#4) for ${sma50N}/${triaged.length} · BB mid = path proxy for RSI 50 (not a guaranteed target) · Pivots, pattern targets, Weekly MACD and sector structure/turn are not in the SID Data Window → n/a · WT3D/OBV-MACD excluded by design.*`);
+    console.log(`*Data: CAP is checked by eye on the SID1/SID2 review layouts (not scanned) · SMA50/200 (MA Ribbon MA #2/#4) for ${sma50N}/${triaged.length} · BB mid = path proxy for RSI 50 (not a guaranteed target) · Pivots, pattern targets, Weekly MACD and sector structure/turn are not in the SID Data Window → n/a · WT3D/OBV-MACD excluded by design.*`);
     console.log(`*Thresholds: Open/Cleared ≥${C.ROOM_OPEN_ATR} ATR room · limited initial room <${C.ROOM_MIN_ATR} ATR (context, not an automatic exclusion) · cluster ${C.CLUSTER_ATR} ATR · MACD fast ≥${C.MACD_FAST} · DI shift ±${C.DI_SHIFT_PTS} pts over 3 bars · earnings ≤${C.EARNINGS_TRADING_DAYS} trading days · after-hours move ≥${C.OVERNIGHT_MOVE_ATR} ATR · missed entry = earlier alert ≤${C.ENTRY_MISSED_LOOKBACK}d and ≥${C.ENTRY_MISSED_ATR} ATR in favour · multiple context conditions lower review priority but do not create an exclusion.*\n`);
   }
   // SPY Regime Gate removed 28 Aug 2026 — see extraction removal note near top of file.

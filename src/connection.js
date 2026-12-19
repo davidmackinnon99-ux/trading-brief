@@ -139,7 +139,10 @@ async function findChartTarget() {
         if (info.studies.some(n => n.includes(requireStudy))) hits.push({ target, name: info.name });
       } catch (_) { /* unreachable page — skip */ }
     }
-    const best = hits.find(h => wantLayout && h.target.url.includes(`/chart/${wantLayout}/`)) || hits[0];
+    // 19 Dec 2026 (David, A19): SID1/SID2/SID3 review layouts also carry SID Trading Signals Pro and are
+    // symbol-linked. When a layout ID is pinned, NEVER fall back to another layout that happens to carry
+    // the study — that would scan the wrong (partly hidden) studies and drag the linked tabs.
+    const best = hits.find(h => wantLayout && h.target.url.includes(`/chart/${wantLayout}/`)) || (wantLayout ? null : hits[0]);
     if (best) {
       process.stderr.write(`[connection] READY_REQUIRE_STUDY="${process.env.READY_REQUIRE_STUDY}" → layout "${best.name}" ${best.target.url}\n`);
       return best.target;
@@ -196,7 +199,8 @@ async function findChartTarget() {
       process.stderr.write(`[connection] TRADINGVIEW_LAYOUT_ID="${layoutTarget}" → matched page ${match.url}\n`);
       return match;
     }
-    process.stderr.write(`[connection] WARNING: TRADINGVIEW_LAYOUT_ID="${layoutTarget}" not found among open layouts — falling back to hint/default\n`);
+    // 19 Dec 2026 (David, A19): fail loudly instead of falling back to another layout.
+    throw new Error(`TRADINGVIEW_LAYOUT_ID="${layoutTarget}" is not open in TradingView Desktop — open that layout (SID = XN1LuowU, LORP = OWHfyWBq). No fallback to other layouts.`);
   }
 
   // If an indicator hint is set, scan all chart pages to find the one that has that indicator.

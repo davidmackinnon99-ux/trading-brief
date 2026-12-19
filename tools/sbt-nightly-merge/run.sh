@@ -239,6 +239,26 @@ for key, lst in raw.items():
     with open(out, 'w') as f: f.write('\n'.join(unique) + ('\n' if unique else ''))
     result[key] = (out, len(lst), len(carried), len(unique), syms)
 
+# --- per-ticker sources for the morning brief (19 Dec 2026, David) ---------------------
+# data/ticker_sources.json = {"<YYYY-MM-DD>": {"SID": {"NYSE:FITB": ["SBT","TS"]}, "LORP": {...}}}. Cumulative within the
+# day (repeat runs add sources), last 30 merge days kept. The brief shows them as STB / TS / TVX next to Src.
+try:
+    sp = os.path.expanduser('~/tradingview-mcp-jackson/data/ticker_sources.json')
+    db = json.load(open(sp)) if os.path.exists(sp) else {}
+    day = db.setdefault(today, {})
+    for key, (_o, _n, _c, _u, syms) in result.items():
+        if key not in ("SID", "LORP"): continue
+        d = day.setdefault(key, {})
+        for sym, srcs in syms.items():
+            d[sym] = sorted(set(d.get(sym, [])) | {x for x in srcs if x != "unlabelled"})
+    for k in sorted(db)[:-30]: db.pop(k)
+    tmp = sp + ".tmp"
+    with open(tmp, "w") as f: json.dump(db, f, indent=1, sort_keys=True)
+    os.replace(tmp, sp)
+    print(f"Ticker sources saved: {sum(len(v) for v in day.values())} symbols for {today} -> {sp}")
+except Exception as e:
+    print(f"  (ticker sources not saved: {e})")
+
 # --- log ---------------------------------------------------------------------------
 for fp, src, key, col, n in per_file:
     print(f"  [{src}] -> {key}: {os.path.basename(fp)}: {n} tickers (col={col})")
